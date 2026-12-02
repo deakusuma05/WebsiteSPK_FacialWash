@@ -1,0 +1,3583 @@
+{
+    "meta": {
+        "dataset_code": "DS-2026-V1-BASELINE",
+        "dataset_name": "Baseline Final Project SPK Kelompok 9 (30 Facial Wash Kulit Berminyak)",
+        "source_workbook": "reference/Kelompok 9-Final Project SPK (2).xlsx",
+        "extracted_at": "2026-12-02T18:32:54+01:00",
+        "alternatives_count": 30,
+        "brands_count": 29,
+        "criteria_count": 5,
+        "evaluations_count": 150,
+        "privacy_note": "Identitas pribadi narasumber telah dianonimisasi menjadi N1 dan N2 sesuai aturan privasi proyek.",
+        "n2_confirmation_status": "pending_reconfirmation",
+        "aij_publication_status": "simulation_unpublished_pending_n2_confirmation"
+    },
+    "criteria": [
+        {
+            "code": "C1",
+            "name": "Sasaran jenis kulit",
+            "attribute": "benefit",
+            "scale_min": 1,
+            "scale_max": 4,
+            "rubric_status": "draft",
+            "description": "Kesesuaian klaim sasaran jenis kulit pada kemasan/informasi resmi produk untuk kulit berminyak.",
+            "scales": [
+                {
+                    "code": "S4",
+                    "score": 1,
+                    "label": "Jenis kulit lain tanpa klaim kulit berminyak",
+                    "status": "draft"
+                },
+                {
+                    "code": "S3",
+                    "score": 2,
+                    "label": "Semua jenis kulit",
+                    "status": "draft"
+                },
+                {
+                    "code": "S2",
+                    "score": 3,
+                    "label": "Kulit kombinasi dan berminyak",
+                    "status": "draft"
+                },
+                {
+                    "code": "S1",
+                    "score": 4,
+                    "label": "Khusus kulit berminyak",
+                    "status": "draft"
+                }
+            ]
+        },
+        {
+            "code": "C2",
+            "name": "Harga per 100 ml",
+            "attribute": "cost",
+            "scale_min": 1,
+            "scale_max": 5,
+            "rubric_status": "draft",
+            "description": "Kategori rentang harga per 100 ml produk (semakin kecil skor semakin terjangkau / Cost).",
+            "scales": [
+                {
+                    "code": "H1",
+                    "score": 1,
+                    "label": "Di bawah Rp25.000 (Sangat murah)",
+                    "status": "draft"
+                },
+                {
+                    "code": "H2",
+                    "score": 2,
+                    "label": "Rp25.000 – Rp49.999 (Murah)",
+                    "status": "draft"
+                },
+                {
+                    "code": "H3",
+                    "score": 3,
+                    "label": "Rp50.000 – Rp74.999 (Sedang)",
+                    "status": "draft"
+                },
+                {
+                    "code": "H4",
+                    "score": 4,
+                    "label": "Rp75.000 – Rp99.999 (Mahal)",
+                    "status": "draft"
+                },
+                {
+                    "code": "H5",
+                    "score": 5,
+                    "label": "Rp100.000 ke atas (Sangat mahal)",
+                    "status": "draft"
+                }
+            ]
+        },
+        {
+            "code": "C3",
+            "name": "Kandungan bahan aktif",
+            "attribute": "benefit",
+            "scale_min": 1,
+            "scale_max": 4,
+            "rubric_status": "draft",
+            "description": "Keberadaan bahan aktif kandidat untuk kulit berminyak (Salicylic Acid, Niacinamide, Zinc PCA, Tea Tree Oil, Glycolic Acid, Activated Charcoal).",
+            "scales": [
+                {
+                    "code": "K1",
+                    "score": 1,
+                    "label": "Tidak mengandung keenam kandidat berdasarkan komposisi lengkap",
+                    "status": "draft"
+                },
+                {
+                    "code": "K2",
+                    "score": 2,
+                    "label": "Hanya mengandung Activated Charcoal dari enam kandidat",
+                    "status": "draft"
+                },
+                {
+                    "code": "K3",
+                    "score": 3,
+                    "label": "Tidak mengandung kelompok utama, tetapi mengandung Tea Tree Oil atau Glycolic Acid",
+                    "status": "draft"
+                },
+                {
+                    "code": "K4",
+                    "score": 4,
+                    "label": "Mengandung minimal satu dari Salicylic Acid, Niacinamide, atau Zinc PCA",
+                    "status": "draft"
+                }
+            ]
+        },
+        {
+            "code": "C4",
+            "name": "Pengenalan brand",
+            "attribute": "benefit",
+            "scale_min": 1,
+            "scale_max": 4,
+            "rubric_status": "draft",
+            "description": "Tingkat pengenalan merek berdasarkan wawancara responden (mengukur pengenalan brand, bukan kualitas dermatologis).",
+            "scales": [
+                {
+                    "code": "B1",
+                    "score": 1,
+                    "label": "Belum pernah mendengar merek tersebut",
+                    "status": "draft"
+                },
+                {
+                    "code": "B2",
+                    "score": 2,
+                    "label": "Pernah mendengar merek tersebut, tetapi belum mengetahui produk facial wash-nya",
+                    "status": "draft"
+                },
+                {
+                    "code": "B3",
+                    "score": 3,
+                    "label": "Mengetahui produk facial wash merek tersebut, tetapi belum pernah menggunakannya",
+                    "status": "draft"
+                },
+                {
+                    "code": "B4",
+                    "score": 4,
+                    "label": "Pernah menggunakan facial wash merek tersebut",
+                    "status": "draft"
+                }
+            ]
+        },
+        {
+            "code": "C5",
+            "name": "Tekstur produk",
+            "attribute": "benefit",
+            "scale_min": 1,
+            "scale_max": 4,
+            "rubric_status": "draft",
+            "description": "Tekstur produk sebelum dicampur air/dibusakan berdasarkan informasi resmi atau pengamatan produk.",
+            "scales": [
+                {
+                    "code": "T1",
+                    "score": 1,
+                    "label": "Cream dengan micro-beads (Prioritas rendah)",
+                    "status": "draft"
+                },
+                {
+                    "code": "T2",
+                    "score": 2,
+                    "label": "Cream / pasta (Alternatif)",
+                    "status": "draft"
+                },
+                {
+                    "code": "T3",
+                    "score": 3,
+                    "label": "Creamy foam / whipped foam / Liquid (Pendukung)",
+                    "status": "draft"
+                },
+                {
+                    "code": "T4",
+                    "score": 4,
+                    "label": "Gel / Gel-to-foam / Foam cleanser (Utama)",
+                    "status": "draft"
+                }
+            ]
+        }
+    ],
+    "journal_references": [
+        "https://ojs.stmik-banjarbaru.ac.id/index.php/progresif/article/view/1771",
+        "https://jurnal.mdp.ac.id/index.php/jatisi/article/view/13266",
+        "https://jurnal.upnyk.ac.id/index.php/telematika/article/view/9444/5709"
+    ],
+    "brands": [
+        "Facerinna",
+        "Emina",
+        "Acnes",
+        "COSRX",
+        "Cetaphil",
+        "Wardah",
+        "Clean & Clear",
+        "Sariayu",
+        "Senka",
+        "La Roche-Posay",
+        "Simple",
+        "CeraVe",
+        "Acnemed",
+        "Safi",
+        "ELFormula",
+        "Bioderma",
+        "OXY",
+        "ERHA",
+        "Kahf",
+        "Pigeon Teens",
+        "Hada Labo",
+        "NMW",
+        "HNH Skincare",
+        "Auraderm",
+        "Innisfree",
+        "Garnier",
+        "Eucerin",
+        "Biore",
+        "Scora"
+    ],
+    "products": [
+        {
+            "code": "A1",
+            "name": "Facerinna Low pH B5 Gel Cleanser",
+            "brand": "Facerinna",
+            "scores": {
+                "C1": 1,
+                "C2": 2,
+                "C3": 1,
+                "C4": 2,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Jenis kulit lain tanpa klaim kulit berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Catatan kolom audit C1 (2) berbeda dengan matriks aktif (1); matriks aktif E4:I33 digunakan sesuai baseline.",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "2",
+                "c3_audit_note": "1"
+            }
+        },
+        {
+            "code": "A2",
+            "name": "Emina Bright Stuff for Acne Prone Skin Face Wash",
+            "brand": "Emina",
+            "scores": {
+                "C1": 3,
+                "C2": 2,
+                "C3": 4,
+                "C4": 3,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4*, C3_audit=4).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4*",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A3",
+            "name": "Acnes Creamy Wash",
+            "brand": "Acnes",
+            "scores": {
+                "C1": 3,
+                "C2": 2,
+                "C3": 1,
+                "C4": 3,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=3, C3_audit=1*).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "3",
+                "c3_audit_note": "1*"
+            }
+        },
+        {
+            "code": "A4",
+            "name": "COSRX Low pH Good Morning Gel Cleanser",
+            "brand": "COSRX",
+            "scores": {
+                "C1": 2,
+                "C2": 5,
+                "C3": 3,
+                "C4": 3,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Semua jenis kulit",
+            "price_category_label": "Rp100.000 ke atas / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "2",
+                "c3_audit_note": "3"
+            }
+        },
+        {
+            "code": "A5",
+            "name": "Cetaphil Oily Skin Cleanser",
+            "brand": "Cetaphil",
+            "scores": {
+                "C1": 4,
+                "C2": 5,
+                "C3": 4,
+                "C4": 3,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp100.000 ke atas / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=3, C3_audit=4*).",
+                "Catatan kolom audit C1 (3) berbeda dengan matriks aktif (4); matriks aktif E4:I33 digunakan sesuai baseline.",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "3",
+                "c3_audit_note": "4*"
+            }
+        },
+        {
+            "code": "A6",
+            "name": "Wardah Perfect Bright Creamy Foam Brightening Oil Control",
+            "brand": "Wardah",
+            "scores": {
+                "C1": 3,
+                "C2": 2,
+                "C3": 4,
+                "C4": 4,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "3",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A7",
+            "name": "Clean & Clear Daily Pore Cleanser",
+            "brand": "Clean & Clear",
+            "scores": {
+                "C1": 4,
+                "C2": 2,
+                "C3": 4,
+                "C4": 3,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4*, C3_audit=4).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4*",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A8",
+            "name": "Sariayu Acne Care Facial Foam",
+            "brand": "Sariayu",
+            "scores": {
+                "C1": 3,
+                "C2": 2,
+                "C3": 4,
+                "C4": 3,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4*, C3_audit=4).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4*",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A9",
+            "name": "Senka Perfect Whip Acne Care",
+            "brand": "Senka",
+            "scores": {
+                "C1": 3,
+                "C2": 4,
+                "C3": 4,
+                "C4": 3,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp75.000 – Rp99.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4*, C3_audit=4).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4*",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A10",
+            "name": "La Roche-Posay Effaclar Foaming Gel Cleanser",
+            "brand": "La Roche-Posay",
+            "scores": {
+                "C1": 2,
+                "C2": 5,
+                "C3": 4,
+                "C4": 3,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Semua jenis kulit",
+            "price_category_label": "Rp100.000 ke atas / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.alodokter.com/10-sabun-cuci-muka-untuk-kulit-berminyak-dan-berjerawat",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Catatan kolom audit C1 (4) berbeda dengan matriks aktif (2); matriks aktif E4:I33 digunakan sesuai baseline.",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A11",
+            "name": "Simple Kind To Skin Refreshing Facial Wash",
+            "brand": "Simple",
+            "scores": {
+                "C1": 1,
+                "C2": 2,
+                "C3": 1,
+                "C4": 1,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Jenis kulit lain tanpa klaim kulit berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "10 Rekomendasi Facial Wash untuk Kulit Berminyak Terbaik [Mencerahkan Wajah Kusam] (Terbaru Tahun 2026) | mybest",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Catatan kolom audit C1 (2) berbeda dengan matriks aktif (1); matriks aktif E4:I33 digunakan sesuai baseline.",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "2",
+                "c3_audit_note": "1"
+            }
+        },
+        {
+            "code": "A12",
+            "name": "CeraVe Blemish Control Cleanser",
+            "brand": "CeraVe",
+            "scores": {
+                "C1": 3,
+                "C2": 5,
+                "C3": 4,
+                "C4": 2,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp100.000 ke atas / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "10 Rekomendasi Facial Wash untuk Kulit Berminyak Terbaik [Mencerahkan Wajah Kusam] (Terbaru Tahun 2026) | mybest",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "3",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A13",
+            "name": "Acnemed Facial Wash for Oily Skin",
+            "brand": "Acnemed",
+            "scores": {
+                "C1": 4,
+                "C2": 2,
+                "C3": 4,
+                "C4": 1,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "10 Rekomendasi Facial Wash untuk Kulit Berminyak Terbaik [Mencerahkan Wajah Kusam] (Terbaru Tahun 2026) | mybest",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A14",
+            "name": "Safi White Expert Oil Control & Anti Acne Facial Cleanser",
+            "brand": "Safi",
+            "scores": {
+                "C1": 3,
+                "C2": 2,
+                "C3": 4,
+                "C4": 2,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "10 Rekomendasi Facial Wash untuk Kulit Berminyak Terbaik [Mencerahkan Wajah Kusam] (Terbaru Tahun 2026) | mybest",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4*, C3_audit=—).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4*",
+                "c3_audit_note": "—"
+            }
+        },
+        {
+            "code": "A15",
+            "name": "ELFormula Daily Gentle Low pH Facial Cleanser",
+            "brand": "ELFormula",
+            "scores": {
+                "C1": 4,
+                "C2": 4,
+                "C3": 4,
+                "C4": 3,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp75.000 – Rp99.999 / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "10 Rekomendasi Facial Wash untuk Kulit Berminyak Terbaik [Mencerahkan Wajah Kusam] (Terbaru Tahun 2026) | mybest",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=—, C3_audit=4).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "—",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A16",
+            "name": "Bioderma Sébium Gel Moussant",
+            "brand": "Bioderma",
+            "scores": {
+                "C1": 3,
+                "C2": 5,
+                "C3": 1,
+                "C4": 1,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp100.000 ke atas / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.bioderma.co.id/produk-kami/sebium/gel-moussant",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "3",
+                "c3_audit_note": "1"
+            }
+        },
+        {
+            "code": "A17",
+            "name": "OXY Perfect Wash",
+            "brand": "OXY",
+            "scores": {
+                "C1": 1,
+                "C2": 2,
+                "C3": 4,
+                "C4": 1,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Jenis kulit lain tanpa klaim kulit berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://rohto.co.id/product/detail/oxy-perfect-wash",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4*, C3_audit=—).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4*",
+                "c3_audit_note": "—"
+            }
+        },
+        {
+            "code": "A18",
+            "name": "ERHA Intense Oil Control Facial Wash",
+            "brand": "ERHA",
+            "scores": {
+                "C1": 4,
+                "C2": 3,
+                "C3": 4,
+                "C4": 1,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp50.000 – Rp74.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://www.erhastore.co.id/hiserha-intense-oil-control-facial-wash-100gr?srsltid=AYCX9vKigHM-a1aE5GRIR-O3Q8bwS9ceeRdsLOUgzDdRjpxTyBTPw8R9",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4, C3_audit=—).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "—"
+            }
+        },
+        {
+            "code": "A19",
+            "name": "La Roche-Posay Effaclar Supramolecular Cleanser",
+            "brand": "La Roche-Posay",
+            "scores": {
+                "C1": 4,
+                "C2": 5,
+                "C3": 4,
+                "C4": 3,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp100.000 ke atas / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.larocheposay.co.id/effaclar/effaclar-supramolecular-cleanser",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A20",
+            "name": "Kahf Triple Action Oil and Comedo Defense Face Wash",
+            "brand": "Kahf",
+            "scores": {
+                "C1": 4,
+                "C2": 2,
+                "C3": 4,
+                "C4": 4,
+                "C5": 2
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Cream / Pasta",
+            "source_reference": "https://www.kahfeveryday.com/product/kahf-triple-action-oil-and-comedo-defense-face-wash/",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A21",
+            "name": "Pigeon Teens Facial Foam Deep Cleansing & Oil Control",
+            "brand": "Pigeon Teens",
+            "scores": {
+                "C1": 4,
+                "C2": 2,
+                "C3": 2,
+                "C4": 3,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://reviews.femaledaily.com/products/cleanser/facial-wash/pigeon-teens/pigeon-teens-facial-foam-deep-cleansing-and-oil-control-for-oily-skin-2?cat=&cat_id=0&age_range=&skin_type=&skin_tone=&skin_undertone=&hair_texture=&hair_type=&order=newest&page=1",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "2"
+            }
+        },
+        {
+            "code": "A22",
+            "name": "Hada Labo Tamagohada Ultimate Mild Peeling Face Wash",
+            "brand": "Hada Labo",
+            "scores": {
+                "C1": 2,
+                "C2": 3,
+                "C3": 4,
+                "C4": 4,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Semua jenis kulit",
+            "price_category_label": "Rp50.000 – Rp74.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://reviews.femaledaily.com/products/cleanser/facial-wash/hada-labo/tamagohada-mild-peeling-face-wash-11",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "2",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A23",
+            "name": "NMW Acne Cleanser",
+            "brand": "NMW",
+            "scores": {
+                "C1": 4,
+                "C2": 5,
+                "C3": 4,
+                "C4": 1,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp100.000 ke atas / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.nmwclinic.co.id/products/nmw-acne-cleanser",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A24",
+            "name": "HNH Skincare Facial Wash Acne Glow",
+            "brand": "HNH Skincare",
+            "scores": {
+                "C1": 4,
+                "C2": 4,
+                "C3": 4,
+                "C4": 1,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp75.000 – Rp99.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://hnhskincare.id/produk/facial-wash-acne-glow/",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A25",
+            "name": "Auraderm Facial Wash Oily Skin",
+            "brand": "Auraderm",
+            "scores": {
+                "C1": 4,
+                "C2": 4,
+                "C3": 1,
+                "C4": 2,
+                "C5": 2
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp75.000 – Rp99.999 / 100 ml",
+            "texture_category_label": "Cream / Pasta",
+            "source_reference": "https://auraderma.co.id/produk",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4, C3_audit=—).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "—"
+            }
+        },
+        {
+            "code": "A26",
+            "name": "Innisfree Volcanic Pore BHA Cleansing Foam",
+            "brand": "Innisfree",
+            "scores": {
+                "C1": 3,
+                "C2": 5,
+                "C3": 4,
+                "C4": 3,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp100.000 ke atas / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://www.watsons.co.id/id/innisfree-volcanic-bha-pore-cleansing-foam-150ml/p/BP_76374",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "3",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A27",
+            "name": "Garnier Pure Active Anti-Acne White Foam",
+            "brand": "Garnier",
+            "scores": {
+                "C1": 4,
+                "C2": 2,
+                "C3": 4,
+                "C4": 4,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://www.garnier.co.id/tentang-brands/pure-active/anti-acne-white/pure-active-anti-acne-white-foam-facial-cleanser",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4",
+                "c3_audit_note": "4"
+            }
+        },
+        {
+            "code": "A28",
+            "name": "Eucerin DermoPure Pro Acne Cleansing Foam",
+            "brand": "Eucerin",
+            "scores": {
+                "C1": 2,
+                "C2": 5,
+                "C3": 4,
+                "C4": 1,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Semua jenis kulit",
+            "price_category_label": "Rp100.000 ke atas / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://shopee.co.id/Eucerin-Dermopure-Pro-Acne-cleansing-foam-correcting-gel-to-foam-sabun-cuci-muka-yg-jerawat-i.4433276.50203447938",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=2*, C3_audit=4*).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "2*",
+                "c3_audit_note": "4*"
+            }
+        },
+        {
+            "code": "A29",
+            "name": "Biore Pore & Oil Clear Facial Foam",
+            "brand": "Biore",
+            "scores": {
+                "C1": 4,
+                "C2": 3,
+                "C3": 1,
+                "C4": 4,
+                "C5": 3
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Khusus kulit berminyak",
+            "price_category_label": "Rp50.000 – Rp74.999 / 100 ml",
+            "texture_category_label": "Creamy foam / Whipped foam / Liquid",
+            "source_reference": "https://www.halodoc.com/obat-dan-vitamin/biore-facial-foam-pore-dan-oil-clear-100-g?srsltid=AYCX9vJqvykV_DE06sHvNmS9Rgg2IJitOk_xFcmSmB2G9nF5ReQR4Fl3",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4*, C3_audit=—).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4*",
+                "c3_audit_note": "—"
+            }
+        },
+        {
+            "code": "A30",
+            "name": "Scora Salicylic Acid Gentle Low pH Cleanser",
+            "brand": "Scora",
+            "scores": {
+                "C1": 3,
+                "C2": 2,
+                "C3": 4,
+                "C4": 3,
+                "C5": 4
+            },
+            "actual_price_idr": null,
+            "package_volume_value": null,
+            "package_volume_unit": null,
+            "price_per_100ml_idr": null,
+            "active_ingredients_verified": null,
+            "skin_type_claim_label": "Kulit kombinasi dan berminyak",
+            "price_category_label": "Rp25.000 – Rp49.999 / 100 ml",
+            "texture_category_label": "Gel / Gel-to-foam / Foam cleanser",
+            "source_reference": "https://www.watsons.co.id/id/scora-scora-salicylic-acid-gentle-low-ph-cleanser-100ml/p/BP_42517",
+            "data_type": "Real",
+            "verification_status": "partial_needs_verification",
+            "audit_notes": [
+                "Bukti C1/C3 pada catatan audit workbook bertanda perlu verifikasi ulang (C1_audit=4*, C3_audit=4).",
+                "Harga aktual (Rp) dan volume kemasan (ml/gr) belum tercantum dalam workbook Excel."
+            ],
+            "excel_audit_columns": {
+                "c1_audit_note": "4*",
+                "c3_audit_note": "4"
+            }
+        }
+    ],
+    "respondents": [
+        {
+            "code": "N1",
+            "label": "Narasumber 1 (Konsumen Kulit Berminyak)",
+            "profile_summary": "Konsumen skincare kulit berminyak usia 15+ tahun (identitas pribadi dianonimisasi)",
+            "confirmation_status": "confirmed",
+            "notes": "Data wawancara asli N1 langsung konsisten (CR = 0.0152507193)."
+        },
+        {
+            "code": "N2",
+            "label": "Narasumber 2 (Konsumen Kulit Berminyak)",
+            "profile_summary": "Konsumen skincare kulit berminyak usia 15+ tahun (identitas pribadi dianonimisasi)",
+            "confirmation_status": "pending_reconfirmation",
+            "notes": "Wawancara asli N2 tidak konsisten (CR > 0.10). Matriks revisi N2 di sheet AHP narsum 2 konsisten secara matematis (CR = 0.0717866651), tetapi menunggu bukti konfirmasi ulang narasumber sebelum diterbitkan resmi."
+        }
+    ],
+    "ahp_sessions": {
+        "N1_original": {
+            "code": "AHP-N1-ORIGINAL",
+            "respondent_code": "N1",
+            "session_type": "respondent_original",
+            "is_simulation": false,
+            "confirmation_status": "confirmed",
+            "matrix": [
+                [
+                    1,
+                    0.3333333333333333,
+                    0.5,
+                    0.25,
+                    2
+                ],
+                [
+                    3,
+                    1,
+                    2,
+                    0.5,
+                    4
+                ],
+                [
+                    2,
+                    0.5,
+                    1,
+                    0.3333333333333333,
+                    3
+                ],
+                [
+                    4,
+                    2,
+                    3,
+                    1,
+                    5
+                ],
+                [
+                    0.5,
+                    0.25,
+                    0.3333333333333333,
+                    0.2,
+                    1
+                ]
+            ],
+            "upper_pairs": [
+                [
+                    "C1",
+                    "C2",
+                    0.3333333333333333,
+                    "C2",
+                    3
+                ],
+                [
+                    "C1",
+                    "C3",
+                    0.5,
+                    "C3",
+                    2
+                ],
+                [
+                    "C1",
+                    "C4",
+                    0.25,
+                    "C4",
+                    4
+                ],
+                [
+                    "C1",
+                    "C5",
+                    2,
+                    "C1",
+                    2
+                ],
+                [
+                    "C2",
+                    "C3",
+                    2,
+                    "C2",
+                    2
+                ],
+                [
+                    "C2",
+                    "C4",
+                    0.5,
+                    "C4",
+                    2
+                ],
+                [
+                    "C2",
+                    "C5",
+                    4,
+                    "C2",
+                    4
+                ],
+                [
+                    "C3",
+                    "C4",
+                    0.3333333333333333,
+                    "C4",
+                    3
+                ],
+                [
+                    "C3",
+                    "C5",
+                    3,
+                    "C3",
+                    3
+                ],
+                [
+                    "C4",
+                    "C5",
+                    5,
+                    "C4",
+                    5
+                ]
+            ],
+            "validation_benchmark": {
+                "weights": [
+                    0.09857277288697212,
+                    0.26178798811673504,
+                    0.1610504069885031,
+                    0.41621244545530517,
+                    0.06237638655248462
+                ],
+                "lambda_max": 5.0683232223901475,
+                "ci": 0.017080805597536886,
+                "cr": 0.015250719283515075,
+                "is_consistent": true
+            }
+        },
+        "N2_original_raw": {
+            "code": "AHP-N2-RAW-ORIGINAL",
+            "respondent_code": "N2",
+            "session_type": "respondent_original_inconsistent",
+            "is_simulation": false,
+            "confirmation_status": "superseded_inconsistent",
+            "matrix": [
+                [
+                    1,
+                    0.14285714285714285,
+                    0.1111111111111111,
+                    0.14285714285714285,
+                    8
+                ],
+                [
+                    7,
+                    1,
+                    4,
+                    0.14285714285714285,
+                    7
+                ],
+                [
+                    9,
+                    0.25,
+                    1,
+                    8,
+                    8
+                ],
+                [
+                    7,
+                    7,
+                    0.125,
+                    1,
+                    8
+                ],
+                [
+                    0.125,
+                    0.14285714285714285,
+                    0.125,
+                    0.125,
+                    1
+                ]
+            ],
+            "upper_pairs": [
+                [
+                    "C1",
+                    "C2",
+                    0.14285714285714285,
+                    "C2",
+                    7
+                ],
+                [
+                    "C1",
+                    "C3",
+                    0.1111111111111111,
+                    "C3",
+                    9
+                ],
+                [
+                    "C1",
+                    "C4",
+                    0.14285714285714285,
+                    "C4",
+                    7
+                ],
+                [
+                    "C1",
+                    "C5",
+                    8,
+                    "C1",
+                    8
+                ],
+                [
+                    "C2",
+                    "C3",
+                    4,
+                    "C2",
+                    4
+                ],
+                [
+                    "C2",
+                    "C4",
+                    0.14285714285714285,
+                    "C4",
+                    7
+                ],
+                [
+                    "C2",
+                    "C5",
+                    7,
+                    "C2",
+                    7
+                ],
+                [
+                    "C3",
+                    "C4",
+                    8,
+                    "C3",
+                    8
+                ],
+                [
+                    "C3",
+                    "C5",
+                    8,
+                    "C3",
+                    8
+                ],
+                [
+                    "C4",
+                    "C5",
+                    8,
+                    "C4",
+                    8
+                ]
+            ],
+            "validation_benchmark": {
+                "weights": [
+                    0.06881856662627958,
+                    0.27747090148438874,
+                    0.3377938143634382,
+                    0.2979634088363169,
+                    0.017953308689576574
+                ],
+                "lambda_max": 8.28647316229051,
+                "ci": 0.8216182905726277,
+                "cr": 0.7335877594398461,
+                "is_consistent": false
+            }
+        },
+        "N2_revised": {
+            "code": "AHP-N2-REVISED",
+            "respondent_code": "N2",
+            "session_type": "respondent_revised",
+            "is_simulation": true,
+            "confirmation_status": "pending_reconfirmation",
+            "matrix": [
+                [
+                    1,
+                    0.5,
+                    0.25,
+                    0.5,
+                    2
+                ],
+                [
+                    2,
+                    1,
+                    2,
+                    0.5,
+                    4
+                ],
+                [
+                    4,
+                    0.5,
+                    1,
+                    0.3333333333333333,
+                    3
+                ],
+                [
+                    2,
+                    2,
+                    3,
+                    1,
+                    5
+                ],
+                [
+                    0.5,
+                    0.25,
+                    0.3333333333333333,
+                    0.2,
+                    1
+                ]
+            ],
+            "upper_pairs": [
+                [
+                    "C1",
+                    "C2",
+                    0.5,
+                    "C2",
+                    2
+                ],
+                [
+                    "C1",
+                    "C3",
+                    0.25,
+                    "C3",
+                    4
+                ],
+                [
+                    "C1",
+                    "C4",
+                    0.5,
+                    "C4",
+                    2
+                ],
+                [
+                    "C1",
+                    "C5",
+                    2,
+                    "C1",
+                    2
+                ],
+                [
+                    "C2",
+                    "C3",
+                    2,
+                    "C2",
+                    2
+                ],
+                [
+                    "C2",
+                    "C4",
+                    0.5,
+                    "C4",
+                    2
+                ],
+                [
+                    "C2",
+                    "C5",
+                    4,
+                    "C2",
+                    4
+                ],
+                [
+                    "C3",
+                    "C4",
+                    0.3333333333333333,
+                    "C4",
+                    3
+                ],
+                [
+                    "C3",
+                    "C5",
+                    3,
+                    "C3",
+                    3
+                ],
+                [
+                    "C4",
+                    "C5",
+                    5,
+                    "C4",
+                    5
+                ]
+            ],
+            "validation_benchmark": {
+                "weights": [
+                    0.118317330929707,
+                    0.2427305979020522,
+                    0.20443547438962262,
+                    0.3729761858107667,
+                    0.0615404109678515
+                ],
+                "lambda_max": 5.321604259726752,
+                "ci": 0.08040106493168797,
+                "cr": 0.07178666511757854,
+                "is_consistent": true
+            }
+        },
+        "AIJ_combined": {
+            "code": "AHP-AIJ-COMBINED-SIM",
+            "respondent_code": null,
+            "member_sessions": [
+                "AHP-N1-ORIGINAL",
+                "AHP-N2-REVISED"
+            ],
+            "session_type": "aij_combined",
+            "is_simulation": true,
+            "confirmation_status": "pending_n2_reconfirmation",
+            "matrix": [
+                [
+                    1,
+                    0.408248290463863,
+                    0.3535533905932738,
+                    0.3535533905932738,
+                    2
+                ],
+                [
+                    2.449489742783178,
+                    1,
+                    2,
+                    0.5,
+                    4
+                ],
+                [
+                    2.8284271247461903,
+                    0.5,
+                    1,
+                    0.3333333333333333,
+                    3
+                ],
+                [
+                    2.8284271247461903,
+                    2,
+                    3,
+                    1,
+                    5
+                ],
+                [
+                    0.5,
+                    0.25,
+                    0.3333333333333333,
+                    0.2,
+                    1
+                ]
+            ],
+            "validation_benchmark": {
+                "weights": [
+                    0.10732100834357403,
+                    0.2541419931892084,
+                    0.1807749094163233,
+                    0.3952666811613533,
+                    0.062495407889541
+                ],
+                "lambda_max": 5.143266599387387,
+                "ci": 0.03581664984684685,
+                "cr": 0.031979151648970396,
+                "is_consistent": true
+            }
+        }
+    },
+    "excel_formula_audit_findings": [
+        {
+            "sheet": "SAW (FIX narsum 1)",
+            "cell": "C21",
+            "alternative": "A1",
+            "formula": "MIN('Kriteria per alternatif '!F4/'Kriteria per alternatif '!F4)",
+            "issue": "Formula normalisasi cost C2 tidak menggunakan rentang penuh F4:F33 (hanya merujuk sel tunggal F4). Nilai kebetulan benar karena F4=2 adalah nilai minimum saat ini, namun akan salah jika data harga berubah."
+        },
+        {
+            "sheet": "SAW (FIX narsum 1)",
+            "cell": "C22",
+            "alternative": "A2",
+            "formula": "MIN('Kriteria per alternatif '!F4/'Kriteria per alternatif '!F5)",
+            "issue": "Formula normalisasi cost C2 tidak menggunakan rentang penuh F4:F33 (hanya merujuk sel tunggal F4). Nilai kebetulan benar karena F4=2 adalah nilai minimum saat ini, namun akan salah jika data harga berubah."
+        },
+        {
+            "sheet": "SAW (FIX narsum 1)",
+            "cell": "C23",
+            "alternative": "A3",
+            "formula": "MIN('Kriteria per alternatif '!F4)/'Kriteria per alternatif '!F6",
+            "issue": "Formula normalisasi cost C2 tidak menggunakan rentang penuh F4:F33 (hanya merujuk sel tunggal F4). Nilai kebetulan benar karena F4=2 adalah nilai minimum saat ini, namun akan salah jika data harga berubah."
+        },
+        {
+            "sheet": "SAW (FIX narsum 1)",
+            "cell": "C24",
+            "alternative": "A4",
+            "formula": "MIN('Kriteria per alternatif '!F4)/'Kriteria per alternatif '!F7",
+            "issue": "Formula normalisasi cost C2 tidak menggunakan rentang penuh F4:F33 (hanya merujuk sel tunggal F4). Nilai kebetulan benar karena F4=2 adalah nilai minimum saat ini, namun akan salah jika data harga berubah."
+        },
+        {
+            "sheet": "SAW (FIX narsum 2)",
+            "cell": "C21",
+            "alternative": "A1",
+            "formula": "MIN('Kriteria per alternatif '!F4/'Kriteria per alternatif '!F4)",
+            "issue": "Formula normalisasi cost C2 tidak menggunakan rentang penuh F4:F33 (hanya merujuk sel tunggal F4). Nilai kebetulan benar karena F4=2 adalah nilai minimum saat ini, namun akan salah jika data harga berubah."
+        },
+        {
+            "sheet": "SAW (FIX narsum 2)",
+            "cell": "C22",
+            "alternative": "A2",
+            "formula": "MIN('Kriteria per alternatif '!F4/'Kriteria per alternatif '!F5)",
+            "issue": "Formula normalisasi cost C2 tidak menggunakan rentang penuh F4:F33 (hanya merujuk sel tunggal F4). Nilai kebetulan benar karena F4=2 adalah nilai minimum saat ini, namun akan salah jika data harga berubah."
+        },
+        {
+            "sheet": "SAW (FIX narsum 2)",
+            "cell": "C23",
+            "alternative": "A3",
+            "formula": "MIN('Kriteria per alternatif '!F4)/'Kriteria per alternatif '!F6",
+            "issue": "Formula normalisasi cost C2 tidak menggunakan rentang penuh F4:F33 (hanya merujuk sel tunggal F4). Nilai kebetulan benar karena F4=2 adalah nilai minimum saat ini, namun akan salah jika data harga berubah."
+        },
+        {
+            "sheet": "SAW (FIX narsum 2)",
+            "cell": "C24",
+            "alternative": "A4",
+            "formula": "MIN('Kriteria per alternatif '!F4)/'Kriteria per alternatif '!F7",
+            "issue": "Formula normalisasi cost C2 tidak menggunakan rentang penuh F4:F33 (hanya merujuk sel tunggal F4). Nilai kebetulan benar karena F4=2 adalah nilai minimum saat ini, namun akan salah jika data harga berubah."
+        }
+    ],
+    "saw_validation_benchmarks": {
+        "dividers": {
+            "C1": 4,
+            "C2": 2,
+            "C3": 4,
+            "C4": 4,
+            "C5": 4
+        },
+        "N1": [
+            {
+                "code": "A27",
+                "numeric_code": 27,
+                "name": "Garnier Pure Active Anti-Acne White Foam",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.41621244545530517,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.9844059033618788,
+                "rank": 1
+            },
+            {
+                "code": "A6",
+                "numeric_code": 6,
+                "name": "Wardah Perfect Bright Creamy Foam Brightening Oil Control",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.41621244545530517,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.975356806778257,
+                "rank": 2
+            },
+            {
+                "code": "A20",
+                "numeric_code": 20,
+                "name": "Kahf Triple Action Oil and Comedo Defense Face Wash",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 0.5
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.41621244545530517,
+                    "C5": 0.03118819327624231
+                },
+                "preference_score": 0.9688118067237577,
+                "rank": 3
+            },
+            {
+                "code": "A7",
+                "numeric_code": 7,
+                "name": "Clean & Clear Daily Pore Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.8959468886361737,
+                "rank": 4
+            },
+            {
+                "code": "A2",
+                "numeric_code": 2,
+                "name": "Emina Bright Stuff for Acne Prone Skin Face Wash",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.8713036954144309,
+                "rank": 5
+            },
+            {
+                "code": "A30",
+                "numeric_code": 30,
+                "name": "Scora Salicylic Acid Gentle Low pH Cleanser",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.8713036954144309,
+                "rank": 5
+            },
+            {
+                "code": "A8",
+                "numeric_code": 8,
+                "name": "Sariayu Acne Care Facial Foam",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.8557095987763097,
+                "rank": 7
+            },
+            {
+                "code": "A22",
+                "numeric_code": 22,
+                "name": "Hada Labo Tamagohada Ultimate Mild Peeling Face Wash",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.6666666666666666,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.04928638644348606,
+                    "C2": 0.17452532541115667,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.41621244545530517,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.8478568542128144,
+                "rank": 8
+            },
+            {
+                "code": "A21",
+                "numeric_code": 21,
+                "name": "Pigeon Teens Facial Foam Deep Cleansing & Oil Control",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 0.5,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.08052520349425155,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.7998275885038011,
+                "rank": 9
+            },
+            {
+                "code": "A29",
+                "numeric_code": 29,
+                "name": "Biore Pore & Oil Clear Facial Foam",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.6666666666666666,
+                    "C3": 0.25,
+                    "C4": 1,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.17452532541115667,
+                    "C3": 0.04026260174712577,
+                    "C4": 0.41621244545530517,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.7763554354149232,
+                "rank": 10
+            },
+            {
+                "code": "A15",
+                "numeric_code": 15,
+                "name": "ELFormula Daily Gentle Low pH Facial Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.5,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.13089399405836752,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.7650528945778063,
+                "rank": 11
+            },
+            {
+                "code": "A14",
+                "numeric_code": 14,
+                "name": "Safi White Expert Oil Control & Anti Acne Facial Cleanser",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.5,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.20810622272765258,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.7516564874124834,
+                "rank": 12
+            },
+            {
+                "code": "A5",
+                "numeric_code": 5,
+                "name": "Cetaphil Oily Skin Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.10471519524669402,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.7388740957661328,
+                "rank": 13
+            },
+            {
+                "code": "A19",
+                "numeric_code": 19,
+                "name": "La Roche-Posay Effaclar Supramolecular Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.10471519524669402,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.7388740957661328,
+                "rank": 13
+            },
+            {
+                "code": "A3",
+                "numeric_code": 3,
+                "name": "Acnes Creamy Wash",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 0.25,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.04026260174712577,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.7349217935349324,
+                "rank": 15
+            },
+            {
+                "code": "A9",
+                "numeric_code": 9,
+                "name": "Senka Perfect Whip Acne Care",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.5,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.13089399405836752,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.7248156047179422,
+                "rank": 16
+            },
+            {
+                "code": "A26",
+                "numeric_code": 26,
+                "name": "Innisfree Volcanic Pore BHA Cleansing Foam",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.10471519524669402,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.6986368059062686,
+                "rank": 17
+            },
+            {
+                "code": "A10",
+                "numeric_code": 10,
+                "name": "La Roche-Posay Effaclar Foaming Gel Cleanser",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.04928638644348606,
+                    "C2": 0.10471519524669402,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.6895877093226468,
+                "rank": 18
+            },
+            {
+                "code": "A13",
+                "numeric_code": 13,
+                "name": "Acnemed Facial Wash for Oily Skin",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.10405311136382629,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.6722465692704,
+                "rank": 19
+            },
+            {
+                "code": "A4",
+                "numeric_code": 4,
+                "name": "COSRX Low pH Good Morning Gel Cleanser",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.4,
+                    "C3": 0.75,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.04928638644348606,
+                    "C2": 0.10471519524669402,
+                    "C3": 0.12078780524137732,
+                    "C4": 0.3121593340914789,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.6493251075755209,
+                "rank": 20
+            },
+            {
+                "code": "A12",
+                "numeric_code": 12,
+                "name": "CeraVe Blemish Control Cleanser",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.5,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.10471519524669402,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.20810622272765258,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.6101777911805635,
+                "rank": 21
+            },
+            {
+                "code": "A17",
+                "numeric_code": 17,
+                "name": "OXY Perfect Wash",
+                "normalized": {
+                    "C1": 0.25,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.02464319322174303,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.10405311136382629,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.598316989605171,
+                "rank": 22
+            },
+            {
+                "code": "A1",
+                "numeric_code": 1,
+                "name": "Facerinna Low pH B5 Gel Cleanser",
+                "normalized": {
+                    "C1": 0.25,
+                    "C2": 1,
+                    "C3": 0.25,
+                    "C4": 0.5,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.02464319322174303,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.04026260174712577,
+                    "C4": 0.20810622272765258,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.5971763923657409,
+                "rank": 23
+            },
+            {
+                "code": "A18",
+                "numeric_code": 18,
+                "name": "ERHA Intense Oil Control Facial Wash",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.6666666666666666,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.17452532541115667,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.10405311136382629,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.5849839065648217,
+                "rank": 24
+            },
+            {
+                "code": "A24",
+                "numeric_code": 24,
+                "name": "HNH Skincare Facial Wash Acne Glow",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.5,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.13089399405836752,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.10405311136382629,
+                    "C5": 0.046782289914363465
+                },
+                "preference_score": 0.5413525752120325,
+                "rank": 25
+            },
+            {
+                "code": "A23",
+                "numeric_code": 23,
+                "name": "NMW Acne Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.10471519524669402,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.10405311136382629,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.5307678730384802,
+                "rank": 26
+            },
+            {
+                "code": "A25",
+                "numeric_code": 25,
+                "name": "Auraderm Facial Wash Oily Skin",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.5,
+                    "C3": 0.25,
+                    "C4": 0.5,
+                    "C5": 0.5
+                },
+                "contributions": {
+                    "C1": 0.09857277288697212,
+                    "C2": 0.13089399405836752,
+                    "C3": 0.04026260174712577,
+                    "C4": 0.20810622272765258,
+                    "C5": 0.03118819327624231
+                },
+                "preference_score": 0.5090237846963603,
+                "rank": 27
+            },
+            {
+                "code": "A11",
+                "numeric_code": 11,
+                "name": "Simple Kind To Skin Refreshing Facial Wash",
+                "normalized": {
+                    "C1": 0.25,
+                    "C2": 1,
+                    "C3": 0.25,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.02464319322174303,
+                    "C2": 0.26178798811673504,
+                    "C3": 0.04026260174712577,
+                    "C4": 0.10405311136382629,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.4931232810019147,
+                "rank": 28
+            },
+            {
+                "code": "A28",
+                "numeric_code": 28,
+                "name": "Eucerin DermoPure Pro Acne Cleansing Foam",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.04928638644348606,
+                    "C2": 0.10471519524669402,
+                    "C3": 0.1610504069885031,
+                    "C4": 0.10405311136382629,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.48148148659499407,
+                "rank": 29
+            },
+            {
+                "code": "A16",
+                "numeric_code": 16,
+                "name": "Bioderma Sébium Gel Moussant",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.4,
+                    "C3": 0.25,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.07392957966522909,
+                    "C2": 0.10471519524669402,
+                    "C3": 0.04026260174712577,
+                    "C4": 0.10405311136382629,
+                    "C5": 0.06237638655248462
+                },
+                "preference_score": 0.38533687457535976,
+                "rank": 30
+            }
+        ],
+        "N2": [
+            {
+                "code": "A27",
+                "numeric_code": 27,
+                "name": "Garnier Pure Active Anti-Acne White Foam",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.3729761858107667,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.9846148972580372,
+                "rank": 1
+            },
+            {
+                "code": "A6",
+                "numeric_code": 6,
+                "name": "Wardah Perfect Bright Creamy Foam Brightening Oil Control",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.3729761858107667,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.9704206672675733,
+                "rank": 2
+            },
+            {
+                "code": "A20",
+                "numeric_code": 20,
+                "name": "Kahf Triple Action Oil and Comedo Defense Face Wash",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 0.5
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.3729761858107667,
+                    "C5": 0.03077020548392575
+                },
+                "preference_score": 0.9692297945160743,
+                "rank": 3
+            },
+            {
+                "code": "A7",
+                "numeric_code": 7,
+                "name": "Clean & Clear Daily Pore Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.9067559535473082,
+                "rank": 4
+            },
+            {
+                "code": "A2",
+                "numeric_code": 2,
+                "name": "Emina Bright Stuff for Acne Prone Skin Face Wash",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.8771766208148815,
+                "rank": 5
+            },
+            {
+                "code": "A30",
+                "numeric_code": 30,
+                "name": "Scora Salicylic Acid Gentle Low pH Cleanser",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.8771766208148815,
+                "rank": 5
+            },
+            {
+                "code": "A8",
+                "numeric_code": 8,
+                "name": "Sariayu Acne Care Facial Foam",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.8617915180729186,
+                "rank": 7
+            },
+            {
+                "code": "A22",
+                "numeric_code": 22,
+                "name": "Hada Labo Tamagohada Ultimate Mild Peeling Face Wash",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.6666666666666666,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.0591586654648535,
+                    "C2": 0.16182039860136813,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.3729761858107667,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.8445460324924996,
+                "rank": 8
+            },
+            {
+                "code": "A21",
+                "numeric_code": 21,
+                "name": "Pigeon Teens Facial Foam Deep Cleansing & Oil Control",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 0.5,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.10221773719481131,
+                    "C4": 0.279732139358075,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.7891531136105342,
+                "rank": 9
+            },
+            {
+                "code": "A15",
+                "numeric_code": 15,
+                "name": "ELFormula Daily Gentle Low pH Facial Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.5,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.1213652989510261,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.7853906545962821,
+                "rank": 10
+            },
+            {
+                "code": "A14",
+                "numeric_code": 14,
+                "name": "Safi White Expert Oil Control & Anti Acne Facial Cleanser",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.5,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.18648809290538335,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.7685474716202271,
+                "rank": 11
+            },
+            {
+                "code": "A5",
+                "numeric_code": 5,
+                "name": "Cetaphil Oily Skin Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.09709223916082088,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.7611175948060769,
+                "rank": 12
+            },
+            {
+                "code": "A19",
+                "numeric_code": 19,
+                "name": "La Roche-Posay Effaclar Supramolecular Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.09709223916082088,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.7611175948060769,
+                "rank": 12
+            },
+            {
+                "code": "A29",
+                "numeric_code": 29,
+                "name": "Biore Pore & Oil Clear Facial Foam",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.6666666666666666,
+                    "C3": 0.25,
+                    "C4": 1,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.16182039860136813,
+                    "C3": 0.051108868597405654,
+                    "C4": 0.3729761858107667,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.7503780921651361,
+                "rank": 14
+            },
+            {
+                "code": "A9",
+                "numeric_code": 9,
+                "name": "Senka Perfect Whip Acne Care",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.5,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.1213652989510261,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.7404262191218925,
+                "rank": 15
+            },
+            {
+                "code": "A26",
+                "numeric_code": 26,
+                "name": "Innisfree Volcanic Pore BHA Cleansing Foam",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.09709223916082088,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.7161531593316873,
+                "rank": 16
+            },
+            {
+                "code": "A3",
+                "numeric_code": 3,
+                "name": "Acnes Creamy Wash",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 0.25,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.051108868597405654,
+                    "C4": 0.279732139358075,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.7084649122807017,
+                "rank": 17
+            },
+            {
+                "code": "A13",
+                "numeric_code": 13,
+                "name": "Acnemed Facial Wash for Oily Skin",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.09324404645269167,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.7048827578999621,
+                "rank": 18
+            },
+            {
+                "code": "A10",
+                "numeric_code": 10,
+                "name": "La Roche-Posay Effaclar Foaming Gel Cleanser",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.0591586654648535,
+                    "C2": 0.09709223916082088,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.279732139358075,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.7019589293412234,
+                "rank": 19
+            },
+            {
+                "code": "A4",
+                "numeric_code": 4,
+                "name": "COSRX Low pH Good Morning Gel Cleanser",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.4,
+                    "C3": 0.75,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.0591586654648535,
+                    "C2": 0.09709223916082088,
+                    "C3": 0.15332660579221696,
+                    "C4": 0.279732139358075,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.6508500607438178,
+                "rank": 20
+            },
+            {
+                "code": "A12",
+                "numeric_code": 12,
+                "name": "CeraVe Blemish Control Cleanser",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.5,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.09709223916082088,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.18648809290538335,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.6382942156209586,
+                "rank": 21
+            },
+            {
+                "code": "A18",
+                "numeric_code": 18,
+                "name": "ERHA Intense Oil Control Facial Wash",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.6666666666666666,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.16182039860136813,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.09324404645269167,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.623972558599278,
+                "rank": 22
+            },
+            {
+                "code": "A17",
+                "numeric_code": 17,
+                "name": "OXY Perfect Wash",
+                "normalized": {
+                    "C1": 0.25,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.02957933273242675,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.09324404645269167,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.6161447597026819,
+                "rank": 23
+            },
+            {
+                "code": "A24",
+                "numeric_code": 24,
+                "name": "HNH Skincare Facial Wash Acne Glow",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.5,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.1213652989510261,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.09324404645269167,
+                    "C5": 0.04615530822588862
+                },
+                "preference_score": 0.583517458948936,
+                "rank": 24
+            },
+            {
+                "code": "A23",
+                "numeric_code": 23,
+                "name": "NMW Acne Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.09709223916082088,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.09324404645269167,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.5746295019006936,
+                "rank": 25
+            },
+            {
+                "code": "A1",
+                "numeric_code": 1,
+                "name": "Facerinna Low pH B5 Gel Cleanser",
+                "normalized": {
+                    "C1": 0.25,
+                    "C2": 1,
+                    "C3": 0.25,
+                    "C4": 0.5,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.02957933273242675,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.051108868597405654,
+                    "C4": 0.18648809290538335,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.5714473031051194,
+                "rank": 26
+            },
+            {
+                "code": "A28",
+                "numeric_code": 28,
+                "name": "Eucerin DermoPure Pro Acne Cleansing Foam",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.0591586654648535,
+                    "C2": 0.09709223916082088,
+                    "C3": 0.20443547438962262,
+                    "C4": 0.09324404645269167,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.5154708364358401,
+                "rank": 27
+            },
+            {
+                "code": "A25",
+                "numeric_code": 25,
+                "name": "Auraderm Facial Wash Oily Skin",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.5,
+                    "C3": 0.25,
+                    "C4": 0.5,
+                    "C5": 0.5
+                },
+                "contributions": {
+                    "C1": 0.118317330929707,
+                    "C2": 0.1213652989510261,
+                    "C3": 0.051108868597405654,
+                    "C4": 0.18648809290538335,
+                    "C5": 0.03077020548392575
+                },
+                "preference_score": 0.5080497968674479,
+                "rank": 28
+            },
+            {
+                "code": "A11",
+                "numeric_code": 11,
+                "name": "Simple Kind To Skin Refreshing Facial Wash",
+                "normalized": {
+                    "C1": 0.25,
+                    "C2": 1,
+                    "C3": 0.25,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.02957933273242675,
+                    "C2": 0.2427305979020522,
+                    "C3": 0.051108868597405654,
+                    "C4": 0.09324404645269167,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.4782032566524278,
+                "rank": 29
+            },
+            {
+                "code": "A16",
+                "numeric_code": 16,
+                "name": "Bioderma Sébium Gel Moussant",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.4,
+                    "C3": 0.25,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08873799819728026,
+                    "C2": 0.09709223916082088,
+                    "C3": 0.051108868597405654,
+                    "C4": 0.09324404645269167,
+                    "C5": 0.0615404109678515
+                },
+                "preference_score": 0.39172356337604997,
+                "rank": 30
+            }
+        ],
+        "AIJ_combined": [
+            {
+                "code": "A27",
+                "numeric_code": 27,
+                "name": "Garnier Pure Active Anti-Acne White Foam",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.3952666811613533,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.9843761480276148,
+                "rank": 1
+            },
+            {
+                "code": "A6",
+                "numeric_code": 6,
+                "name": "Wardah Perfect Bright Creamy Foam Brightening Oil Control",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.3952666811613533,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.9731697479141064,
+                "rank": 2
+            },
+            {
+                "code": "A20",
+                "numeric_code": 20,
+                "name": "Kahf Triple Action Oil and Comedo Defense Face Wash",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 0.5
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.3952666811613533,
+                    "C5": 0.0312477039447705
+                },
+                "preference_score": 0.9687522960552295,
+                "rank": 3
+            },
+            {
+                "code": "A7",
+                "numeric_code": 7,
+                "name": "Clean & Clear Daily Pore Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.9011833297096618,
+                "rank": 4
+            },
+            {
+                "code": "A2",
+                "numeric_code": 2,
+                "name": "Emina Bright Stuff for Acne Prone Skin Face Wash",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.8743530776237681,
+                "rank": 5
+            },
+            {
+                "code": "A30",
+                "numeric_code": 30,
+                "name": "Scora Salicylic Acid Gentle Low pH Cleanser",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.8743530776237681,
+                "rank": 5
+            },
+            {
+                "code": "A8",
+                "numeric_code": 8,
+                "name": "Sariayu Acne Care Facial Foam",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.8587292256513829,
+                "rank": 7
+            },
+            {
+                "code": "A22",
+                "numeric_code": 22,
+                "name": "Hada Labo Tamagohada Ultimate Mild Peeling Face Wash",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.6666666666666666,
+                    "C3": 1,
+                    "C4": 1,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.05366050417178701,
+                    "C2": 0.16942799545947224,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.3952666811613533,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.8460016461260915,
+                "rank": 8
+            },
+            {
+                "code": "A21",
+                "numeric_code": 21,
+                "name": "Pigeon Teens Facial Foam Deep Cleansing & Oil Control",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 0.5,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.09038745470816165,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.7951720230291148,
+                "rank": 9
+            },
+            {
+                "code": "A15",
+                "numeric_code": 15,
+                "name": "ELFormula Daily Gentle Low pH Facial Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.5,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.1270709965946042,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.7741123331150574,
+                "rank": 10
+            },
+            {
+                "code": "A29",
+                "numeric_code": 29,
+                "name": "Biore Pore & Oil Clear Facial Foam",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.6666666666666666,
+                    "C3": 0.25,
+                    "C4": 1,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.16942799545947224,
+                    "C3": 0.04519372735408082,
+                    "C4": 0.3952666811613533,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.7640809682356361,
+                "rank": 11
+            },
+            {
+                "code": "A14",
+                "numeric_code": 14,
+                "name": "Safi White Expert Oil Control & Anti Acne Facial Cleanser",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.5,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.19763334058067664,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.7599125553610445,
+                "rank": 12
+            },
+            {
+                "code": "A5",
+                "numeric_code": 5,
+                "name": "Cetaphil Oily Skin Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.10165679727568336,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.7486981337961367,
+                "rank": 13
+            },
+            {
+                "code": "A19",
+                "numeric_code": 19,
+                "name": "La Roche-Posay Effaclar Supramolecular Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.10165679727568336,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.7486981337961367,
+                "rank": 13
+            },
+            {
+                "code": "A9",
+                "numeric_code": 9,
+                "name": "Senka Perfect Whip Acne Care",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.5,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.1270709965946042,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.7316582290567787,
+                "rank": 15
+            },
+            {
+                "code": "A3",
+                "numeric_code": 3,
+                "name": "Acnes Creamy Wash",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 1,
+                    "C3": 0.25,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.04519372735408082,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.7231480435891404,
+                "rank": 16
+            },
+            {
+                "code": "A26",
+                "numeric_code": 26,
+                "name": "Innisfree Volcanic Pore BHA Cleansing Foam",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.10165679727568336,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.7062440297378578,
+                "rank": 17
+            },
+            {
+                "code": "A10",
+                "numeric_code": 10,
+                "name": "La Roche-Posay Effaclar Foaming Gel Cleanser",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.05366050417178701,
+                    "C2": 0.10165679727568336,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.6950376296243497,
+                "rank": 18
+            },
+            {
+                "code": "A13",
+                "numeric_code": 13,
+                "name": "Acnemed Facial Wash for Oily Skin",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.09881667029033832,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.6879261371565999,
+                "rank": 19
+            },
+            {
+                "code": "A4",
+                "numeric_code": 4,
+                "name": "COSRX Low pH Good Morning Gel Cleanser",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.4,
+                    "C3": 0.75,
+                    "C4": 0.75,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.05366050417178701,
+                    "C2": 0.10165679727568336,
+                    "C3": 0.13558118206224246,
+                    "C4": 0.29645001087101497,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.6498439022702688,
+                "rank": 20
+            },
+            {
+                "code": "A12",
+                "numeric_code": 12,
+                "name": "CeraVe Blemish Control Cleanser",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.5,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.10165679727568336,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.19763334058067664,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.6230512114199048,
+                "rank": 21
+            },
+            {
+                "code": "A17",
+                "numeric_code": 17,
+                "name": "OXY Perfect Wash",
+                "normalized": {
+                    "C1": 0.25,
+                    "C2": 1,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.026830252085893506,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.09881667029033832,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.6074353808989192,
+                "rank": 22
+            },
+            {
+                "code": "A18",
+                "numeric_code": 18,
+                "name": "ERHA Intense Oil Control Facial Wash",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.6666666666666666,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.16942799545947224,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.09881667029033832,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.6032121394268636,
+                "rank": 23
+            },
+            {
+                "code": "A1",
+                "numeric_code": 1,
+                "name": "Facerinna Low pH B5 Gel Cleanser",
+                "normalized": {
+                    "C1": 0.25,
+                    "C2": 1,
+                    "C3": 0.25,
+                    "C4": 0.5,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.026830252085893506,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.04519372735408082,
+                    "C4": 0.19763334058067664,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.5862947210994004,
+                "rank": 24
+            },
+            {
+                "code": "A24",
+                "numeric_code": 24,
+                "name": "HNH Skincare Facial Wash Acne Glow",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.5,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 0.75
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.1270709965946042,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.09881667029033832,
+                    "C5": 0.04687155591715575
+                },
+                "preference_score": 0.5608551405619956,
+                "rank": 25
+            },
+            {
+                "code": "A23",
+                "numeric_code": 23,
+                "name": "NMW Acne Cleanser",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.10165679727568336,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.09881667029033832,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.55106479321546,
+                "rank": 26
+            },
+            {
+                "code": "A25",
+                "numeric_code": 25,
+                "name": "Auraderm Facial Wash Oily Skin",
+                "normalized": {
+                    "C1": 1,
+                    "C2": 0.5,
+                    "C3": 0.25,
+                    "C4": 0.5,
+                    "C5": 0.5
+                },
+                "contributions": {
+                    "C1": 0.10732100834357403,
+                    "C2": 0.1270709965946042,
+                    "C3": 0.04519372735408082,
+                    "C4": 0.19763334058067664,
+                    "C5": 0.0312477039447705
+                },
+                "preference_score": 0.5084667768177061,
+                "rank": 27
+            },
+            {
+                "code": "A28",
+                "numeric_code": 28,
+                "name": "Eucerin DermoPure Pro Acne Cleansing Foam",
+                "normalized": {
+                    "C1": 0.5,
+                    "C2": 0.4,
+                    "C3": 1,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.05366050417178701,
+                    "C2": 0.10165679727568336,
+                    "C3": 0.1807749094163233,
+                    "C4": 0.09881667029033832,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.49740428904367295,
+                "rank": 28
+            },
+            {
+                "code": "A11",
+                "numeric_code": 11,
+                "name": "Simple Kind To Skin Refreshing Facial Wash",
+                "normalized": {
+                    "C1": 0.25,
+                    "C2": 1,
+                    "C3": 0.25,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.026830252085893506,
+                    "C2": 0.2541419931892084,
+                    "C3": 0.04519372735408082,
+                    "C4": 0.09881667029033832,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.48747805080906204,
+                "rank": 29
+            },
+            {
+                "code": "A16",
+                "numeric_code": 16,
+                "name": "Bioderma Sébium Gel Moussant",
+                "normalized": {
+                    "C1": 0.75,
+                    "C2": 0.4,
+                    "C3": 0.25,
+                    "C4": 0.25,
+                    "C5": 1
+                },
+                "contributions": {
+                    "C1": 0.08049075625768051,
+                    "C2": 0.10165679727568336,
+                    "C3": 0.04519372735408082,
+                    "C4": 0.09881667029033832,
+                    "C5": 0.062495407889541
+                },
+                "preference_score": 0.388653359067324,
+                "rank": 30
+            }
+        ]
+    }
+}

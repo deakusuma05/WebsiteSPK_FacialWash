@@ -10,11 +10,13 @@
     --blush-pink: #F8C8DC;
     --pink-mist: #FFF2F8;
     --dreamy-blue: #C5E3FA;
+    --soft-sky: #E7F4FE;
+    --deep-sky: #255075;
     --cloud-lavender: #E5DDF8;
     --cloud-white: #FFFCFE;
     --berry-text: #794861;
     --deep-plum: #382D39;
-    --soft-border: #F2E8F0;
+    --soft-border: #E5D4E3;
 }
 
 @theme {
@@ -25,27 +27,132 @@
     --color-blush-pink: #F8C8DC;
     --color-pink-mist: #FFF2F8;
     --color-dreamy-blue: #C5E3FA;
+    --color-soft-sky: #E7F4FE;
+    --color-deep-sky: #255075;
     --color-cloud-lavender: #E5DDF8;
     --color-cloud-white: #FFFCFE;
     --color-berry-text: #794861;
     --color-deep-plum: #382D39;
-    --color-soft-border: #F2E8F0;
+    --color-soft-border: #E5D4E3;
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
+        overflow-x: clip;
     }
 
     body {
-        background-color: var(--cloud-white);
+        background: linear-gradient(180deg, #FCEEF6 0%, #EDF6FE 46%, #F9EFF7 100%);
+        background-attachment: fixed;
         color: var(--deep-plum);
         font-family: var(--font-sans);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, .font-editorial {
         font-family: var(--font-display);
     }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 2px solid var(--signature-pink);
+        outline-offset: 2px;
+    }
+}
+
+.bg-cloudie-hero {
+    background:
+        radial-gradient(circle at 12% 20%, rgba(248, 200, 220, 0.90) 0%, rgba(248, 200, 220, 0) 45%),
+        radial-gradient(circle at 86% 20%, rgba(197, 227, 250, 0.95) 0%, rgba(197, 227, 250, 0) 48%),
+        radial-gradient(circle at 55% 85%, rgba(229, 221, 248, 0.85) 0%, rgba(229, 221, 248, 0) 50%),
+        linear-gradient(130deg, #FDE8F3 0%, #EEF7FE 52%, #F3ECFC 100%);
+}
+
+.bg-cloudie-sky-band {
+    background: linear-gradient(135deg, #E5F3FD 0%, #F5F0FC 50%, #FDECF5 100%);
+}
+
+.bg-cloudie-banner {
+    background: linear-gradient(125deg, #F8C8DC 0%, #E5DDF8 50%, #C5E3FA 100%);
+}
+
+/* Crisp pure-white frame with layered pastel back-shadow so white stands out clearly */
+.cloudie-frame {
+    background-color: #FFFFFF;
+    border: 1.5px solid #E4D3E2;
+    box-shadow:
+        6px 7px 0px 0px rgba(197, 227, 250, 0.82),
+        0 18px 36px -10px rgba(56, 45, 57, 0.14);
+}
+
+.cloudie-frame-pink {
+    background-color: #FFFFFF;
+    border: 1.5px solid #E8CEE0;
+    box-shadow:
+        6px 7px 0px 0px rgba(248, 200, 220, 0.82),
+        0 18px 36px -10px rgba(56, 45, 57, 0.14);
+}
+
+.cloudie-card-interactive {
+    background-color: #FFFFFF;
+    border: 1.5px solid #DCE8F5;
+    box-shadow:
+        5px 6px 0px 0px rgba(197, 227, 250, 0.78),
+        0 14px 30px -8px rgba(56, 45, 57, 0.13);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cloudie-card-interactive:hover {
+    transform: translateY(-4px);
+    border-color: #E879AE;
+    box-shadow:
+        7px 9px 0px 0px rgba(248, 200, 220, 0.90),
+        0 22px 42px -10px rgba(121, 72, 97, 0.20);
+}
+
+.shadow-cloudie {
+    box-shadow:
+        5px 6px 0px 0px rgba(197, 227, 250, 0.72),
+        0 14px 32px -10px rgba(56, 45, 57, 0.14);
+}
+
+.shadow-cloudie-hover {
+    box-shadow:
+        7px 8px 0px 0px rgba(248, 200, 220, 0.85),
+        0 22px 42px -12px rgba(56, 45, 57, 0.19);
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+.animate-float-cloud {
+    animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-twinkle {
+    animation: twinkle 3.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

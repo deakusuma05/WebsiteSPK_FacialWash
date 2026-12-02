@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+:root {
+    --signature-pink: #E879AE;
+    --blush-pink: #F8C8DC;
+    --pink-mist: #FFF2F8;
+    --dreamy-blue: #C5E3FA;
+    --cloud-lavender: #E5DDF8;
+    --cloud-white: #FFFCFE;
+    --berry-text: #794861;
+    --deep-plum: #382D39;
+    --soft-border: #F2E8F0;
+}
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Playfair Display', Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --color-signature-pink: #E879AE;
+    --color-blush-pink: #F8C8DC;
+    --color-pink-mist: #FFF2F8;
+    --color-dreamy-blue: #C5E3FA;
+    --color-cloud-lavender: #E5DDF8;
+    --color-cloud-white: #FFFCFE;
+    --color-berry-text: #794861;
+    --color-deep-plum: #382D39;
+    --color-soft-border: #F2E8F0;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--cloud-white);
+        color: var(--deep-plum);
+        font-family: var(--font-sans);
+    }
+
+    h1, h2, h3, .font-editorial {
+        font-family: var(--font-display);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

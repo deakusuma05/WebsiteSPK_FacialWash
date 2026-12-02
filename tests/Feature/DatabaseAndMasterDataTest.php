@@ -38,8 +38,10 @@ class DatabaseAndMasterDataTest extends TestCase
         $this->assertSame(150, ProductEvaluation::count());
         $this->assertSame(33, DataSource::count());
         $this->assertSame(2, Respondent::count());
-        $this->assertSame(3, AhpSession::count());
-        $this->assertSame(75, PairwiseComparison::count());
+        $this->assertSame(4, AhpSession::count());
+        $this->assertSame(100, PairwiseComparison::count());
+        $this->assertSame(20, \App\Models\CriterionWeight::count());
+        $this->assertSame(2, \App\Models\AhpSessionMember::count());
         $this->assertFalse(AppSetting::getValue('general_recommendation_published', true));
     }
 
@@ -104,7 +106,7 @@ class DatabaseAndMasterDataTest extends TestCase
         $this->assertSame(29, Brand::count());
         $this->assertSame(5, Criterion::count());
         $this->assertSame(150, ProductEvaluation::count());
-        $this->assertSame(75, PairwiseComparison::count());
+        $this->assertSame(100, PairwiseComparison::count());
         $this->assertSame(33, DataSource::count());
     }
 

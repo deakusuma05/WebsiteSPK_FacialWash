@@ -3,8 +3,10 @@
 namespace App\Services;
 
 use App\Models\AhpSession;
+use App\Models\ConsumerSession;
 use App\Models\Criterion;
 use App\Models\CriterionWeight;
+use App\Models\DatasetVersion;
 use App\Models\PairwiseComparison;
 use App\Models\SawSession;
 use Illuminate\Support\Collection;
@@ -40,6 +42,107 @@ class AhpService
     public const RECIPROCAL_TOLERANCE = 1e-8;
     public const NEGATIVE_CI_NOISE_TOLERANCE = 1e-11;
     public const WEIGHT_SUM_TOLERANCE = 1e-10;
+
+    /**
+     * Five fixed AHP criteria agreed for individual user evaluation.
+     */
+    public const INDIVIDUAL_CRITERIA = [
+        'C1' => [
+            'code' => 'C1',
+            'name' => 'Kesesuaian Jenis Kulit',
+            'description' => 'Kecocokan produk facial wash terhadap kebutuhan kulit berminyak.',
+            'attribute' => 'benefit',
+        ],
+        'C2' => [
+            'code' => 'C2',
+            'name' => 'Harga',
+            'description' => 'Keterjangkauan harga produk per 100 ml.',
+            'attribute' => 'cost',
+        ],
+        'C3' => [
+            'code' => 'C3',
+            'name' => 'Kandungan Bahan Aktif',
+            'description' => 'Kandungan bahan aktif yang bermanfaat untuk mengontrol minyak dan jerawat.',
+            'attribute' => 'benefit',
+        ],
+        'C4' => [
+            'code' => 'C4',
+            'name' => 'Popularitas Merek',
+            'description' => 'Tingkat pengenalan dan kepercayaan konsumen terhadap merek produk.',
+            'attribute' => 'benefit',
+        ],
+        'C5' => [
+            'code' => 'C5',
+            'name' => 'Tekstur',
+            'description' => 'Kenyamanan tekstur facial wash saat diaplikasikan pada wajah.',
+            'attribute' => 'benefit',
+        ],
+    ];
+
+    /**
+     * Saaty fundamental pairwise comparison scale (1-9).
+     */
+    public const SAATY_SCALES = [
+        1 => 'Sama penting',
+        2 => 'Di antara sama dan sedikit lebih penting',
+        3 => 'Sedikit lebih penting',
+        4 => 'Di antara sedikit dan lebih penting',
+        5 => 'Lebih penting',
+        6 => 'Di antara lebih dan sangat penting',
+        7 => 'Sangat lebih penting',
+        8 => 'Di antara sangat dan mutlak lebih penting',
+        9 => 'Mutlak lebih penting',
+    ];
+
+    /**
+     * Return ordered list of the five fixed AHP criteria.
+     *
+     * @return list<array{code:string, name:string, description:string, attribute:string}>
+     */
+    public function getIndividualCriteria(): array
+    {
+        return array_values(self::INDIVIDUAL_CRITERIA);
+    }
+
+    /**
+     * Return Saaty scale labels keyed by integer 1..9.
+     *
+     * @return array<int, string>
+     */
+    public function getSaatyScales(): array
+    {
+        return self::SAATY_SCALES;
+    }
+
+    /**
+     * Return the 10 unique upper-triangle pairwise comparison definitions for C1..C5.
+     *
+     * @return list<array{key:string, index:int, left_code:string, left_name:string, right_code:string, right_name:string}>
+     */
+    public function getIndividualPairDefinitions(): array
+    {
+        $criteria = $this->getIndividualCriteria();
+        $n = count($criteria);
+        $definitions = [];
+        $index = 1;
+
+        for ($i = 0; $i < $n; $i++) {
+            for ($j = $i + 1; $j < $n; $j++) {
+                $left = $criteria[$i];
+                $right = $criteria[$j];
+                $definitions[] = [
+                    'key' => "{$left['code']}_{$right['code']}",
+                    'index' => $index++,
+                    'left_code' => $left['code'],
+                    'left_name' => $left['name'],
+                    'right_code' => $right['code'],
+                    'right_name' => $right['name'],
+                ];
+            }
+        }
+
+        return $definitions;
+    }
 
     /**
      * Expected number of upper-triangle pairwise comparisons: n(n - 1) / 2.
@@ -488,5 +591,229 @@ class AhpService
                 sprintf('Sesi AHP %s tidak konsisten (CR = %.6f > 0,10) dan diblokir dari perhitungan SAW.', $session->session_code, (float) $session->cr)
             );
         }
+    }
+
+    /**
+     * Calculate individual user AHP from 10 submitted pairwise comparisons (C1..C5)
+     * and return a structured result array without running SAW.
+     *
+     * @param  array<string|int, array<string, mixed>>  $submittedPairs
+     * @return array<string, mixed>
+     */
+    public function calculateIndividualAhp(array $submittedPairs): array
+    {
+        $definitions = $this->getIndividualPairDefinitions();
+        $orderedCodes = array_keys(self::INDIVIDUAL_CRITERIA);
+
+        $normalizedPairs = [];
+        $indexedPairMeta = [];
+
+        foreach ($definitions as $def) {
+            $key = $def['key'];
+            $raw = $submittedPairs[$key] ?? null;
+
+            if ($raw === null) {
+                // Also allow indexed list input matching left/right codes
+                foreach ($submittedPairs as $candidate) {
+                    if (
+                        is_array($candidate)
+                        && ($candidate['left'] ?? null) === $def['left_code']
+                        && ($candidate['right'] ?? null) === $def['right_code']
+                    ) {
+                        $raw = $candidate;
+                        break;
+                    }
+                }
+            }
+
+            if (! is_array($raw)) {
+                throw new InvalidArgumentException("Pasangan {$def['left_code']} dibandingkan {$def['right_code']} wajib diisi.");
+            }
+
+            $side = $raw['selected_side'] ?? null;
+            $scaleRaw = $raw['scale'] ?? null;
+
+            if ($scaleRaw === null || $scaleRaw === '' || ! is_numeric($scaleRaw)) {
+                throw new InvalidArgumentException("Skala Saaty pada {$def['left_code']} dibandingkan {$def['right_code']} wajib diisi (1–9).");
+            }
+
+            $scale = (int) round((float) $scaleRaw);
+            if (abs((float) $scaleRaw - $scale) > 1e-9 || $scale < 1 || $scale > 9) {
+                throw new InvalidArgumentException("Skala Saaty harus bilangan bulat 1–9 pada {$def['left_code']} vs {$def['right_code']}.");
+            }
+
+            if ($side === 'equal' && $scale !== 1) {
+                throw new InvalidArgumentException("Jika memilih Sama penting pada {$def['left_code']} vs {$def['right_code']}, nilai skala harus 1.");
+            }
+
+            // If user selects scale 1 on left/right, treat mathematically & semantically as equal (1)
+            $effectiveSide = $scale === 1 ? 'equal' : $side;
+
+            $normalizedPairs[] = [
+                'left' => $def['left_code'],
+                'right' => $def['right_code'],
+                'selected_side' => $effectiveSide,
+                'scale' => $scale,
+            ];
+
+            $directValue = match ($effectiveSide) {
+                'equal' => 1.0,
+                'left' => (float) $scale,
+                'right' => 1.0 / (float) $scale,
+                default => throw new InvalidArgumentException("Pilihan sisi kepentingan tidak valid pada {$def['left_code']} vs {$def['right_code']}."),
+            };
+
+            $indexedPairMeta[$key] = [
+                'key' => $key,
+                'left' => $def['left_code'],
+                'left_name' => $def['left_name'],
+                'right' => $def['right_code'],
+                'right_name' => $def['right_name'],
+                'selected_side' => $effectiveSide,
+                'scale' => $scale,
+                'scale_label' => self::SAATY_SCALES[$scale],
+                'direct_value' => $directValue,
+                'reciprocal_value' => 1.0 / $directValue,
+            ];
+        }
+
+        $matrix = $this->buildMatrixFromQuestionnairePairs($orderedCodes, $normalizedPairs, true);
+        $calc = $this->calculateMatrix($matrix, $orderedCodes);
+
+        // Compute rank order (1 = highest weight)
+        $indexedWeights = [];
+        foreach ($calc['weights'] as $idx => $weight) {
+            $indexedWeights[] = ['idx' => $idx, 'weight' => $weight];
+        }
+        usort($indexedWeights, fn ($a, $b) => $b['weight'] <=> $a['weight']);
+        $rankByIdx = [];
+        foreach ($indexedWeights as $pos => $item) {
+            $rankByIdx[$item['idx']] = $pos + 1;
+        }
+
+        $criteriaResults = [];
+        foreach ($orderedCodes as $idx => $code) {
+            $meta = self::INDIVIDUAL_CRITERIA[$code];
+            $weight = $calc['weights'][$idx];
+            $criteriaResults[] = [
+                'code' => $code,
+                'name' => $meta['name'],
+                'description' => $meta['description'],
+                'attribute' => $meta['attribute'],
+                'weight' => $weight,
+                'percentage' => $weight * 100.0,
+                'rank_order' => $rankByIdx[$idx],
+                'weighted_sum' => $calc['weighted_sum_vector'][$idx],
+                'consistency_vector' => $calc['consistency_vector'][$idx],
+            ];
+        }
+
+        return [
+            'criteria' => $criteriaResults,
+            'pairs' => $indexedPairMeta,
+            'matrix' => $calc['matrix'],
+            'column_sums' => $calc['column_sums'],
+            'normalized_matrix' => $calc['normalized_matrix'],
+            'normalized_row_sums' => $calc['normalized_row_sums'],
+            'weights' => $calc['weights'],
+            'weight_sum' => $calc['weight_sum'],
+            'weighted_sum_vector' => $calc['weighted_sum_vector'],
+            'consistency_vector' => $calc['consistency_vector'],
+            'lambda_max' => $calc['lambda_max'],
+            'ci' => $calc['ci'],
+            'ri' => $calc['ri'],
+            'cr' => $calc['cr'],
+            'is_consistent' => $calc['is_consistent'],
+            'can_proceed_to_saw' => $calc['is_consistent'],
+            'inconsistency_suggestions' => $calc['inconsistency_suggestions'],
+            'calculated_at' => now()->toIso8601String(),
+        ];
+    }
+
+    /**
+     * Persist an individual user's AHP session, pairwise comparisons, and weights
+     * strictly isolated by consumer session token (no cross-user aggregation).
+     *
+     * Returns null gracefully if master dataset_versions / criteria are not yet seeded.
+     */
+    public function persistIndividualSession(string $sessionToken, array $calculationResult): ?AhpSession
+    {
+        $datasetVersion = DatasetVersion::current();
+        if (! $datasetVersion) {
+            return null;
+        }
+
+        $criteria = Criterion::whereIn('code', array_keys(self::INDIVIDUAL_CRITERIA))
+            ->orderBy('display_order')
+            ->get()
+            ->keyBy('code');
+
+        if ($criteria->count() !== count(self::INDIVIDUAL_CRITERIA)) {
+            return null;
+        }
+
+        return DB::transaction(function () use ($sessionToken, $datasetVersion, $criteria, $calculationResult): AhpSession {
+            $isConsistent = (bool) $calculationResult['is_consistent'];
+
+            $consumerSession = ConsumerSession::updateOrCreate(
+                ['session_token' => $sessionToken],
+                [
+                    'dataset_version_id' => $datasetVersion->id,
+                    'status' => $isConsistent ? 'ahp_completed' : 'ahp_inconsistent',
+                    'current_step' => 1,
+                    'questionnaire_answers' => [
+                        'pairs' => $calculationResult['pairs'],
+                    ],
+                    'completed_at' => $isConsistent ? now() : null,
+                    'expires_at' => now()->addDays(7),
+                ]
+            );
+
+            $shortToken = strtoupper(substr(hash('sha256', $sessionToken), 0, 12));
+            $ahpSession = AhpSession::updateOrCreate(
+                ['consumer_session_id' => $consumerSession->id],
+                [
+                    'session_code' => "AHP-USER-{$shortToken}",
+                    'name' => 'AHP Individual Pengguna',
+                    'session_type' => 'consumer_personal',
+                    'criteria_count' => count(self::INDIVIDUAL_CRITERIA),
+                    'is_simulation' => false,
+                    'confirmation_status' => 'confirmed',
+                    'approval_status' => 'approved',
+                    'is_published' => false,
+                    'needs_recalculation' => true,
+                    'notes' => 'Perhitungan AHP individual berbasis sesi user (tanpa agregasi lintas pengguna).',
+                ]
+            );
+
+            $orderedCodes = array_keys(self::INDIVIDUAL_CRITERIA);
+            $matrix = $calculationResult['matrix'];
+            $pairs = $calculationResult['pairs'];
+
+            foreach ($orderedCodes as $i => $rowCode) {
+                $rowCriterion = $criteria->get($rowCode);
+                foreach ($orderedCodes as $j => $colCode) {
+                    $colCriterion = $criteria->get($colCode);
+                    $isInputPair = $i < $j;
+                    $pairMeta = $isInputPair ? ($pairs["{$rowCode}_{$colCode}"] ?? null) : null;
+
+                    PairwiseComparison::updateOrCreate(
+                        [
+                            'ahp_session_id' => $ahpSession->id,
+                            'criterion_row_id' => $rowCriterion->id,
+                            'criterion_col_id' => $colCriterion->id,
+                        ],
+                        [
+                            'value' => (float) $matrix[$i][$j],
+                            'selected_side' => $pairMeta['selected_side'] ?? null,
+                            'saaty_scale' => $pairMeta['scale'] ?? null,
+                            'is_input_pair' => $isInputPair,
+                        ]
+                    );
+                }
+            }
+
+            return $this->evaluateAndPersistSession($ahpSession, $criteria->values());
+        });
     }
 }

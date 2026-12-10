@@ -12,7 +12,7 @@
                 Kombinasi Metode AHP &amp; SAW serta Rincian Tahapan AHP
             </h1>
             <p class="text-sm text-berry-text mt-2 max-w-3xl">
-                Seluruh angka di bawah ini dihitung secara dinamis oleh mesin backend <code>AhpService</code> dan <code>AhpAggregationService</code> dengan presisi floating-point penuh (tanpa pemotongan desimal antara).
+                Rincian bobot kriteria dan pengujian konsistensi yang dihitung menggunakan metode AHP dan penggabungan Geometric Mean kedua narasumber.
             </p>
         </div>
     </section>
@@ -34,6 +34,12 @@
                 <p class="text-sm text-berry-text leading-relaxed">
                     Menormalisasi matriks keputusan 30 alternatif produk secara dinamis (kriteria Benefit dibagi nilai maksimum, kriteria Cost membagi nilai minimum dengan nilai alternatif), lalu mengalikan matriks ternormalisasi dengan bobot AHP valid untuk memperoleh skor preferensi relatif.
                 </p>
+                <div class="pt-1">
+                    <a href="{{ route('saw.calculations') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E3F2FD] text-[#255075] border border-[#BBDDF8] text-xs font-bold hover:bg-signature-pink hover:text-white hover:border-signature-pink transition">
+                        <span>Buka Tabel Lengkap SAW &amp; 3 Skenario Ranking</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -57,11 +63,11 @@
                             </span>
                             @if ($activeAhpSession->is_simulation)
                                 <span class="px-3 py-1 rounded-full font-semibold bg-[#E3F2FD] text-[#255075] border border-[#BBDDF8]">
-                                    Mode Simulasi / Menunggu Konfirmasi Ulang N2
+                                    Draf Perhitungan
                                 </span>
                             @else
                                 <span class="px-3 py-1 rounded-full font-semibold bg-[#FCE8F2] text-deep-plum border border-[#F4CFE2]">
-                                    Wawancara Terkonfirmasi
+                                    Data Terverifikasi
                                 </span>
                             @endif
                         </div>
@@ -70,9 +76,9 @@
                     {{-- Session Switcher --}}
                     <div class="flex flex-wrap gap-2">
                         @foreach ([
-                            'AHP-AIJ-COMBINED-SIM' => 'Gabungan AIJ (Simulasi)',
+                            'AHP-AIJ-COMBINED-SIM' => 'Gabungan N1 & N2',
                             'AHP-N1-ORIGINAL' => 'Narasumber 1 (N1)',
-                            'AHP-N2-REVISED' => 'Narasumber 2 (N2 Revisi)',
+                            'AHP-N2-REVISED' => 'Narasumber 2 (N2)',
                         ] as $code => $label)
                             @if ($ahpSessions->has($code))
                                 <a href="{{ route('about', ['session' => $code]) }}"

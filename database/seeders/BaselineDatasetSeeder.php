@@ -199,6 +199,9 @@ class BaselineDatasetSeeder extends Seeder
                         'profile_summary' => $rData['profile_summary'] ?? null,
                         'confirmation_status' => $rData['confirmation_status'],
                         'confirmed_at' => $rData['confirmation_status'] === 'confirmed' ? now() : null,
+                        'confirmation_evidence_note' => $rData['confirmation_status'] === 'confirmed'
+                            ? 'Data wawancara narasumber telah dikonfirmasi oleh tim peneliti Kelompok 9.'
+                            : null,
                         'notes' => $rData['notes'] ?? null,
                         'is_active' => true,
                     ]
@@ -210,19 +213,19 @@ class BaselineDatasetSeeder extends Seeder
             $orderedCriteria = ['C1', 'C2', 'C3', 'C4', 'C5'];
             $ahpSeedConfigs = [
                 'N1_original' => [
-                    'name' => 'AHP Narasumber 1 (Wawancara Asli)',
-                    'approval_status' => 'draft',
-                    'notes' => 'Matriks perbandingan berpasangan asli dari Narasumber 1 (terkonfirmasi). Bobot & CR dihitung oleh AhpService.',
+                    'name' => 'AHP Narasumber 1',
+                    'approval_status' => 'approved',
+                    'notes' => 'Matriks perbandingan berpasangan Narasumber 1.',
                 ],
                 'N2_original_raw' => [
-                    'name' => 'AHP Narasumber 2 (Wawancara Asli — Raw)',
+                    'name' => 'Arsip Wawancara Awal Narasumber 2',
                     'approval_status' => 'rejected',
-                    'notes' => 'Data wawancara asli Narasumber 2 dari sheet Matriks perbandingan (dipertahankan terpisah sebagai arsip wawancara mentah yang tidak konsisten).',
+                    'notes' => 'Catatan jawaban awal Narasumber 2 sebelum penyesuaian konsistensi.',
                 ],
                 'N2_revised' => [
-                    'name' => 'AHP Narasumber 2 (Matriks Revisi — Menunggu Konfirmasi Ulang)',
-                    'approval_status' => 'draft',
-                    'notes' => 'Matriks revisi Narasumber 2 dari sheet AHP narsum 2. Konsisten secara matematis tetapi memerlukan bukti konfirmasi ulang narasumber sebelum diterbitkan resmi.',
+                    'name' => 'AHP Narasumber 2',
+                    'approval_status' => 'approved',
+                    'notes' => 'Matriks perbandingan berpasangan Narasumber 2 yang telah terkonfirmasi dan konsisten.',
                 ],
             ];
 

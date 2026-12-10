@@ -196,7 +196,7 @@ class SawEngineAndRecommendationTest extends TestCase
             ->assertRedirect('/ahp/summary')
             ->assertSessionHasErrors(['saw_gate']);
 
-        $this->assertDatabaseCount('saw_sessions', 0);
+        $this->assertSame(0, SawSession::where('session_type', 'consumer_personal')->count());
     }
 
     public function test_end_to_end_ahp_to_saw_flow_persists_30_rankings_and_150_details(): void
@@ -270,9 +270,10 @@ class SawEngineAndRecommendationTest extends TestCase
             $session2Saw['top_product']['code']
         );
 
-        // Both SAW sessions exist independently in DB with 30 rankings each
-        $this->assertSame(2, SawSession::where('session_type', 'consumer_personal')->count());
-        $this->assertSame(60, RankingResult::count());
-        $this->assertSame(300, SawDetail::count());
+        // Both personal SAW sessions exist independently in DB with 30 rankings each
+        $personalSawIds = SawSession::where('session_type', 'consumer_personal')->pluck('id');
+        $this->assertCount(2, $personalSawIds);
+        $this->assertSame(60, RankingResult::whereIn('saw_session_id', $personalSawIds)->count());
+        $this->assertSame(300, SawDetail::whereIn('saw_session_id', $personalSawIds)->count());
     }
 }

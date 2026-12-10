@@ -67,6 +67,19 @@ class Product extends Model
         return $this->hasMany(RankingResult::class);
     }
 
+    protected static function booted(): void
+    {
+        $markSawStale = function (): void {
+            SawSession::query()->update([
+                'needs_recalculation' => true,
+                'is_published' => false,
+            ]);
+        };
+
+        static::saved($markSawStale);
+        static::deleted($markSawStale);
+    }
+
     public function hasVerifiedPricePer100Ml(): bool
     {
         return $this->price_per_100ml_idr !== null && (float) $this->price_per_100ml_idr > 0;

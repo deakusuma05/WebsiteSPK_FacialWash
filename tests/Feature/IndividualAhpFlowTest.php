@@ -6,6 +6,7 @@ use App\Models\AhpSession;
 use App\Models\ConsumerSession;
 use App\Models\CriterionWeight;
 use App\Models\PairwiseComparison;
+use App\Models\SawSession;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -121,7 +122,7 @@ class IndividualAhpFlowTest extends TestCase
         $this->assertLessThanOrEqual(0.10, $ahpSession->cr);
         $this->assertSame(25, PairwiseComparison::where('ahp_session_id', $ahpSession->id)->count());
         $this->assertSame(5, CriterionWeight::where('ahp_session_id', $ahpSession->id)->count());
-        $this->assertDatabaseCount('saw_sessions', 0);
+        $this->assertSame(0, SawSession::where('session_type', 'consumer_personal')->count());
     }
 
     public function test_inconsistent_submission_blocks_saw_and_allows_user_to_revise_and_recalculate(): void

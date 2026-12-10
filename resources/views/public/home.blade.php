@@ -1,11 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Cloudie Glow — Find Your Perfect Cleanser (SPK AHP & SAW)')
+@section('title', 'Cloudie Glow — Rekomendasi Facial Wash Kulit Berminyak (AHP & SAW)')
 
 @section('content')
-    {{-- 5-9. Dreamy Pink-Blue Cloud Hero Section with Stacked Editorial White Frame --}}
+    {{-- 5-9. Dreamy Pink-Blue Cloud Hero Section --}}
     <section class="relative bg-cloudie-hero overflow-hidden border-b-2 border-[#DECBE2]">
-        {{-- Decorative Original SVG Clouds & Soft Blue Orbs --}}
         <div class="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#C5E3FA]/55 blur-3xl"></div>
             <div class="absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-[#F8C8DC]/55 blur-3xl"></div>
@@ -19,7 +18,6 @@
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                {{-- Left Editorial Hero Copy inside Crisp White Framed Card --}}
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#C5E3FA] shadow-xs text-xs font-bold text-[#255075]">
                         <i data-lucide="cloud-sun" class="w-4 h-4 text-signature-pink"></i>
@@ -31,10 +29,9 @@
                     </h1>
 
                     <p class="text-base sm:text-lg text-berry-text leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        Temukan rekomendasi <strong>facial wash khusus kulit berminyak</strong> yang selaras dengan prioritas pribadimu—mulai dari sasaran kulit, rentang harga, bahan aktif, pengenalan brand, hingga tekstur—melalui perhitungan matematis <strong>AHP &amp; SAW</strong> yang transparan dan terukur.
+                        Bingung memilih <strong>facial wash untuk kulit berminyak</strong>? Sesuaikan pencarian dengan hal yang paling kamu utamakan, mulai dari kesesuaian jenis kulit, harga, kandungan aktif, popularitas brand, hingga tekstur pembersihnya.
                     </p>
 
-                    {{-- Primary & Secondary CTAs --}}
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                         <a href="{{ route('find-my-match') }}"
                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-signature-pink text-white font-semibold text-sm sm:text-base shadow-[0_10px_24px_-6px_rgba(232,121,174,0.65)] hover:bg-[#d9629b] hover:-translate-y-0.5 transition">
@@ -51,30 +48,28 @@
                     <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-semibold">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E4D3E2] text-deep-plum shadow-2xs">
                             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-signature-pink"></i>
-                            Tanpa wajib login
+                            Langsung coba tanpa login
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#C5E3FA] text-[#255075] shadow-2xs">
                             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#3A7BB8]"></i>
-                            Uji Consistency Ratio (CR ≤ 0,10)
+                            Metode AHP &amp; SAW (CR ≤ 0,10)
                         </span>
                         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E4D3E2] text-deep-plum shadow-2xs">
                             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-signature-pink"></i>
-                            100% Data Terlacak
+                            Khusus kulit berminyak
                         </span>
                     </div>
                 </div>
 
-                {{-- Right: Stacked Offset Pastel Back-Frame + Crisp White Editorial Frame with Hero Image --}}
+                {{-- Right Stacked Editorial Hero Frame --}}
                 <div class="lg:col-span-5">
                     <div class="relative mx-auto max-w-md lg:max-w-none">
-                        {{-- Offset Soft Blue + Pink Back Frame (Female Daily inspired layered card shadow) --}}
                         <div class="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-[28px] bg-gradient-to-br from-[#C5E3FA] via-[#E5DDF8] to-[#F8C8DC] border-2 border-[#B5D8F6]" aria-hidden="true"></div>
 
-                        {{-- Crisp Pure-White Foreground Frame --}}
                         <div class="relative bg-white rounded-[28px] border-2 border-[#DECBE2] shadow-[0_22px_48px_-12px_rgba(56,45,57,0.20)] p-5 sm:p-6 space-y-4">
                             <div class="relative aspect-[4/3] rounded-[20px] overflow-hidden border border-[#C5E3FA] bg-[#EEF7FE]">
                                 <img src="{{ asset('images/cloudie-hero-editorial.jpg') }}"
-                                     alt="Ilustrasi editorial Cloudie Glow — pembersih wajah di atas awan merah muda dan biru lembut"
+                                     alt="Ilustrasi pembersih wajah di atas awan merah muda dan biru lembut"
                                      class="w-full h-full object-cover">
                                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-[#C5E3FA] text-[11px] font-bold text-[#255075] shadow-xs">
                                     Cloudie Glow • AHP + SAW
@@ -95,10 +90,9 @@
                             </div>
 
                             <div class="p-3 rounded-2xl bg-[#EEF7FE] border border-[#C5E3FA] text-xs text-[#255075] flex items-start gap-2.5">
-                                <i data-lucide="shield-check" class="w-4 h-4 text-signature-pink shrink-0 mt-0.5"></i>
+                                <i data-lucide="sparkles" class="w-4 h-4 text-signature-pink shrink-0 mt-0.5"></i>
                                 <span>
-                                    Dataset <strong>{{ $datasetVersion?->version_code ?? 'DS-2026-V1-BASELINE' }}</strong> mengevaluasi
-                                    <strong>{{ $stats['products_count'] }} produk nyata</strong> pada matriks {{ $stats['products_count'] }} × {{ $stats['criteria_count'] }}.
+                                    Membandingkan <strong>{{ $stats['products_count'] }} produk facial wash</strong> dari {{ $stats['brands_count'] }} brand berdasarkan 5 kriteria penilaian.
                                 </span>
                             </div>
                         </div>
@@ -108,34 +102,34 @@
         </div>
     </section>
 
-    {{-- 10. Actual Database Statistics Section (Alternating Pink & Soft Blue Back-Shadows) --}}
+    {{-- 10. Database Statistics Section --}}
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
             <div class="cloudie-frame-pink rounded-[22px] p-5 sm:p-6">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold text-berry-text">Alternatif Aktif</span>
+                    <span class="text-xs font-bold text-berry-text">Produk Dinilai</span>
                     <span class="w-9 h-9 rounded-xl bg-[#FCE8F2] border border-[#F3C6DE] flex items-center justify-center text-signature-pink">
                         <i data-lucide="droplets" class="w-4 h-4"></i>
                     </span>
                 </div>
                 <p class="font-editorial text-3xl font-bold text-deep-plum">{{ $stats['products_count'] }}</p>
-                <p class="text-xs text-berry-text mt-1 font-medium">Produk facial wash (A1–A30)</p>
+                <p class="text-xs text-berry-text mt-1 font-medium">Alternatif facial wash (A1–A30)</p>
             </div>
 
             <div class="cloudie-frame rounded-[22px] p-5 sm:p-6">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold text-[#255075]">Merek Terdata</span>
+                    <span class="text-xs font-bold text-[#255075]">Pilihan Brand</span>
                     <span class="w-9 h-9 rounded-xl bg-[#E3F2FD] border border-[#BBDDF8] flex items-center justify-center text-[#255075]">
                         <i data-lucide="award" class="w-4 h-4"></i>
                     </span>
                 </div>
                 <p class="font-editorial text-3xl font-bold text-deep-plum">{{ $stats['brands_count'] }}</p>
-                <p class="text-xs text-[#255075] mt-1 font-medium">Brand skincare di database</p>
+                <p class="text-xs text-[#255075] mt-1 font-medium">Merek skincare terdaftar</p>
             </div>
 
             <div class="cloudie-frame-pink rounded-[22px] p-5 sm:p-6">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold text-berry-text">Kriteria AHP–SAW</span>
+                    <span class="text-xs font-bold text-berry-text">Kriteria Seleksi</span>
                     <span class="w-9 h-9 rounded-xl bg-[#EFEAFA] border border-[#D8CEF4] flex items-center justify-center text-deep-plum">
                         <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
                     </span>
@@ -146,41 +140,47 @@
 
             <div class="cloudie-frame rounded-[22px] p-5 sm:p-6">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold text-[#255075]">Matriks Keputusan</span>
+                    <span class="text-xs font-bold text-[#255075]">Total Skor Data</span>
                     <span class="w-9 h-9 rounded-xl bg-[#E3F2FD] border border-[#BBDDF8] flex items-center justify-center text-[#255075]">
                         <i data-lucide="grid-3x3" class="w-4 h-4"></i>
                     </span>
                 </div>
                 <p class="font-editorial text-3xl font-bold text-deep-plum">{{ $stats['evaluations_count'] }}</p>
-                <p class="text-xs text-[#255075] mt-1 font-medium">Nilai alternatif terisi lengkap</p>
+                <p class="text-xs text-[#255075] mt-1 font-medium">Penilaian produk lengkap</p>
             </div>
         </div>
     </section>
 
-    {{-- 11. Featured Products Section on Tinted Pastel Band so Pure-White Cards Pop --}}
+    {{-- 11. Featured Products Section --}}
     <section class="mt-20 py-16 bg-gradient-to-b from-[#EAF5FE]/85 via-[#F6F0FC]/70 to-[#FCEBF4]/80 border-y border-[#DCE6F5]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
                     <span class="inline-block px-3 py-1 rounded-full bg-white border border-[#C5E3FA] text-xs font-bold uppercase tracking-wider text-[#255075]">
-                        Curated Dataset
+                        Top Picks
                     </span>
                     <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-deep-plum mt-2">
-                        {{ $publishedSawSession ? 'Produk Unggulan Berdasarkan Ranking Resmi' : 'Katalog Alternatif Facial Wash' }}
+                        {{ $publishedSawSession ? 'Facial Wash Peringkat Teratas' : 'Pilihan Produk Facial Wash' }}
                     </h2>
                     <p class="text-sm text-berry-text mt-2 max-w-2xl">
                         @if ($publishedSawSession)
-                            Menampilkan produk teratas berdasarkan sesi perhitungan SAW umum yang telah disetujui admin.
+                            Urutan teratas dari hasil perhitungan Rekomendasi Umum berdasarkan penggabungan bobot prioritas kedua narasumber.
                         @else
-                            Menampilkan alternatif produk aktual dari database (A1–A8). Peringkat dan skor SAW hanya ditampilkan apabila sesi rekomendasi resmi telah dipublikasikan.
+                            Daftar produk facial wash kulit berminyak yang dinilai dalam sistem.
                         @endif
                     </p>
                 </div>
-                <a href="{{ route('discover') }}"
-                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#D8CBE2] shadow-xs text-sm font-semibold text-signature-pink hover:bg-signature-pink hover:text-white transition shrink-0">
-                    <span>Lihat Seluruh {{ $stats['products_count'] }} Produk</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </a>
+                <div class="flex flex-wrap gap-2.5 shrink-0">
+                    <a href="{{ route('recommendations.general') }}"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-signature-pink text-white text-sm font-semibold hover:bg-[#d9629b] transition">
+                        <span>Lihat Ranking Lengkap</span>
+                    </a>
+                    <a href="{{ route('discover') }}"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#D8CBE2] shadow-xs text-sm font-semibold text-deep-plum hover:border-signature-pink transition">
+                        <span>Semua Produk</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
@@ -204,10 +204,10 @@
                         How It Works
                     </span>
                     <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-deep-plum mt-2">
-                        Cara Kerja Rekomendasi Cloudie Glow
+                        Alur Penentuan Rekomendasi
                     </h2>
                     <p class="text-sm text-berry-text mt-2">
-                        Dirancang seperti konsultasi kecantikan interaktif, namun didukung perhitungan SPK yang ketat di balik layar.
+                        Empat langkah singkat untuk mendapatkan urutan facial wash yang paling pas dengan kebutuhanmu.
                     </p>
                 </div>
 
@@ -218,29 +218,29 @@
                                 'num' => '01',
                                 'icon' => 'sparkles',
                                 'tone' => 'pink',
-                                'title' => 'Identifikasi Kebutuhan',
-                                'desc' => 'Pilih kondisi kulit, preferensi brand nyata di database, serta mode cakupan perangkingan.',
+                                'title' => 'Tentukan Preferensi',
+                                'desc' => 'Pilih kondisi kulitmu, filter merek favorit bila ada, dan pilih cakupan produk yang ingin dirangking.',
                             ],
                             [
                                 'num' => '02',
                                 'icon' => 'scale',
                                 'tone' => 'blue',
-                                'title' => '10 Perbandingan AHP',
-                                'desc' => 'Bandingkan 5 kriteria secara berpasangan dengan skala Saaty 1–9 tanpa perlu menghitung pecahan manual.',
+                                'title' => 'Bandingkan Kriteria',
+                                'desc' => 'Jawab 10 pertanyaan perbandingan antar kriteria memakai skala 1–9 sesuai pertimbangan pribadimu.',
                             ],
                             [
                                 'num' => '03',
-                                'icon' => 'shield-alert',
+                                'icon' => 'shield-check',
                                 'tone' => 'pink',
-                                'title' => 'Validasi Konsistensi (CR)',
-                                'desc' => 'Sistem menguji Consistency Ratio (CR ≤ 0,10) agar bobot prioritasmu benar-benar logis dan konsisten.',
+                                'title' => 'Cek Konsistensi AHP',
+                                'desc' => 'Sistem menghitung bobot prioritas sekaligus memeriksa nilai Consistency Ratio agar penilaian tetap selaras.',
                             ],
                             [
                                 'num' => '04',
                                 'icon' => 'trophy',
                                 'tone' => 'blue',
-                                'title' => 'Perangkingan SAW',
-                                'desc' => 'Skor Benefit & Cost dinormalisasi secara dinamis lalu dikalikan bobot AHP untuk menghasilkan urutan rekomendasi.',
+                                'title' => 'Lihat Peringkat SAW',
+                                'desc' => 'Nilai produk dinormalisasi dan diurutkan mulai dari skor tertinggi lengkap dengan alasan keunggulannya.',
                             ],
                         ];
                     @endphp
@@ -268,13 +268,13 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
         <div class="text-center max-w-2xl mx-auto mb-10">
             <span class="inline-block px-3 py-1 rounded-full bg-white border border-[#F3C6DE] text-xs font-bold uppercase tracking-wider text-signature-pink">
-                Decision Model
+                Kriteria Penilaian
             </span>
             <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-deep-plum mt-2">
-                Lima Kriteria Penilaian Facial Wash
+                Lima Aspek yang Dinilai pada Setiap Produk
             </h2>
             <p class="text-sm text-berry-text mt-2">
-                Seluruh produk dinilai menggunakan satu matriks keputusan bersama yang objektif berdasarkan lima kriteria berikut.
+                Seluruh 30 alternatif produk dinilai pada lima kriteria yang sama agar perbandingannya adil.
             </p>
         </div>
 
@@ -305,9 +305,9 @@
                         </p>
                     </div>
                     <div class="pt-3 border-t border-soft-border flex items-center justify-between text-[11px] text-berry-text font-medium">
-                        <span>Skala {{ $criterion->scale_min }}–{{ $criterion->scale_max }}</span>
+                        <span>Rentang skor {{ $criterion->scale_min }}–{{ $criterion->scale_max }}</span>
                         <span class="px-2 py-0.5 rounded-full bg-[#EEF7FE] text-[#255075] font-semibold">
-                            Rubrik: {{ $criterion->rubric_status }}
+                            {{ $criterion->isCost() ? 'Makin rendah makin hemat' : 'Makin tinggi makin baik' }}
                         </span>
                     </div>
                 </div>
@@ -315,45 +315,56 @@
         </div>
     </section>
 
-    {{-- 14. General Recommendation Status Section --}}
+    {{-- 14. General Recommendation Section --}}
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
         <div class="relative">
             <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-[32px] bg-gradient-to-r from-[#F8C8DC] to-[#C5E3FA]" aria-hidden="true"></div>
-            <div class="relative bg-white rounded-[32px] border-2 border-[#DECBE2] shadow-[0_18px_40px_-10px_rgba(56,45,57,0.16)] p-8 sm:p-10">
+            <div class="relative bg-white rounded-[32px] border-2 border-[#DECBE2] shadow-[0_18px_40px_-10px_rgba(56,45,57,0.16)] p-8 sm:p-10 space-y-6">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div class="space-y-3 max-w-2xl">
+                    <div class="space-y-2.5 max-w-2xl">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold {{ $publishedSawSession ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-[#E3F2FD] text-[#255075] border border-[#BBDDF8]' }}">
-                            <i data-lucide="{{ $publishedSawSession ? 'check-circle' : 'clock' }}" class="w-3.5 h-3.5 text-signature-pink"></i>
-                            <span>Status Rekomendasi Umum (AIJ): {{ $publishedSawSession ? 'Telah Dipublikasikan' : 'Belum Dipublikasikan (Mode Simulasi)' }}</span>
+                            <i data-lucide="{{ $publishedSawSession ? 'crown' : 'clock' }}" class="w-3.5 h-3.5 text-signature-pink"></i>
+                            <span>{{ $publishedSawSession ? 'Rekomendasi Umum Tersedia' : 'Rekomendasi Umum Sedang Disiapkan' }}</span>
                         </div>
 
                         <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-deep-plum">
-                            Rekomendasi Umum Agregasi Narasumber (AIJ)
+                            Rekomendasi Umum (Gabungan Narasumber N1 &amp; N2)
                         </h2>
-
-                        @if ($publishedSawSession)
-                            <p class="text-sm text-berry-text leading-relaxed">
-                                Hasil perankingan umum dihitung dari penggabungan matriks perbandingan Narasumber 1 dan Narasumber 2 menggunakan <em>Geometric Mean (Aggregation of Individual Judgments)</em> yang telah disetujui administrator.
-                            </p>
-                        @else
-                            <p class="text-sm text-berry-text leading-relaxed">
-                                Rekomendasi umum menggunakan penggabungan bobot AHP Narasumber 1 dan Narasumber 2 (<em>Aggregation of Individual Judgments</em>). Saat ini bobot gabungan telah terhitung secara matematis namun masih berstatus <strong>simulasi / belum dipublikasikan</strong> menunggu bukti konfirmasi ulang Narasumber 2 dan persetujuan administrator.
-                            </p>
-                        @endif
+                        <p class="text-sm text-berry-text leading-relaxed">
+                            Perangkingan umum dihitung dari rata-rata ukur (<em>Geometric Mean</em>) perbandingan kriteria Narasumber 1 dan Narasumber 2, lalu diolah dengan metode SAW untuk seluruh 30 produk.
+                        </p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-                        <a href="{{ route('find-my-match') }}"
+                        <a href="{{ route('recommendations.general') }}"
                            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-signature-pink text-white text-sm font-semibold shadow-sm hover:bg-[#d9629b] transition">
-                            <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
-                            <span>Coba Rekomendasi Personal</span>
+                            <i data-lucide="trophy" class="w-4 h-4"></i>
+                            <span>Buka Rekomendasi Umum</span>
                         </a>
-                        <a href="{{ route('about') }}"
+                        <a href="{{ route('products.compare') }}"
                            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#E3F2FD] text-[#255075] text-sm font-semibold border border-[#BBDDF8] hover:border-signature-pink hover:text-signature-pink transition">
-                            <span>Lihat Detail Bobot AHP</span>
+                            <span>Bandingkan Top 3</span>
                         </a>
                     </div>
                 </div>
+
+                @if ($publishedSawSession)
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-soft-border">
+                        @foreach ($publishedSawSession->rankingResults->take(3) as $topRow)
+                            <div class="p-4 rounded-2xl border {{ $topRow->rank_position === 1 ? 'bg-[#FFF5FA] border-[#E879AE]' : 'bg-[#F4F9FE] border-[#C5E3FA]' }} flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <span class="text-xs font-bold {{ $topRow->rank_position === 1 ? 'text-signature-pink' : 'text-[#255075]' }}">
+                                        Peringkat #{{ $topRow->rank_position }} • {{ $topRow->brand_name_snapshot }}
+                                    </span>
+                                    <p class="text-sm font-bold text-deep-plum truncate mt-0.5">{{ $topRow->product_name_snapshot }}</p>
+                                </div>
+                                <span class="font-mono text-sm font-bold px-3 py-1 rounded-full bg-white border border-soft-border shrink-0">
+                                    {{ number_format((float) $topRow->preference_score, 4, ',', '.') }}
+                                </span>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </div>
     </section>
@@ -365,7 +376,7 @@
                 FAQ
             </span>
             <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-deep-plum mt-2">
-                Pertanyaan yang Sering Diajukan
+                Pertanyaan Seputar Cloudie Glow
             </h2>
         </div>
 
@@ -387,6 +398,12 @@
                     </div>
                 </div>
             @endforeach
+        </div>
+
+        <div class="text-center mt-6">
+            <a href="{{ route('faq') }}" class="text-xs font-bold text-[#255075] hover:text-signature-pink underline">
+                Lihat seluruh pertanyaan &amp; penjelasan lengkap →
+            </a>
         </div>
     </section>
 @endsection

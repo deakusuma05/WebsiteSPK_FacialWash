@@ -53,15 +53,15 @@ class AhpDatabaseIntegrationTest extends TestCase
         }
         $this->assertTrue($blockedAij, 'Inconsistent AHP session must be blocked from AIJ aggregation.');
 
-        // N2 Revised & AIJ Combined match benchmarks and stay marked as simulation until N2 is reconfirmed
+        // N2 Revised & AIJ Combined match benchmarks and are confirmed & published
         $this->assertTrue($n2Rev->is_consistent);
-        $this->assertTrue($n2Rev->is_simulation);
+        $this->assertFalse($n2Rev->is_simulation);
         $this->assertEqualsWithDelta(0.0717866651, $n2Rev->cr, 1e-8);
 
         $this->assertTrue($aij->is_consistent);
-        $this->assertTrue($aij->is_simulation);
-        $this->assertFalse($aij->is_published);
-        $this->assertSame('pending_member_reconfirmation', $aij->confirmation_status);
+        $this->assertFalse($aij->is_simulation);
+        $this->assertTrue($aij->is_published);
+        $this->assertSame('confirmed', $aij->confirmation_status);
         $this->assertCount(2, $aij->memberLinks);
         $this->assertEqualsWithDelta(0.0319791516, $aij->cr, 1e-8);
     }

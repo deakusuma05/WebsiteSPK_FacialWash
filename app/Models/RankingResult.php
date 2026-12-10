@@ -13,6 +13,9 @@ class RankingResult extends Model
     protected $fillable = [
         'saw_session_id',
         'product_id',
+        'product_code_snapshot',
+        'product_name_snapshot',
+        'brand_name_snapshot',
         'preference_score',
         'rank_position',
         'is_tied',

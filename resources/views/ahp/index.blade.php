@@ -20,6 +20,12 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <a href="{{ route('find-my-match') }}"
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-[#255075] border border-[#C5E3FA] text-xs sm:text-sm font-semibold hover:border-signature-pink hover:text-signature-pink transition">
+                        <i data-lucide="wand-sparkles" class="w-4 h-4 text-signature-pink"></i>
+                        <span>Mode Wizard &amp; Filter Merek</span>
+                    </a>
+
                     @if ($hasExistingResult)
                         <a href="{{ route('ahp.summary') }}"
                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-[#255075] border border-[#BBDDF8] text-xs sm:text-sm font-semibold hover:border-signature-pink hover:text-signature-pink transition">

@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             BaselineDatasetSeeder::class,
             BaselineAhpCalculationSeeder::class,
+            BaselineSawCalculationSeeder::class,
         ]);
     }
 }

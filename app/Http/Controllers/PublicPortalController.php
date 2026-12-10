@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AhpSession;
 use App\Models\AppSetting;
 use App\Models\Brand;
 use App\Models\Criterion;
@@ -10,11 +11,62 @@ use App\Models\Product;
 use App\Models\ProductEvaluation;
 use App\Models\Respondent;
 use App\Models\SawSession;
+use App\Services\RankingService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PublicPortalController extends Controller
 {
+    private function getPublishedGeneralSaw(): ?SawSession
+    {
+        $publishedSawId = AppSetting::getValue('published_general_saw_session_id');
+        $isGeneralPublished = (bool) AppSetting::getValue('general_recommendation_published', false);
+
+        if (! $isGeneralPublished || ! $publishedSawId) {
+            return null;
+        }
+
+        return SawSession::with([
+            'datasetVersion',
+            'ahpSession.criterionWeights.criterion',
+            'rankingResults.product.brand',
+            'rankingResults.product.evaluations.criterion',
+        ])
+            ->where('id', $publishedSawId)
+            ->where('is_published', true)
+            ->first();
+    }
+
+    private function faqList(): array
+    {
+        return [
+            [
+                'q' => 'Untuk jenis kulit apa rekomendasi di Cloudie Glow ini dibuat?',
+                'a' => ' Seluruh daftar produk dan bobot penilaian di aplikasi ini difokuskan khusus untuk perawatan kulit berminyak bagi pengguna berusia 15 tahun ke atas.',
+            ],
+            [
+                'q' => 'Bagaimana cara kerja metode AHP dan SAW di website ini?',
+                'a' => 'Metode AHP dipakai terlebih dahulu untuk menghitung bobot kepentingan dari lima kriteria serta memastikan perbandingan yang dipilih konsisten (CR maksimal 0,10). Setelah bobotnya valid, metode SAW menormalisasi nilai tiap produk dan menjumlahkannya menjadi skor peringkat.',
+            ],
+            [
+                'q' => 'Apakah skor 0,98 berarti produknya 98% pasti cocok di kulit saya?',
+                'a' => 'Bukan. Angka skor SAW menunjukkan urutan kecocokan produk terhadap prioritas kriteria yang dipilih pada model perhitungan, bukan persentase kecocokan klinis atau jaminan hasil medis.',
+            ],
+            [
+                'q' => 'Apa bedanya Rekomendasi Umum dengan Find My Match?',
+                'a' => 'Rekomendasi Umum memakai hasil penggabungan penilaian dua narasumber kulit berminyak. Kalau kamu ingin bobot kriteria yang mengikuti seleramu sendiri—misalnya lebih mementingkan harga terjangkau daripada popularitas merek—kamu bisa mengisi kuesioner singkat di menu Find My Match tanpa perlu membuat akun.',
+            ],
+            [
+                'q' => 'Kenapa ada dua produk yang memiliki nomor peringkat sama?',
+                'a' => 'Jika dua produk punya nilai skor kriteria yang persis sama pada kelima aspek, nilai preferensi akhirnya juga identik. Sistem menerapkan aturan peringkat seri (misalnya sama-sama peringkat #5, lalu produk berikutnya di urutan #7).',
+            ],
+            [
+                'q' => 'Apakah produk di sini bisa langsung dibeli lewat website?',
+                'a' => 'Tidak. Cloudie Glow merupakan aplikasi Sistem Pendukung Keputusan untuk membantu memilih facial wash secara objektif, bukan situs belanja online.',
+            ],
+        ];
+    }
+
     public function home(): View
     {
         $datasetVersion = DatasetVersion::current();
@@ -23,30 +75,21 @@ class PublicPortalController extends Controller
             ->orderBy('display_order')
             ->get();
 
-        $publishedSawId = AppSetting::getValue('published_general_saw_session_id');
-        $isGeneralPublished = (bool) AppSetting::getValue('general_recommendation_published', false);
+        $publishedSawSession = $this->getPublishedGeneralSaw();
+        $isGeneralPublished = $publishedSawSession !== null;
 
-        $publishedSawSession = null;
-        if ($isGeneralPublished && $publishedSawId) {
-            $publishedSawSession = SawSession::with([
-                'ahpSession.criterionWeights.criterion',
-                'rankingResults.product.brand',
-            ])
-                ->where('id', $publishedSawId)
-                ->where('is_published', true)
-                ->first();
-        }
-
-        // Featured products: use official published ranking if available; otherwise show real active products ordered by code
         $rankingByProductId = [];
         if ($publishedSawSession) {
             foreach ($publishedSawSession->rankingResults as $rankRow) {
-                $rankingByProductId[$rankRow->product_id] = $rankRow;
+                if ($rankRow->product_id) {
+                    $rankingByProductId[$rankRow->product_id] = $rankRow;
+                }
             }
             $featuredProducts = $publishedSawSession->rankingResults
+                ->filter(fn ($r) => $r->product !== null)
                 ->take(8)
                 ->map(fn ($r) => $r->product)
-                ->filter();
+                ->values();
         } else {
             $featuredProducts = Product::with(['brand', 'evaluations' => function ($q) use ($datasetVersion) {
                 if ($datasetVersion) {
@@ -67,31 +110,9 @@ class PublicPortalController extends Controller
                 ? ProductEvaluation::where('dataset_version_id', $datasetVersion->id)->count()
                 : ProductEvaluation::count(),
             'respondents_count' => Respondent::where('is_active', true)->count(),
-            'verified_price_count' => Product::whereNotNull('price_per_100ml_idr')->count(),
         ];
 
-        $faqs = [
-            [
-                'q' => 'Apa itu Cloudie Glow dan untuk siapa aplikasi ini dirancang?',
-                'a' => 'Cloudie Glow adalah Sistem Pendukung Keputusan (SPK) akademik yang membantu konsumen dengan jenis kulit berminyak (usia 15 tahun ke atas) memilih produk facial wash menggunakan kombinasi metode Analytical Hierarchy Process (AHP) dan Simple Additive Weighting (SAW).',
-            ],
-            [
-                'q' => 'Mengapa menggunakan kombinasi metode AHP dan SAW?',
-                'a' => 'Metode AHP digunakan untuk menentukan bobot prioritas 5 kriteria secara objektif melalui perbandingan berpasangan sekaligus menguji konsistensi penilaian (Consistency Ratio <= 0,10). Bobot yang valid kemudian diteruskan ke metode SAW untuk menormalisasi skor Benefit/Cost dan mengurutkan alternatif produk.',
-            ],
-            [
-                'q' => 'Apakah skor SAW 0,98 berarti produk 98% cocok secara medis di kulit saya?',
-                'a' => 'Tidak. Skor preferensi SAW adalah nilai preferensi matematis relatif berdasarkan model keputusan dan bobot kriteria yang dipilih, bukan persentase kecocokan klinis maupun diagnosis dermatologis.',
-            ],
-            [
-                'q' => 'Apa perbedaan Rekomendasi Umum dan Find My Match (Rekomendasi Personal)?',
-                'a' => 'Rekomendasi Umum menggunakan agregasi bobot narasumber (Geometric Mean / AIJ) yang telah diverifikasi dan disetujui admin. Sementara itu, Find My Match memungkinkan Anda mengisi kuesioner perbandingan berpasangan sendiri tanpa login sehingga bobot kriteria dihitung khusus sesuai prioritas pribadi Anda.',
-            ],
-            [
-                'q' => 'Apakah saya bisa membeli produk langsung di website ini?',
-                'a' => 'Tidak. Cloudie Glow adalah platform Sistem Pendukung Keputusan (SPK) objektif, bukan toko online (e-commerce), sehingga tidak menyediakan fitur keranjang belanja, pembayaran, maupun ulasan bintang fiktif.',
-            ],
-        ];
+        $faqs = array_slice($this->faqList(), 0, 5);
 
         return view('public.home', compact(
             'datasetVersion',
@@ -109,6 +130,16 @@ class PublicPortalController extends Controller
     {
         $datasetVersion = DatasetVersion::current();
         $brands = Brand::where('is_active', true)->orderBy('name')->get();
+        $publishedSaw = $this->getPublishedGeneralSaw();
+
+        $rankingByProductId = [];
+        if ($publishedSaw) {
+            foreach ($publishedSaw->rankingResults as $r) {
+                if ($r->product_id) {
+                    $rankingByProductId[$r->product_id] = $r;
+                }
+            }
+        }
 
         $query = Product::with([
             'brand',
@@ -143,7 +174,14 @@ class PublicPortalController extends Controller
             $query->where('texture_label', $texture);
         }
 
-        $products = $query->orderBy('numeric_order')->paginate(12)->withQueryString();
+        $sort = (string) $request->query('sort', 'code');
+        if ($sort === 'name') {
+            $query->orderBy('name');
+        } else {
+            $query->orderBy('numeric_order');
+        }
+
+        $products = $query->paginate(12)->withQueryString();
 
         $skinTypeOptions = Product::where('is_active', true)
             ->whereNotNull('skin_type_claim')
@@ -165,23 +203,15 @@ class PublicPortalController extends Controller
             'brandSlug',
             'skinType',
             'texture',
+            'sort',
             'skinTypeOptions',
             'textureOptions',
-            'hasAnyVerifiedPrice'
+            'hasAnyVerifiedPrice',
+            'rankingByProductId'
         ));
     }
 
-    public function brands(): View
-    {
-        $brands = Brand::withCount(['products' => fn ($q) => $q->where('is_active', true)])
-            ->where('is_active', true)
-            ->orderBy('name')
-            ->get();
-
-        return view('public.brands', compact('brands'));
-    }
-
-    public function productDetail(string $slug): View
+    public function productDetail(Request $request, string $slug): View
     {
         $datasetVersion = DatasetVersion::current();
         $product = Product::with([
@@ -198,7 +228,117 @@ class PublicPortalController extends Controller
             ->where('is_active', true)
             ->firstOrFail();
 
-        return view('public.product-detail', compact('product', 'datasetVersion'));
+        $publishedSaw = $this->getPublishedGeneralSaw();
+        $availableSessions = collect();
+        if ($publishedSaw) {
+            $availableSessions->put('SAW-AIJ-COMBINED-SIM', $publishedSaw);
+        }
+        foreach (SawSession::whereIn('session_code', ['SAW-N1-BASELINE', 'SAW-N2-BASELINE'])->get() as $s) {
+            $availableSessions->put($s->session_code, $s);
+        }
+
+        $selectedSessionCode = (string) $request->query('session', $publishedSaw ? 'SAW-AIJ-COMBINED-SIM' : 'SAW-N1-BASELINE');
+        if (! $availableSessions->has($selectedSessionCode)) {
+            $selectedSessionCode = (string) $availableSessions->keys()->first();
+        }
+        $selectedSawSession = $availableSessions->get($selectedSessionCode);
+
+        $productRankRow = null;
+        $productSawDetails = collect();
+        if ($selectedSawSession) {
+            $productRankRow = $selectedSawSession->rankingResults()
+                ->where('product_code_snapshot', $product->code)
+                ->first();
+            $productSawDetails = $selectedSawSession->details()
+                ->with('criterion')
+                ->where('product_code_snapshot', $product->code)
+                ->get()
+                ->sortBy(fn ($d) => $d->criterion?->display_order);
+        }
+
+        return view('public.product-detail', compact(
+            'product',
+            'datasetVersion',
+            'availableSessions',
+            'selectedSessionCode',
+            'selectedSawSession',
+            'productRankRow',
+            'productSawDetails'
+        ));
+    }
+
+    public function generalRecommendation(Request $request): View
+    {
+        $publishedSaw = $this->getPublishedGeneralSaw();
+        $academicSessions = SawSession::with(['ahpSession.criterionWeights.criterion', 'datasetVersion', 'rankingResults.product.brand'])
+            ->whereIn('session_code', ['SAW-N1-BASELINE', 'SAW-N2-BASELINE'])
+            ->get()
+            ->keyBy('session_code');
+
+        $selectedTab = (string) $request->query('view', 'general');
+        $activeSaw = match ($selectedTab) {
+            'n1' => $academicSessions->get('SAW-N1-BASELINE'),
+            'n2' => $academicSessions->get('SAW-N2-BASELINE'),
+            default => $publishedSaw,
+        };
+
+        $criteria = Criterion::where('is_active', true)->orderBy('display_order')->get();
+
+        return view('public.recommendations-general', compact(
+            'publishedSaw',
+            'academicSessions',
+            'selectedTab',
+            'activeSaw',
+            'criteria'
+        ));
+    }
+
+    public function compare(Request $request): View
+    {
+        $datasetVersion = DatasetVersion::current();
+        $criteria = Criterion::where('is_active', true)->orderBy('display_order')->get();
+        $allProducts = Product::with('brand')->where('is_active', true)->orderBy('numeric_order')->get();
+
+        $requestedCodes = array_values(array_filter((array) $request->query('codes', [])));
+        if (empty($requestedCodes)) {
+            $requestedCodes = ['A27', 'A6', 'A20'];
+        }
+        $requestedCodes = array_slice(array_unique(array_map('strtoupper', $requestedCodes)), 0, 4);
+
+        $comparedProducts = Product::with([
+            'brand',
+            'evaluations' => function ($q) use ($datasetVersion) {
+                if ($datasetVersion) {
+                    $q->where('dataset_version_id', $datasetVersion->id)->with('criterion');
+                }
+            },
+        ])
+            ->whereIn('code', $requestedCodes)
+            ->where('is_active', true)
+            ->get()
+            ->sortBy(fn ($p) => array_search($p->code, $requestedCodes, true))
+            ->values();
+
+        $publishedSaw = $this->getPublishedGeneralSaw();
+        $rankMap = [];
+        $contribMap = [];
+        if ($publishedSaw && is_array($publishedSaw->calculation_snapshot)) {
+            foreach ($publishedSaw->calculation_snapshot['rankings'] ?? [] as $r) {
+                $rankMap[$r['code']] = $r;
+            }
+            $contribMap = $publishedSaw->calculation_snapshot['contribution_matrix'] ?? [];
+        }
+
+        return view('public.compare', compact(
+            'datasetVersion',
+            'criteria',
+            'allProducts',
+            'requestedCodes',
+            'comparedProducts',
+            'publishedSaw',
+            'rankMap',
+            'contribMap'
+        ));
     }
 
     public function findMyMatchPreview(): View
@@ -214,7 +354,7 @@ class PublicPortalController extends Controller
         $criteria = Criterion::with('scales')->where('is_active', true)->orderBy('display_order')->get();
         $datasetVersion = DatasetVersion::current();
 
-        $ahpSessions = \App\Models\AhpSession::with(['respondent', 'criterionWeights.criterion', 'memberLinks.memberSession'])
+        $ahpSessions = AhpSession::with(['respondent', 'criterionWeights.criterion', 'memberLinks.memberSession'])
             ->whereIn('session_code', ['AHP-N1-ORIGINAL', 'AHP-N2-REVISED', 'AHP-AIJ-COMBINED-SIM'])
             ->get()
             ->keyBy('session_code');
@@ -226,5 +366,35 @@ class PublicPortalController extends Controller
         $activeAhpSession = $ahpSessions->get($selectedCode) ?? $ahpSessions->first();
 
         return view('public.about', compact('criteria', 'datasetVersion', 'ahpSessions', 'activeAhpSession', 'selectedCode'));
+    }
+
+    public function sawCalculations(Request $request, RankingService $rankingService): View
+    {
+        $scenarioCodes = ['SAW-AIJ-COMBINED-SIM', 'SAW-N1-BASELINE', 'SAW-N2-BASELINE'];
+        $sawSessions = SawSession::with(['ahpSession', 'datasetVersion'])
+            ->whereIn('session_code', $scenarioCodes)
+            ->get()
+            ->keyBy('session_code');
+
+        $selectedScenario = (string) $request->query('scenario', 'SAW-AIJ-COMBINED-SIM');
+        if (! $sawSessions->has($selectedScenario)) {
+            $selectedScenario = 'SAW-AIJ-COMBINED-SIM';
+        }
+        $activeSawSession = $sawSessions->get($selectedScenario) ?? $sawSessions->first();
+        $comparison = $rankingService->compareScenarios(['SAW-N1-BASELINE', 'SAW-N2-BASELINE', 'SAW-AIJ-COMBINED-SIM']);
+
+        return view('public.saw-calculations', compact(
+            'sawSessions',
+            'activeSawSession',
+            'selectedScenario',
+            'comparison'
+        ));
+    }
+
+    public function faq(): View
+    {
+        $faqs = $this->faqList();
+
+        return view('public.faq', compact('faqs'));
     }
 }

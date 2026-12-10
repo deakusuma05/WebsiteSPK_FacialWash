@@ -13,6 +13,8 @@ class SawDetail extends Model
     protected $fillable = [
         'saw_session_id',
         'product_id',
+        'product_code_snapshot',
+        'product_name_snapshot',
         'criterion_id',
         'raw_score',
         'divider_value',

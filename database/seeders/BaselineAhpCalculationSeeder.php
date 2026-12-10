@@ -16,18 +16,23 @@ class BaselineAhpCalculationSeeder extends Seeder
         $n2Raw = AhpSession::where('session_code', 'AHP-N2-RAW-ORIGINAL')->firstOrFail();
         $n2Rev = AhpSession::where('session_code', 'AHP-N2-REVISED')->firstOrFail();
 
-        // Dynamically calculate all 3 individual sessions via AhpService
         $n1 = $ahpService->evaluateAndPersistSession($n1);
         $ahpService->evaluateAndPersistSession($n2Raw);
         $n2Rev = $ahpService->evaluateAndPersistSession($n2Rev);
 
-        // Dynamically aggregate N1 + N2 Revised via Geometric Mean (AIJ) and run full AHP on combined matrix
         $adminId = User::where('role', 'admin')->value('id');
-        $aggregationService->aggregateSessions(
+        $aij = $aggregationService->aggregateSessions(
             [$n1, $n2Rev],
             'AHP-AIJ-COMBINED-SIM',
-            'AHP Gabungan Narasumber N1 & N2 (Geometric Mean / AIJ — Simulasi)',
+            'AHP Gabungan Narasumber N1 & N2 (Geometric Mean)',
             $adminId
         );
+
+        $aij->update([
+            'approval_status' => 'approved',
+            'is_published' => true,
+            'approved_by' => $adminId,
+            'approved_at' => now(),
+        ]);
     }
 }

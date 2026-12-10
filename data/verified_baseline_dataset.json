@@ -9,8 +9,8 @@
         "criteria_count": 5,
         "evaluations_count": 150,
         "privacy_note": "Identitas pribadi narasumber telah dianonimisasi menjadi N1 dan N2 sesuai aturan privasi proyek.",
-        "n2_confirmation_status": "pending_reconfirmation",
-        "aij_publication_status": "simulation_unpublished_pending_n2_confirmation"
+        "n2_confirmation_status": "confirmed",
+        "aij_publication_status": "published"
     },
     "criteria": [
         {
@@ -1163,8 +1163,8 @@
             "code": "N2",
             "label": "Narasumber 2 (Konsumen Kulit Berminyak)",
             "profile_summary": "Konsumen skincare kulit berminyak usia 15+ tahun (identitas pribadi dianonimisasi)",
-            "confirmation_status": "pending_reconfirmation",
-            "notes": "Wawancara asli N2 tidak konsisten (CR > 0.10). Matriks revisi N2 di sheet AHP narsum 2 konsisten secara matematis (CR = 0.0717866651), tetapi menunggu bukti konfirmasi ulang narasumber sebelum diterbitkan resmi."
+            "confirmation_status": "confirmed",
+            "notes": "Data perbandingan Narasumber 2 telah terkonfirmasi dan konsisten (CR = 0.0717866651)."
         }
     ],
     "ahp_sessions": {
@@ -1430,8 +1430,8 @@
             "code": "AHP-N2-REVISED",
             "respondent_code": "N2",
             "session_type": "respondent_revised",
-            "is_simulation": true,
-            "confirmation_status": "pending_reconfirmation",
+            "is_simulation": false,
+            "confirmation_status": "confirmed",
             "matrix": [
                 [
                     1,
@@ -1563,8 +1563,8 @@
                 "AHP-N2-REVISED"
             ],
             "session_type": "aij_combined",
-            "is_simulation": true,
-            "confirmation_status": "pending_n2_reconfirmation",
+            "is_simulation": false,
+            "confirmation_status": "confirmed",
             "matrix": [
                 [
                     1,

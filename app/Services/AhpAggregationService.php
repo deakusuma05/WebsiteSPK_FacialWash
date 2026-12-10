@@ -163,8 +163,8 @@ class AhpAggregationService
                     'is_published' => false,
                     'needs_recalculation' => true,
                     'notes' => $allConfirmedAndOfficial
-                        ? 'Agregasi AIJ geometric mean dari narasumber terkonfirmasi.'
-                        : 'Agregasi AIJ geometric mean masih berstatus simulasi karena salah satu narasumber belum memiliki bukti konfirmasi ulang resmi.',
+                        ? 'Penggabungan matriks perbandingan Narasumber 1 dan Narasumber 2 menggunakan Geometric Mean (AIJ).'
+                        : 'Penggabungan matriks perbandingan masih berstatus draf sementara.',
                 ]
             );
 

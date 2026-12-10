@@ -27,6 +27,20 @@ class ProductEvaluation extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        $markSawStale = function (self $evaluation): void {
+            SawSession::where('dataset_version_id', $evaluation->dataset_version_id)
+                ->update([
+                    'needs_recalculation' => true,
+                    'is_published' => false,
+                ]);
+        };
+
+        static::saved($markSawStale);
+        static::deleted($markSawStale);
+    }
+
     public function datasetVersion(): BelongsTo
     {
         return $this->belongsTo(DatasetVersion::class);

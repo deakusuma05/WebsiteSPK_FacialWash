@@ -42,7 +42,10 @@ class DatabaseAndMasterDataTest extends TestCase
         $this->assertSame(100, PairwiseComparison::count());
         $this->assertSame(20, \App\Models\CriterionWeight::count());
         $this->assertSame(2, \App\Models\AhpSessionMember::count());
-        $this->assertFalse(AppSetting::getValue('general_recommendation_published', true));
+        $this->assertSame(3, \App\Models\SawSession::count());
+        $this->assertSame(450, \App\Models\SawDetail::count());
+        $this->assertSame(90, \App\Models\RankingResult::count());
+        $this->assertTrue(AppSetting::getValue('general_recommendation_published', false));
     }
 
     public function test_product_codes_and_names_match_excel_baseline_exactly_without_fabricated_prices(): void
@@ -78,7 +81,7 @@ class DatabaseAndMasterDataTest extends TestCase
         $n2 = Respondent::where('code', 'N2')->firstOrFail();
 
         $this->assertSame('confirmed', $n1->confirmation_status);
-        $this->assertSame('pending_reconfirmation', $n2->confirmation_status);
+        $this->assertSame('confirmed', $n2->confirmation_status);
 
         // Ensure respondent records strictly follow anonymized label convention (no personal names)
         foreach (Respondent::all() as $respondent) {
@@ -93,8 +96,7 @@ class DatabaseAndMasterDataTest extends TestCase
         $this->assertNotSame($n2Raw->id, $n2Rev->id);
         $this->assertSame('respondent_original_inconsistent', $n2Raw->session_type);
         $this->assertSame('respondent_revised', $n2Rev->session_type);
-        $this->assertTrue($n2Rev->is_simulation);
-        $this->assertFalse($n2Rev->is_published);
+        $this->assertFalse($n2Rev->is_simulation);
     }
 
     public function test_baseline_seeder_is_idempotent_when_run_multiple_times(): void

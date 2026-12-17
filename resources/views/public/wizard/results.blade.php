@@ -61,14 +61,14 @@
                     </span>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="w-full sm:w-auto grid grid-cols-1 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                     <a href="{{ route('wizard.calculations', $consumerSession->session_token) }}"
-                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#C5E3FA] text-[#255075] hover:border-signature-pink hover:text-signature-pink text-xs font-bold transition">
+                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-full bg-white border border-[#C5E3FA] text-[#255075] hover:border-signature-pink hover:text-signature-pink text-xs font-bold transition">
                         <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
                         <span>Lihat Detail Perhitungan</span>
                     </a>
                     <a href="{{ route('wizard.ahp', $consumerSession->session_token) }}"
-                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E4D3E2] text-deep-plum hover:border-signature-pink text-xs font-bold transition">
+                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-full bg-white border border-[#E4D3E2] text-deep-plum hover:border-signature-pink text-xs font-bold transition">
                         <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                         <span>Ubah Jawaban AHP</span>
                     </a>
@@ -88,10 +88,10 @@
                 </div>
 
                 <div class="lg:col-span-4 flex lg:justify-end">
-                    <form action="{{ route('wizard.start') }}" method="POST">
+                    <form action="{{ route('wizard.start') }}" method="POST" class="w-full sm:w-auto">
                         @csrf
                         <button type="submit"
-                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#255075] hover:bg-[#1c3f5e] text-white text-xs font-bold transition cursor-pointer">
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-[#255075] hover:bg-[#1c3f5e] text-white text-xs font-bold transition cursor-pointer">
                             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                             <span>Mulai Konsultasi Baru</span>
                         </button>
@@ -144,39 +144,41 @@
                 </div>
 
                 {{-- Mode Switcher & Reset Filters --}}
-                <div class="flex flex-wrap items-center gap-2">
-                    <form action="{{ route('wizard.filter-mode', $consumerSession->session_token) }}" method="POST" class="inline-flex rounded-full bg-[#F4F9FE] p-1 border border-[#C5E3FA]">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+                    <form action="{{ route('wizard.filter-mode', $consumerSession->session_token) }}" method="POST" class="w-full sm:w-auto grid grid-cols-2 sm:inline-flex rounded-2xl sm:rounded-full bg-[#F4F9FE] p-1 border border-[#C5E3FA]">
                         @csrf
                         <button type="submit"
                                 name="ranking_mode"
                                 value="all_products"
-                                class="px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer {{ $rankingMode === 'all_products' ? 'bg-signature-pink text-white shadow-2xs' : 'text-[#255075] hover:text-signature-pink' }}">
+                                class="px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition cursor-pointer text-center {{ $rankingMode === 'all_products' ? 'bg-signature-pink text-white shadow-2xs' : 'text-[#255075] hover:text-signature-pink' }}">
                             Ranking Seluruh Produk
                         </button>
                         <button type="submit"
                                 name="ranking_mode"
                                 value="filtered_only"
-                                class="px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer {{ $rankingMode === 'filtered_only' ? 'bg-[#255075] text-white shadow-2xs' : 'text-[#255075] hover:text-signature-pink' }}">
+                                class="px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold transition cursor-pointer text-center {{ $rankingMode === 'filtered_only' ? 'bg-[#255075] text-white shadow-2xs' : 'text-[#255075] hover:text-signature-pink' }}">
                             Ranking Pilihan Saya
                         </button>
                     </form>
 
-                    @if ($hasActiveFilter)
-                        <form action="{{ route('wizard.filter-mode', $consumerSession->session_token) }}" method="POST">
-                            @csrf
-                            <input type="hidden" name="reset_filters" value="1">
-                            <button type="submit"
-                                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-bold transition cursor-pointer">
-                                <i data-lucide="filter-x" class="w-3.5 h-3.5"></i>
-                                <span>Reset Filter</span>
-                            </button>
-                        </form>
-                    @endif
+                    <div class="flex items-center gap-2">
+                        @if ($hasActiveFilter)
+                            <form action="{{ route('wizard.filter-mode', $consumerSession->session_token) }}" method="POST" class="flex-1 sm:flex-initial">
+                                @csrf
+                                <input type="hidden" name="reset_filters" value="1">
+                                <button type="submit"
+                                        class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-bold transition cursor-pointer">
+                                    <i data-lucide="filter-x" class="w-3.5 h-3.5"></i>
+                                    <span>Reset Filter</span>
+                                </button>
+                            </form>
+                        @endif
 
-                    <a href="{{ route('wizard.needs', $consumerSession->session_token) }}"
-                       class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white border border-[#E4D3E2] text-xs font-bold text-berry-text hover:border-signature-pink transition">
-                        <span>Atur Filter</span>
-                    </a>
+                        <a href="{{ route('wizard.needs', $consumerSession->session_token) }}"
+                           class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-full bg-white border border-[#E4D3E2] text-xs font-bold text-berry-text hover:border-signature-pink transition">
+                            <span>Atur Filter</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -262,7 +264,7 @@
                                             $cContrib = (float) ($top1['contributions'][$cCode] ?? 0);
                                             $cRaw = $top1['raw_scores'][$cCode] ?? '-';
                                         @endphp
-                                        <div class="p-2.5 rounded-xl bg-white border border-[#E8D7E6] text-center">
+                                        <div class="{{ $loop->last ? 'col-span-2 sm:col-span-1' : '' }} p-2.5 rounded-xl bg-white border border-[#E8D7E6] text-center">
                                             <span class="block text-[11px] font-bold text-signature-pink">{{ $cCode }}</span>
                                             <span class="block text-xs font-mono font-bold text-deep-plum mt-0.5">
                                                 {{ number_format($cContrib, 4, ',', '.') }}
@@ -432,8 +434,13 @@
                     </span>
                 </div>
 
+                <p class="sm:hidden text-[11px] text-berry-text flex items-center gap-1.5">
+                    <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-[#255075]"></i>
+                    <span>Geser tabel ke samping untuk melihat seluruh kolom peringkat.</span>
+                </p>
+
                 <div class="overflow-x-auto rounded-2xl border border-[#DCE8F5]">
-                    <table class="min-w-full text-xs sm:text-sm text-left bg-white">
+                    <table class="min-w-[680px] w-full text-xs sm:text-sm text-left bg-white">
                         <thead class="bg-[#EEF7FE] text-[#255075] font-bold">
                             <tr>
                                 <th class="px-4 py-3">Rank Personal</th>

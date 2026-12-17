@@ -41,7 +41,7 @@
             </div>
 
             <a href="{{ route('wizard.results', $consumerSession->session_token) }}"
-               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-signature-pink text-white text-xs font-bold shadow-xs hover:bg-[#d9629b] transition shrink-0">
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-signature-pink text-white text-xs font-bold shadow-xs hover:bg-[#d9629b] transition shrink-0">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
                 <span>Kembali ke Hasil Rekomendasi</span>
             </a>
@@ -154,7 +154,7 @@
 
             {{-- Dynamic Dividers Summary --}}
             @if (! empty($dividers))
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div class="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                     @foreach ($criteriaList as $c)
                         @php $cCode = $c['code']; @endphp
                         <div class="p-3.5 rounded-2xl bg-[#F8FBFF] border border-[#C5E3FA]">
@@ -162,7 +162,7 @@
                                 <span class="text-deep-plum">{{ $cCode }}</span>
                                 <span class="text-[#255075]">{{ ucfirst($c['attribute']) }}</span>
                             </div>
-                            <p class="text-xs text-berry-text truncate mt-0.5">{{ $c['name'] }}</p>
+                            <p class="text-xs text-berry-text break-words mt-0.5">{{ $c['name'] }}</p>
                             <p class="text-xs font-mono font-bold text-deep-plum mt-2">
                                 Pembagi: {{ number_format((float) ($dividers[$cCode] ?? 0), 2, ',', '.') }}
                             </p>
@@ -175,7 +175,7 @@
             @endif
 
             {{-- Matrix Tabs --}}
-            <div class="flex flex-wrap gap-2 border-b border-soft-border pb-4">
+            <div class="grid grid-cols-1 min-[440px]:grid-cols-2 lg:flex lg:flex-wrap gap-2 border-b border-soft-border pb-4">
                 @foreach ([
                     'ranking' => 'Nilai Preferensi & Ranking',
                     'decision' => 'Matriks Keputusan (Xij)',
@@ -185,7 +185,7 @@
                     <button type="button"
                             @click="tab = '{{ $tKey }}'"
                             :class="tab === '{{ $tKey }}' ? 'bg-signature-pink text-white border-signature-pink' : 'bg-[#F4F9FE] text-[#255075] border-[#C5E3FA]'"
-                            class="px-4 py-2 rounded-full border text-xs font-bold transition cursor-pointer">
+                            class="px-4 py-2.5 sm:py-2 rounded-full border text-xs font-bold transition cursor-pointer text-center">
                         {{ $tLabel }}
                     </button>
                 @endforeach

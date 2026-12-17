@@ -26,18 +26,18 @@
                 </span>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 sm:gap-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 text-xs">
                 <div class="p-3 rounded-2xl bg-white border-2 border-signature-pink shadow-xs flex items-center gap-2.5">
                     <span class="w-6 h-6 rounded-full bg-signature-pink text-white font-bold flex items-center justify-center shrink-0">1</span>
-                    <span class="font-bold text-deep-plum truncate">Kebutuhan &amp; Filter</span>
+                    <span class="font-bold text-deep-plum">Kebutuhan &amp; Filter</span>
                 </div>
                 <div class="p-3 rounded-2xl bg-white/70 border border-[#DCE8F5] flex items-center gap-2.5 text-berry-text">
                     <span class="w-6 h-6 rounded-full bg-[#E3F2FD] text-[#255075] font-bold flex items-center justify-center shrink-0">2</span>
-                    <span class="font-medium truncate">10 Perbandingan AHP</span>
+                    <span class="font-medium">10 Perbandingan AHP</span>
                 </div>
                 <div class="p-3 rounded-2xl bg-white/70 border border-[#DCE8F5] flex items-center gap-2.5 text-berry-text">
                     <span class="w-6 h-6 rounded-full bg-pink-mist text-berry-text font-bold flex items-center justify-center shrink-0">3</span>
-                    <span class="font-medium truncate">Hasil Rekomendasi</span>
+                    <span class="font-medium">Hasil Rekomendasi</span>
                 </div>
             </div>
         </div>
@@ -194,7 +194,7 @@
                     <button type="button"
                             @click="clearBrands()"
                             :class="noBrandPref ? 'bg-[#255075] text-white border-[#255075]' : 'bg-white text-[#255075] border-[#C5E3FA] hover:bg-[#E3F2FD]'"
-                            class="px-4 py-2 rounded-full border text-xs font-bold transition shrink-0 cursor-pointer">
+                            class="w-full sm:w-auto px-4 py-2.5 rounded-full border text-xs font-bold transition shrink-0 cursor-pointer text-center">
                         Semua Merek (Tanpa Preferensi)
                     </button>
                 </div>

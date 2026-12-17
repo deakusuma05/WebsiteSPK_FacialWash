@@ -341,14 +341,6 @@ class PublicPortalController extends Controller
         ));
     }
 
-    public function findMyMatchPreview(): View
-    {
-        $criteria = Criterion::where('is_active', true)->orderBy('display_order')->get();
-        $brandsCount = Brand::where('is_active', true)->count();
-
-        return view('public.find-my-match-preview', compact('criteria', 'brandsCount'));
-    }
-
     public function about(Request $request): View
     {
         $criteria = Criterion::with('scales')->where('is_active', true)->orderBy('display_order')->get();

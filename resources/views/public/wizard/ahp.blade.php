@@ -43,19 +43,19 @@
                 </span>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 sm:gap-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 text-xs">
                 <a href="{{ route('wizard.needs', $consumerSession->session_token) }}"
                    class="p-3 rounded-2xl bg-white/90 border border-[#C5E3FA] flex items-center gap-2.5 text-[#255075] hover:border-signature-pink transition">
                     <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0">✓</span>
-                    <span class="font-semibold truncate">Kebutuhan &amp; Filter</span>
+                    <span class="font-semibold">Kebutuhan &amp; Filter</span>
                 </a>
                 <div class="p-3 rounded-2xl bg-white border-2 border-signature-pink shadow-xs flex items-center gap-2.5">
                     <span class="w-6 h-6 rounded-full bg-signature-pink text-white font-bold flex items-center justify-center shrink-0">2</span>
-                    <span class="font-bold text-deep-plum truncate">10 Perbandingan AHP</span>
+                    <span class="font-bold text-deep-plum">10 Perbandingan AHP</span>
                 </div>
                 <div class="p-3 rounded-2xl bg-white/70 border border-[#DCE8F5] flex items-center gap-2.5 text-berry-text">
                     <span class="w-6 h-6 rounded-full bg-pink-mist text-berry-text font-bold flex items-center justify-center shrink-0">3</span>
-                    <span class="font-medium truncate">Hasil Rekomendasi</span>
+                    <span class="font-medium">Hasil Rekomendasi</span>
                 </div>
             </div>
         </div>
@@ -250,7 +250,7 @@
                          :style="'width: ' + Math.round((answeredCount / questions.length) * 100) + '%'"></div>
                 </div>
 
-                <div class="flex flex-wrap gap-1.5 pt-1">
+                <div class="grid grid-cols-5 sm:flex sm:flex-wrap gap-2 pt-1">
                     <template x-for="(q, idx) in questions" :key="q.key">
                         <button type="button"
                                 @click="jumpTo(idx)"
@@ -259,7 +259,7 @@
                                     : (isAnswered(idx)
                                         ? 'bg-[#E3F2FD] text-[#255075] border-[#BBDDF8]'
                                         : 'bg-white text-berry-text border-[#E4D3E2]')"
-                                class="w-8 h-8 rounded-full border text-xs font-bold transition cursor-pointer flex items-center justify-center"
+                                class="h-9 sm:w-9 sm:h-9 rounded-full border text-xs font-bold transition cursor-pointer flex items-center justify-center"
                                 :aria-label="'Pertanyaan ' + q.number">
                             <span x-text="q.number"></span>
                         </button>
@@ -353,7 +353,7 @@
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-2.5">
                         <template x-for="s in [2, 3, 4, 5, 6, 7, 8, 9]" :key="s">
                             <button type="button"
                                     @click="selectScale(s)"
@@ -362,7 +362,7 @@
                                         : 'bg-white text-deep-plum border-[#DCE8F5] hover:border-signature-pink'"
                                     class="p-3 rounded-xl border text-left transition cursor-pointer">
                                 <span class="block text-sm font-bold" x-text="'Skala ' + s"></span>
-                                <span class="block text-[11px] leading-snug mt-0.5 opacity-90"
+                                <span class="block text-[11px] leading-snug mt-0.5 opacity-90 break-words"
                                       x-text="scaleLabels[s].text"></span>
                             </button>
                         </template>
@@ -370,34 +370,34 @@
                 </div>
 
                 {{-- Prev / Next Navigation inside Wizard --}}
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-soft-border">
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-soft-border">
                     <button type="button"
                             @click="if (currentIdx > 0) currentIdx--"
                             :disabled="currentIdx === 0"
                             :class="currentIdx === 0 ? 'opacity-40 cursor-not-allowed' : 'hover:border-signature-pink cursor-pointer'"
-                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#D8CBE2] text-xs font-bold text-deep-plum transition">
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#D8CBE2] text-xs font-bold text-deep-plum transition">
                         <span>← Sebelumnya</span>
                     </button>
 
-                    <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                         <button type="submit"
                                 formaction="{{ route('wizard.ahp.draft', $consumerSession->session_token) }}"
                                 formnovalidate
-                                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#EEF7FE] border border-[#BBDDF8] text-xs font-bold text-[#255075] hover:bg-[#C5E3FA] transition cursor-pointer">
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#EEF7FE] border border-[#BBDDF8] text-xs font-bold text-[#255075] hover:bg-[#C5E3FA] transition cursor-pointer">
                             <span>Simpan Sementara</span>
                         </button>
 
                         <button type="button"
                                 x-show="currentIdx < questions.length - 1"
                                 @click="currentIdx++"
-                                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-deep-plum hover:bg-berry-text text-white text-xs font-bold transition cursor-pointer">
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-deep-plum hover:bg-berry-text text-white text-xs font-bold transition cursor-pointer">
                             <span>Pertanyaan Berikutnya →</span>
                         </button>
 
                         <button type="button"
                                 x-show="currentIdx === questions.length - 1"
                                 @click="showSummary = true"
-                                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#255075] hover:bg-[#1c3f5e] text-white text-xs font-bold transition cursor-pointer">
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#255075] hover:bg-[#1c3f5e] text-white text-xs font-bold transition cursor-pointer">
                             <span>Tinjau Ringkasan 10 Jawaban →</span>
                         </button>
                     </div>
@@ -444,8 +444,8 @@
             </div>
 
             {{-- Final Calculate CTA Bar --}}
-            <div class="cloudie-frame rounded-[24px] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="text-xs text-berry-text">
+            <div class="cloudie-frame rounded-[24px] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                <div class="text-xs text-berry-text leading-relaxed">
                     Pastikan seluruh <strong>10 pasangan kriteria</strong> sudah terisi sebelum menghitung bobot AHP dan skor rekomendasi SAW.
                 </div>
                 <button type="submit"

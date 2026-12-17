@@ -68,11 +68,16 @@ class PersonalRecommendationWizardTest extends TestCase
             ->pluck('weight', 'criterion_id')
             ->all();
 
-        // Step 0: Landing page
+        // Step 0: Landing page shows ONLY Mulai Konsultasi Baru & Lihat Rekomendasi Umum (duplicate direct mode removed)
         $this->get('/find-my-match')
             ->assertStatus(200)
             ->assertSee('Mulai Konsultasi Baru')
+            ->assertSee('Lihat Rekomendasi Umum')
+            ->assertDontSee('Perbandingan Berpasangan Kriteria (Mode Langsung)')
             ->assertSee('30 produk');
+
+        $this->get('/ahp')->assertStatus(404);
+        $this->get('/saw/results')->assertStatus(404);
 
         // Start anonymous session
         $startResp = $this->post('/find-my-match/start');

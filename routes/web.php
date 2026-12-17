@@ -11,10 +11,8 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\RespondentController;
 use App\Http\Controllers\Admin\SawManagementController;
-use App\Http\Controllers\AhpController;
 use App\Http\Controllers\ConsumerWizardController;
 use App\Http\Controllers\PublicPortalController;
-use App\Http\Controllers\RecommendationController;
 use Illuminate\Support\Facades\Route;
 
 // 1. Public Consumer Portal Routes
@@ -39,20 +37,7 @@ Route::get('/find-my-match/{token}/results', [ConsumerWizardController::class, '
 Route::post('/find-my-match/{token}/filter-mode', [ConsumerWizardController::class, 'updateFilterMode'])->name('wizard.filter-mode');
 Route::get('/find-my-match/{token}/calculations', [ConsumerWizardController::class, 'showCalculations'])->name('wizard.calculations');
 
-// 3. Direct Individual AHP & SAW Engine Routes (Combined from GitHub feature branch)
-Route::prefix('ahp')->name('ahp.')->group(function (): void {
-    Route::get('/', [AhpController::class, 'index'])->name('index');
-    Route::post('/calculate', [AhpController::class, 'calculate'])->name('calculate');
-    Route::get('/summary', [AhpController::class, 'summary'])->name('summary');
-    Route::post('/reset', [AhpController::class, 'reset'])->name('reset');
-});
-
-Route::prefix('saw')->name('saw.')->group(function (): void {
-    Route::post('/calculate', [RecommendationController::class, 'calculate'])->name('calculate');
-    Route::get('/results', [RecommendationController::class, 'results'])->name('results');
-});
-
-// 4. Admin Authentication & Protected Management Panel Routes
+// 3. Admin Authentication & Protected Management Panel Routes
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AdminAuthController::class, 'login'])->name('login.submit');

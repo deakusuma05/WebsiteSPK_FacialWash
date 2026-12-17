@@ -21,24 +21,18 @@
                         Setiap orang punya pertimbangan yang berbeda saat memilih sabun cuci muka—ada yang lebih fokus pada kandungan aktif, ada yang mengutamakan harga hemat atau tekstur lembut. Lewat <strong>Find My Match</strong>, kamu bisa menyusun bobot prioritasmu sendiri dan melihat urutan rekomendasi dari <strong>{{ $productsCount }} produk</strong> di katalog kami.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <form action="{{ route('wizard.start') }}" method="POST">
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                        <form action="{{ route('wizard.start') }}" method="POST" class="w-full sm:w-auto">
                             @csrf
                             <button type="submit"
-                                    class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-signature-pink hover:bg-[#d9629b] text-white text-sm font-bold shadow-md transition cursor-pointer">
+                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-signature-pink hover:bg-[#d9629b] text-white text-sm font-bold shadow-md transition cursor-pointer">
                                 <i data-lucide="sparkles" class="w-4 h-4"></i>
                                 <span>Mulai Konsultasi Baru</span>
                             </button>
                         </form>
 
-                        <a href="{{ route('ahp.index') }}"
-                           class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#EEF7FE] border border-[#BBDDF8] text-[#255075] hover:bg-[#C5E3FA] text-sm font-bold transition">
-                            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-signature-pink"></i>
-                            <span>Perbandingan Berpasangan Kriteria (Mode Langsung)</span>
-                        </a>
-
                         <a href="{{ route('recommendations.general') }}"
-                           class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-[#C5E3FA] text-[#255075] hover:border-signature-pink hover:text-signature-pink text-sm font-bold transition">
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-[#C5E3FA] text-[#255075] hover:border-signature-pink hover:text-signature-pink text-sm font-bold transition">
                             <i data-lucide="award" class="w-4 h-4"></i>
                             <span>Lihat Rekomendasi Umum</span>
                         </a>
@@ -75,7 +69,7 @@
                                     };
                                 @endphp
                                 <a href="{{ $resumeRoute }}"
-                                   class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#E3F2FD] text-[#255075] hover:bg-[#C5E3FA] text-xs font-bold transition shrink-0">
+                                   class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#E3F2FD] text-[#255075] hover:bg-[#C5E3FA] text-xs font-bold transition shrink-0">
                                     <span>Lanjutkan Sesi</span>
                                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                                 </a>
@@ -145,7 +139,7 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             @foreach ($criteria as $criterion)
                 <div class="cloudie-frame rounded-2xl p-4 flex flex-col justify-between gap-3">
                     <div class="space-y-2">

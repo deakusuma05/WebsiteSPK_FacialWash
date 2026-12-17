@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\ProductEvaluation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -71,7 +72,8 @@ class ProductController extends Controller
             'code' => ['required', 'string', 'max:16', 'regex:/^A\d+$/i', 'unique:products,code'],
             'brand_id' => ['required', 'exists:brands,id'],
             'name' => ['required', 'string', 'max:255'],
-            'image_url' => ['nullable', 'url', 'max:500'],
+            'image_url' => ['nullable', 'string', 'max:500'],
+            'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'image_license_note' => ['nullable', 'string', 'max:255'],
             'actual_price_idr' => ['nullable', 'integer', 'min:1'],
             'package_volume_value' => ['nullable', 'numeric', 'gt:0'],
@@ -90,20 +92,25 @@ class ProductController extends Controller
 
         $code = strtoupper(trim($validated['code']));
         $numericOrder = (int) ltrim($code, 'A');
+        $imagePath = $this->resolveAdminImageInput(
+            $request->file('image_file'),
+            $validated['image_url'] ?? null,
+            $code
+        );
         $pricePer100Ml = $this->computePricePer100Ml(
             $validated['actual_price_idr'] ?? null,
             $validated['package_volume_value'] ?? null,
             $validated['package_volume_unit'] ?? null
         );
 
-        DB::transaction(function () use ($validated, $code, $numericOrder, $pricePer100Ml, $request): void {
+        DB::transaction(function () use ($validated, $code, $numericOrder, $imagePath, $pricePer100Ml, $request): void {
             $product = Product::create([
                 'code' => $code,
                 'numeric_order' => $numericOrder,
                 'brand_id' => $validated['brand_id'],
                 'name' => trim($validated['name']),
                 'slug' => Str::slug($code . '-' . $validated['name']) . '-' . Str::lower(Str::random(4)),
-                'image_url' => $validated['image_url'] ?? null,
+                'image_url' => $imagePath,
                 'image_license_note' => $validated['image_license_note'] ?? null,
                 'actual_price_idr' => $validated['actual_price_idr'] ?? null,
                 'package_volume_value' => $validated['package_volume_value'] ?? null,
@@ -152,7 +159,8 @@ class ProductController extends Controller
             'code' => ['required', 'string', 'max:16', 'regex:/^A\d+$/i', Rule::unique('products', 'code')->ignore($product->id)],
             'brand_id' => ['required', 'exists:brands,id'],
             'name' => ['required', 'string', 'max:255'],
-            'image_url' => ['nullable', 'url', 'max:500'],
+            'image_url' => ['nullable', 'string', 'max:500'],
+            'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'image_license_note' => ['nullable', 'string', 'max:255'],
             'actual_price_idr' => ['nullable', 'integer', 'min:1'],
             'package_volume_value' => ['nullable', 'numeric', 'gt:0'],
@@ -166,6 +174,11 @@ class ProductController extends Controller
         ]);
 
         $code = strtoupper(trim($validated['code']));
+        $imagePath = $this->resolveAdminImageInput(
+            $request->file('image_file'),
+            $validated['image_url'] ?? null,
+            $code
+        );
         $pricePer100Ml = $this->computePricePer100Ml(
             $validated['actual_price_idr'] ?? null,
             $validated['package_volume_value'] ?? null,
@@ -177,7 +190,7 @@ class ProductController extends Controller
             'numeric_order' => (int) ltrim($code, 'A'),
             'brand_id' => $validated['brand_id'],
             'name' => trim($validated['name']),
-            'image_url' => $validated['image_url'] ?? null,
+            'image_url' => $imagePath,
             'image_license_note' => $validated['image_license_note'] ?? null,
             'actual_price_idr' => $validated['actual_price_idr'] ?? null,
             'package_volume_value' => $validated['package_volume_value'] ?? null,
@@ -219,5 +232,33 @@ class ProductController extends Controller
         }
 
         return round(($price / $vol) * 100.0, 2);
+    }
+
+    /**
+     * Save uploaded product image to public/images/products/{code}.{ext} or normalize image_url path.
+     */
+    private function resolveAdminImageInput(?UploadedFile $uploadedFile, ?string $rawImageUrl, string $code): ?string
+    {
+        if ($uploadedFile !== null && $uploadedFile->isValid()) {
+            $dir = public_path('images/products');
+            if (! is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+
+            $ext = strtolower($uploadedFile->getClientOriginalExtension() ?: 'jpg');
+            $filename = "{$code}.{$ext}";
+            $uploadedFile->move($dir, $filename);
+
+            return "images/products/{$filename}";
+        }
+
+        $trimmed = trim((string) $rawImageUrl);
+        if ($trimmed === '') {
+            return Product::findLocalProductImagePath($code);
+        }
+
+        return preg_match('/^(https?:)?\/\//i', $trimmed) === 1
+            ? $trimmed
+            : ltrim($trimmed, '/');
     }
 }

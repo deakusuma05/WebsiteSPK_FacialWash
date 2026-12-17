@@ -162,9 +162,10 @@
                         @foreach ($top3 as $idx => $tRow)
                             @php
                                 $prodModel = $activeSaw->rankingResults->firstWhere('product_code_snapshot', $tRow['code'])?->product;
+                                $top3ImageUrl = $prodModel?->resolvedImageUrl();
                             @endphp
                             <div class="{{ $idx === 0 ? 'cloudie-frame-pink ring-2 ring-signature-pink/40' : 'cloudie-frame' }} rounded-[24px] p-6 flex flex-col justify-between gap-4">
-                                <div class="space-y-2.5">
+                                <div class="space-y-3">
                                     <div class="flex items-center justify-between">
                                         <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold {{ $idx === 0 ? 'bg-signature-pink text-white' : 'bg-[#E3F2FD] text-[#255075]' }}">
                                             <i data-lucide="crown" class="w-3.5 h-3.5"></i>
@@ -174,6 +175,12 @@
                                             {{ number_format((float) $tRow['preference_score'], 6, ',', '.') }}
                                         </span>
                                     </div>
+
+                                    @if ($top3ImageUrl)
+                                        <div class="aspect-square max-h-44 w-full rounded-2xl bg-white border border-[#DCEAF8] p-3 flex items-center justify-center overflow-hidden">
+                                            <img src="{{ $top3ImageUrl }}" alt="{{ $tRow['name'] }}" class="w-full h-full object-contain" loading="lazy">
+                                        </div>
+                                    @endif
 
                                     <p class="text-xs font-bold uppercase tracking-wider text-signature-pink">{{ $tRow['brand_name'] }}</p>
                                     <h3 class="font-editorial text-xl font-bold text-deep-plum leading-snug">{{ $tRow['name'] }}</h3>

@@ -465,8 +465,11 @@ class ConsumerWizardController extends Controller
             ? array_values(array_filter($allRankings, fn ($r) => $r['passes_display_filter'] ?? true))
             : $allRankings;
 
-        $productSlugByCode = Product::whereIn('code', array_column($visibleRankings, 'code'))
-            ->pluck('slug', 'code');
+        $productsByCode = Product::whereIn('code', array_column($visibleRankings, 'code'))
+            ->get()
+            ->keyBy('code');
+        $productSlugByCode = $productsByCode->map->slug;
+        $productImageByCode = $productsByCode->map->resolvedImageUrl();
 
         // Load published General Recommendation for side-by-side comparison
         $publishedSawId = AppSetting::getValue('published_general_saw_session_id');
@@ -495,6 +498,7 @@ class ConsumerWizardController extends Controller
             'rankingMode',
             'visibleRankings',
             'productSlugByCode',
+            'productImageByCode',
             'generalSaw',
             'generalRankByCode',
             'generalWeights'

@@ -113,7 +113,7 @@ class BaselineDatasetSeeder extends Seeder
                         'brand_id' => $brand->id,
                         'name' => $pData['name'],
                         'slug' => Str::slug($pData['code'] . '-' . $pData['name']),
-                        'image_url' => null,
+                        'image_url' => Product::findLocalProductImagePath((string) $pData['code']),
                         'image_license_note' => null,
                         'actual_price_idr' => $pData['actual_price_idr'],
                         'package_volume_value' => $pData['package_volume_value'],

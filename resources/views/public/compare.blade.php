@@ -53,8 +53,14 @@
                         <tr class="border-b-2 border-[#DCE8F6]">
                             <th class="p-4 w-48 font-bold text-[#255075] bg-[#F4F9FE] rounded-tl-xl">Aspek Perbandingan</th>
                             @foreach ($comparedProducts as $prod)
+                                @php $compareImg = $prod->resolvedImageUrl(); @endphp
                                 <th class="p-4 min-w-[210px] align-top">
                                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E3F2FD] text-[#255075]">{{ $prod->code }}</span>
+                                    @if ($compareImg)
+                                        <div class="mt-2.5 w-24 h-24 rounded-2xl bg-white border border-[#DCEAF8] p-2 flex items-center justify-center overflow-hidden">
+                                            <img src="{{ $compareImg }}" alt="{{ $prod->name }}" class="w-full h-full object-contain" loading="lazy">
+                                        </div>
+                                    @endif
                                     <p class="text-xs font-bold uppercase text-signature-pink mt-2">{{ $prod->brand?->name }}</p>
                                     <a href="{{ route('products.show', $prod->slug) }}" class="font-editorial text-base font-bold text-deep-plum hover:text-signature-pink block mt-0.5">
                                         {{ $prod->name }}

@@ -84,4 +84,20 @@ class PublicPortalPreviewTest extends TestCase
             ->assertStatus(200)
             ->assertSee('0,01525072');
     }
+
+    public function test_local_product_images_render_on_catalog_and_product_detail_pages(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $a1 = Product::where('code', 'A1')->firstOrFail();
+        $this->assertSame('images/products/A1.jpeg', $a1->image_url);
+
+        $this->get('/discover')
+            ->assertStatus(200)
+            ->assertSee('images/products/A1.jpeg');
+
+        $this->get('/products/' . $a1->slug)
+            ->assertStatus(200)
+            ->assertSee('images/products/A1.jpeg');
+    }
 }

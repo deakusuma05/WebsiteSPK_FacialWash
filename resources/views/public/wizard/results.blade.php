@@ -232,6 +232,7 @@
                 @if ($top1)
                     @php
                         $top1Slug = $productSlugByCode[$top1['code']] ?? null;
+                        $top1ImageUrl = $productImageByCode[$top1['code']] ?? null;
                         $genTop1 = $generalRankByCode[$top1['code']] ?? null;
                     @endphp
                     <div class="lg:col-span-7 cloudie-frame-pink rounded-[28px] p-6 sm:p-8 flex flex-col justify-between gap-6">
@@ -246,13 +247,20 @@
                                 </span>
                             </div>
 
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-berry-text">
-                                    {{ $top1['brand_name'] ?? 'Brand' }} • Kode {{ $top1['code'] }}
-                                </p>
-                                <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-deep-plum mt-1">
-                                    {{ $top1['name'] }}
-                                </h2>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                                @if ($top1ImageUrl)
+                                    <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl bg-white border border-[#DCEAF8] p-2 flex items-center justify-center overflow-hidden shadow-xs">
+                                        <img src="{{ $top1ImageUrl }}" alt="{{ $top1['name'] }}" class="w-full h-full object-contain" loading="lazy">
+                                    </div>
+                                @endif
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-berry-text">
+                                        {{ $top1['brand_name'] ?? 'Brand' }} • Kode {{ $top1['code'] }}
+                                    </p>
+                                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-deep-plum mt-1">
+                                        {{ $top1['name'] }}
+                                    </h2>
+                                </div>
                             </div>
 
                             <p class="text-xs sm:text-sm text-berry-text leading-relaxed bg-[#FFF6FA] border border-[#F3D2E3] rounded-2xl p-4">
@@ -381,6 +389,7 @@
                         @foreach ($top3 as $idx => $item)
                             @php
                                 $slug = $productSlugByCode[$item['code']] ?? null;
+                                $itemImageUrl = $productImageByCode[$item['code']] ?? null;
                                 $gRow = $generalRankByCode[$item['code']] ?? null;
                             @endphp
                             <div class="cloudie-card-interactive rounded-[24px] p-5 flex flex-col justify-between gap-4">
@@ -393,6 +402,11 @@
                                             {{ number_format((float) $item['preference_score'], 4, ',', '.') }}
                                         </span>
                                     </div>
+                                    @if ($itemImageUrl)
+                                        <div class="aspect-square max-h-40 w-full rounded-2xl bg-white border border-[#DCEAF8] p-2.5 flex items-center justify-center overflow-hidden">
+                                            <img src="{{ $itemImageUrl }}" alt="{{ $item['name'] }}" class="w-full h-full object-contain" loading="lazy">
+                                        </div>
+                                    @endif
                                     <div>
                                         <span class="text-[11px] font-bold uppercase tracking-wider text-berry-text">
                                             {{ $item['brand_name'] }} • {{ $item['code'] }}

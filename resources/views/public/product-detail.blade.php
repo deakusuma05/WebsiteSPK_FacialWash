@@ -31,6 +31,7 @@
                     $c5Score === 3 => asset('images/textures/foam-cleanser.jpg'),
                     default => asset('images/textures/cream-cleanser.jpg'),
                 };
+                $resolvedImageUrl = $product->resolvedImageUrl();
             @endphp
 
             {{-- Product Photo Box --}}
@@ -45,8 +46,8 @@
                     </span>
                 @endif
 
-                @if ($product->image_url)
-                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-contain">
+                @if ($resolvedImageUrl)
+                    <img src="{{ $resolvedImageUrl }}" alt="{{ $product->name }}" class="w-full h-full object-contain">
                 @else
                     <img src="{{ $detailFallbackImg }}" alt="Ilustrasi tekstur {{ $product->name }}" class="w-full h-full object-contain">
                     <span class="absolute bottom-3 inset-x-4 text-center py-1.5 px-3 rounded-full bg-white/95 border border-[#DECBE2] text-[11px] text-berry-text font-medium shadow-xs">

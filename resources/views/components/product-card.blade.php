@@ -23,6 +23,7 @@
         $c5Score === 3 => asset('images/textures/foam-cleanser.jpg'),
         default => asset('images/textures/cream-cleanser.jpg'),
     };
+    $resolvedImageUrl = $product->resolvedImageUrl();
 @endphp
 
 <article class="group cloudie-card-interactive rounded-[22px] flex flex-col overflow-hidden">
@@ -40,8 +41,8 @@
                 </span>
             @endif
 
-            @if ($product->image_url)
-                <img src="{{ $product->image_url }}"
+            @if ($resolvedImageUrl)
+                <img src="{{ $resolvedImageUrl }}"
                      alt="{{ $product->name }}"
                      class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                      loading="lazy">

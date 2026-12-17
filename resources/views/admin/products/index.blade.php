@@ -47,7 +47,7 @@
 
             {{-- Expandable Create Product Form --}}
             <div x-show="showCreate" x-transition style="display: none;" class="pt-4 border-t border-soft-border">
-                <form action="{{ route('admin.products.store') }}" method="POST" class="space-y-4 bg-[#FFF9FC] p-5 rounded-2xl border border-[#F3C6DE]">
+                <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4 bg-[#FFF9FC] p-5 rounded-2xl border border-[#F3C6DE]">
                     @csrf
                     <h2 class="font-editorial text-lg font-bold text-deep-plum">Tambah Alternatif Produk Baru</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
@@ -93,9 +93,13 @@
                                 <option value="unverified">Unverified</option>
                             </select>
                         </div>
-                        <div class="sm:col-span-2">
-                            <label class="block font-bold mb-1">URL Foto Resmi (Opsional)</label>
-                            <input type="url" name="image_url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-white border border-[#DECBE2]">
+                        <div>
+                            <label class="block font-bold mb-1">Upload Foto Produk (Opsional)</label>
+                            <input type="file" name="image_file" accept="image/jpeg,image/png,image/webp" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#DECBE2]">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Path / URL Foto (Opsional)</label>
+                            <input type="text" name="image_url" placeholder="images/products/A31.jpg atau https://..." class="w-full px-3 py-2 rounded-xl bg-white border border-[#DECBE2]">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block font-bold mb-1">Kandungan Aktif Terverifikasi (Opsional)</label>
@@ -150,11 +154,23 @@
                         </thead>
                         <tbody class="divide-y divide-soft-border">
                             @foreach ($products as $product)
+                                @php $thumbUrl = $product->resolvedImageUrl(); @endphp
                                 <tr class="hover:bg-[#FFF9FC]">
                                     <td class="px-4 py-3 font-mono font-bold text-[#255075]">{{ $product->code }}</td>
                                     <td class="px-4 py-3">
-                                        <p class="font-bold text-deep-plum">{{ $product->name }}</p>
-                                        <p class="text-xs text-signature-pink font-semibold">{{ $product->brand?->name }}</p>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-white border border-[#DCE8F6] p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                                                @if ($thumbUrl)
+                                                    <img src="{{ $thumbUrl }}" alt="{{ $product->name }}" class="w-full h-full object-contain" loading="lazy">
+                                                @else
+                                                    <span class="text-[10px] font-bold text-berry-text/60">N/A</span>
+                                                @endif
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-deep-plum">{{ $product->name }}</p>
+                                                <p class="text-xs text-signature-pink font-semibold">{{ $product->brand?->name }}</p>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td class="px-4 py-3 font-mono text-xs">
                                         @if ($product->hasVerifiedPricePer100Ml())
@@ -194,7 +210,7 @@
                                 {{-- Inline Edit Form Row --}}
                                 <tr x-show="editId === {{ $product->id }}" style="display: none;" class="bg-[#FFF5FA]">
                                     <td colspan="6" class="p-5">
-                                        <form action="{{ route('admin.products.update', $product) }}" method="POST" class="space-y-3 text-xs">
+                                        <form action="{{ route('admin.products.update', $product) }}" method="POST" enctype="multipart/form-data" class="space-y-3 text-xs">
                                             @csrf
                                             @method('PUT')
                                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -240,9 +256,13 @@
                                                         <option value="unverified" @selected($product->verification_status === 'unverified')>unverified</option>
                                                     </select>
                                                 </div>
-                                                <div class="sm:col-span-2">
-                                                    <label class="block font-bold mb-1">URL Foto Resmi</label>
-                                                    <input type="url" name="image_url" value="{{ $product->image_url }}" class="w-full px-3 py-2 rounded-xl bg-white border border-[#DECBE2]">
+                                                <div>
+                                                    <label class="block font-bold mb-1">Upload Foto Baru (Opsional)</label>
+                                                    <input type="file" name="image_file" accept="image/jpeg,image/png,image/webp" class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#DECBE2]">
+                                                </div>
+                                                <div>
+                                                    <label class="block font-bold mb-1">Path / URL Foto</label>
+                                                    <input type="text" name="image_url" value="{{ $product->image_url }}" placeholder="images/products/{{ $product->code }}.jpg" class="w-full px-3 py-2 rounded-xl bg-white border border-[#DECBE2]">
                                                 </div>
                                                 <div>
                                                     <label class="block font-bold mb-1">Tekstur</label>

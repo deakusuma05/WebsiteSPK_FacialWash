@@ -1,0 +1,344 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "width": 375,
+      "overflow": 0,
+      "broken": [],
+      "images": 9
+    },
+    {
+      "path": "/find-my-match",
+      "status": 200,
+      "width": 375,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/discover",
+      "status": 200,
+      "width": 375,
+      "overflow": 0,
+      "broken": [],
+      "images": 12
+    },
+    {
+      "path": "/recommendations/general",
+      "status": 200,
+      "width": 375,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/saw-calculations",
+      "status": 200,
+      "width": 375,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "images": 9
+    },
+    {
+      "path": "/find-my-match",
+      "status": 200,
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/discover",
+      "status": 200,
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "images": 12
+    },
+    {
+      "path": "/recommendations/general",
+      "status": 200,
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/saw-calculations",
+      "status": 200,
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "width": 768,
+      "overflow": 0,
+      "broken": [],
+      "images": 9
+    },
+    {
+      "path": "/find-my-match",
+      "status": 200,
+      "width": 768,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/discover",
+      "status": 200,
+      "width": 768,
+      "overflow": 0,
+      "broken": [],
+      "images": 12
+    },
+    {
+      "path": "/recommendations/general",
+      "status": 200,
+      "width": 768,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/saw-calculations",
+      "status": 200,
+      "width": 768,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "width": 1024,
+      "overflow": 0,
+      "broken": [],
+      "images": 9
+    },
+    {
+      "path": "/find-my-match",
+      "status": 200,
+      "width": 1024,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/discover",
+      "status": 200,
+      "width": 1024,
+      "overflow": 0,
+      "broken": [],
+      "images": 12
+    },
+    {
+      "path": "/recommendations/general",
+      "status": 200,
+      "width": 1024,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/saw-calculations",
+      "status": 200,
+      "width": 1024,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "width": 1366,
+      "overflow": 0,
+      "broken": [],
+      "images": 9
+    },
+    {
+      "path": "/find-my-match",
+      "status": 200,
+      "width": 1366,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/discover",
+      "status": 200,
+      "width": 1366,
+      "overflow": 0,
+      "broken": [],
+      "images": 12
+    },
+    {
+      "path": "/recommendations/general",
+      "status": 200,
+      "width": 1366,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/saw-calculations",
+      "status": 200,
+      "width": 1366,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 9
+    },
+    {
+      "path": "/find-my-match",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/discover",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 12
+    },
+    {
+      "path": "/recommendations/general",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/saw-calculations",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/discover?page=1",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 12
+    },
+    {
+      "path": "/discover?page=2",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 12
+    },
+    {
+      "path": "/discover?page=3",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 6
+    },
+    {
+      "path": "/products/a25-auraderm-facial-wash-oily-skin",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 1
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/faq",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/compare?codes[]=A1&codes[]=A2",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 2
+    },
+    {
+      "path": "/admin/login",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/saw-calculations?scenario=SAW-N1-BASELINE",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/saw-calculations?scenario=SAW-N2-BASELINE",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/saw-calculations?scenario=SAW-AIJ-COMBINED-SIM",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    },
+    {
+      "path": "/find-my-match",
+      "status": 200,
+      "width": 1440,
+      "overflow": 0,
+      "broken": [],
+      "images": 0
+    }
+  ],
+  "errors": [],
+  "scores": 90,
+  "products": 30,
+  "wizard": true
+}

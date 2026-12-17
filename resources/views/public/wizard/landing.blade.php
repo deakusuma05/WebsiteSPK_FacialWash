@@ -104,7 +104,7 @@
                             <li class="flex items-start gap-3.5">
                                 <span class="w-8 h-8 rounded-full bg-[#E3F2FD] border border-[#BBDDF8] text-[#255075] font-bold text-xs flex items-center justify-center shrink-0">2</span>
                                 <div>
-                                    <h2 class="font-sans text-sm font-bold text-deep-plum">10 Pertanyaan Prioritas (AHP)</h2>
+                                    <h2 class="font-sans text-sm font-bold text-deep-plum">{{ intdiv($criteria->count() * ($criteria->count() - 1), 2) }} Pertanyaan Prioritas (AHP)</h2>
                                     <p class="text-xs text-berry-text leading-relaxed mt-0.5">
                                         Bandingkan dua kriteria secara berdampingan memakai skala sederhana 1–9. Sistem otomatis mengecek konsistensi jawabanmu ($CR \le 0{,}10$).
                                     </p>
@@ -134,7 +134,7 @@
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#255075]">5 Kriteria Penilaian</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#255075]">{{ $criteria->count() }} Kriteria Penilaian</span>
                 <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-deep-plum mt-1">
                     Apa Saja yang Akan Kamu Bandingkan?
                 </h2>

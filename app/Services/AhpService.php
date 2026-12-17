@@ -483,7 +483,7 @@ class AhpService
             throw new InvalidArgumentException("Sesi AHP {$session->session_code} belum dihitung atau memerlukan perhitungan ulang.");
         }
 
-        if (! $session->is_consistent || $session->cr < 0.0 || $session->cr > self::CONSISTENCY_THRESHOLD) {
+        if (! $session->is_consistent || ! is_finite((float) $session->cr) || $session->cr < 0.0 || $session->cr > self::CONSISTENCY_THRESHOLD) {
             throw new InvalidArgumentException(
                 sprintf('Sesi AHP %s tidak konsisten (CR = %.6f > 0,10) dan diblokir dari perhitungan SAW.', $session->session_code, (float) $session->cr)
             );

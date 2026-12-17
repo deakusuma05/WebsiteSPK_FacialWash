@@ -7,6 +7,7 @@ use App\Models\Criterion;
 use App\Models\PairwiseComparison;
 use App\Services\AhpAggregationService;
 use App\Services\AhpService;
+use Tests\PublishedScenarioSeeder;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use InvalidArgumentException;
@@ -18,7 +19,7 @@ class AhpDatabaseIntegrationTest extends TestCase
 
     public function test_seeded_ahp_sessions_persist_accurate_weights_cr_and_simulation_governance(): void
     {
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(PublishedScenarioSeeder::class);
 
         $ahpService = app(AhpService::class);
         $aggregationService = app(AhpAggregationService::class);

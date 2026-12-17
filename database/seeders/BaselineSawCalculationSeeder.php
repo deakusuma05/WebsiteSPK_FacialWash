@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\AhpSession;
-use App\Models\AppSetting;
 use App\Models\DatasetVersion;
 use App\Models\User;
 use App\Services\RankingService;
@@ -45,15 +44,15 @@ class BaselineSawCalculationSeeder extends Seeder
             'Perangkingan SAW Narasumber 2',
             'respondent_n2',
             [
-                'is_simulation' => false,
+                'is_simulation' => true,
                 'is_published' => false,
-                'approval_status' => 'approved',
+                'approval_status' => 'draft',
                 'created_by' => $adminId,
                 'notes' => 'Perangkingan produk berdasarkan bobot prioritas Narasumber 2.',
             ]
         );
 
-        $sawAij = $rankingService->executeAndPersist(
+        $rankingService->executeAndPersist(
             $sawService,
             $datasetVersion,
             $ahpAij,
@@ -61,22 +60,12 @@ class BaselineSawCalculationSeeder extends Seeder
             'Rekomendasi Umum (Gabungan Narasumber N1 & N2)',
             'general_aij',
             [
-                'is_simulation' => false,
-                'is_published' => true,
-                'approval_status' => 'approved',
+                'is_simulation' => true,
+                'is_published' => false,
+                'approval_status' => 'draft',
                 'created_by' => $adminId,
                 'notes' => 'Rekomendasi umum menggunakan bobot gabungan Geometric Mean Narasumber 1 dan Narasumber 2.',
             ]
         );
-
-        $sawAij->update([
-            'approved_by' => $adminId,
-            'approved_at' => now(),
-            'is_published' => true,
-        ]);
-
-        AppSetting::setValue('general_recommendation_published', true, 'boolean', null, $adminId);
-        AppSetting::setValue('published_general_saw_session_id', (string) $sawAij->id, 'string', null, $adminId);
-        AppSetting::setValue('n2_reconfirmation_required', false, 'boolean', null, $adminId);
     }
 }

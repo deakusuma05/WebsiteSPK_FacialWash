@@ -22,7 +22,7 @@ class PublicPortalController extends Controller
         $publishedSawId = AppSetting::getValue('published_general_saw_session_id');
         $isGeneralPublished = (bool) AppSetting::getValue('general_recommendation_published', false);
 
-        if (! $isGeneralPublished || ! $publishedSawId) {
+        if (! $isGeneralPublished || ! $publishedSawId || ! \App\Models\Respondent::hasConfirmedRevision()) {
             return null;
         }
 
@@ -34,6 +34,7 @@ class PublicPortalController extends Controller
         ])
             ->where('id', $publishedSawId)
             ->where('is_published', true)
+            ->where('is_simulation', false)->where('approval_status', 'approved')
             ->first();
     }
 
@@ -46,7 +47,7 @@ class PublicPortalController extends Controller
             ],
             [
                 'q' => 'Bagaimana cara kerja metode AHP dan SAW di website ini?',
-                'a' => 'Metode AHP dipakai terlebih dahulu untuk menghitung bobot kepentingan dari lima kriteria serta memastikan perbandingan yang dipilih konsisten (CR maksimal 0,10). Setelah bobotnya valid, metode SAW menormalisasi nilai tiap produk dan menjumlahkannya menjadi skor peringkat.',
+                'a' => 'Metode AHP dipakai terlebih dahulu untuk menghitung bobot kepentingan dari kriteria aktif serta memastikan perbandingan yang dipilih konsisten (CR maksimal 0,10). Setelah bobotnya valid, metode SAW menormalisasi nilai tiap produk dan menjumlahkannya menjadi skor peringkat.',
             ],
             [
                 'q' => 'Apakah skor 0,98 berarti produknya 98% pasti cocok di kulit saya?',
@@ -58,7 +59,7 @@ class PublicPortalController extends Controller
             ],
             [
                 'q' => 'Kenapa ada dua produk yang memiliki nomor peringkat sama?',
-                'a' => 'Jika dua produk punya nilai skor kriteria yang persis sama pada kelima aspek, nilai preferensi akhirnya juga identik. Sistem menerapkan aturan peringkat seri (misalnya sama-sama peringkat #5, lalu produk berikutnya di urutan #7).',
+                'a' => 'Jika dua produk punya nilai skor kriteria yang persis sama pada semua aspek, nilai preferensi akhirnya juga identik. Sistem menerapkan aturan peringkat seri (misalnya sama-sama peringkat #5, lalu produk berikutnya di urutan #7).',
             ],
             [
                 'q' => 'Apakah produk di sini bisa langsung dibeli lewat website?',

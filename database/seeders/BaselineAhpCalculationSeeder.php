@@ -28,11 +28,6 @@ class BaselineAhpCalculationSeeder extends Seeder
             $adminId
         );
 
-        $aij->update([
-            'approval_status' => 'approved',
-            'is_published' => true,
-            'approved_by' => $adminId,
-            'approved_at' => now(),
-        ]);
+        $aij->update(['approval_status' => 'draft', 'is_published' => false]);
     }
 }

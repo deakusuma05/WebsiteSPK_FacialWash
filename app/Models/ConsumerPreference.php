@@ -13,6 +13,7 @@ class ConsumerPreference extends Model
     protected $fillable = [
         'consumer_session_id',
         'skin_type',
+        'filter_by_skin',
         'budget_max_per_100ml',
         'preferred_brand_ids',
         'no_brand_preference',
@@ -25,6 +26,7 @@ class ConsumerPreference extends Model
             'budget_max_per_100ml' => 'integer',
             'preferred_brand_ids' => 'array',
             'no_brand_preference' => 'boolean',
+            'filter_by_skin' => 'boolean',
         ];
     }
 

@@ -245,7 +245,14 @@ class ProductController extends Controller
                 mkdir($dir, 0755, true);
             }
 
-            $ext = strtolower($uploadedFile->getClientOriginalExtension() ?: 'jpg');
+            $ext = match (mime_content_type($uploadedFile->getPathname())) {
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp',
+                default => throw \Illuminate\Validation\ValidationException::withMessages([
+                    'image_file' => 'Gunakan gambar JPEG, PNG, atau WebP.',
+                ]),
+            };
             $filename = "{$code}.{$ext}";
             $uploadedFile->move($dir, $filename);
 

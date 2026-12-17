@@ -25,7 +25,7 @@ flowchart TD
     K -- Ya --> M{Mode SAW}
     C -- Ya, hanya ubah filter --> M
     M -- all_products --> N[Gunakan seluruh produk aktif]
-    M -- filtered_only --> O[Saring merek dan harga sebelum normalisasi]
+    M -- filtered_only --> O[Saring klaim kulit, merek dan harga sebelum normalisasi]
     O --> P{Ada kandidat?}
     P -- Ya --> Q[Normalisasi benefit dan cost]
     N --> Q
@@ -55,7 +55,7 @@ flowchart TD
 | [SAW](app/Services/SawService.php) | Benefit: rᵢⱼ = xᵢⱼ / maksimum kolom. Cost: rᵢⱼ = minimum kolom / xᵢⱼ. Skor Vᵢ = Σⱼ wⱼ rᵢⱼ. C2 adalah skor biaya; filter harga bukan tambahan bobot. |
 | [Peringkat](app/Services/RankingService.php) | Skor tertinggi diprioritaskan. Mode seluruh produk mempertahankan posisi global, sehingga produk pertama setelah filter belum tentu peringkat 1. Mode pilihan menghitung ulang pembagi sehingga skor dapat berubah. |
 
-**Batas interpretasi:** jenis kulit disimpan sebagai preferensi, bukan pengali skor personal. Personalisasi berasal dari bobot jawaban, merek, anggaran dan cakupan peringkat. Saat harga aktual tidak tersedia, filter dapat memakai rubrik C2. Sejumlah label masih mengasumsikan 5 kriteria dan 30 produk; tinjau ulang jika katalog atau kriteria berubah.
+**Batas interpretasi:** jenis kulit dapat menyaring klaim produk jika pengguna mengaktifkan filter. Ini bukan pengali skor personal. Kulit berminyak menerima klaim khusus berminyak, kombinasi dan berminyak, serta semua jenis kulit. Kombinasi menerima dua kategori terakhir. Lainnya hanya menerima klaim semua jenis kulit; belum yakin tidak menyaring. Personalisasi berasal dari bobot jawaban, merek, anggaran dan cakupan peringkat. Saat harga aktual tidak tersedia, filter dapat memakai rubrik C2. Jumlah pertanyaan mengikuti jumlah pasangan kriteria aktif.
 
 ## Temuan dan koreksi
 

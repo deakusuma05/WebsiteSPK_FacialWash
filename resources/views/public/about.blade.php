@@ -24,7 +24,7 @@
                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#FCE8F2] text-signature-pink border border-[#F4CFE2]">Tahap 1 • AHP</span>
                 <h2 class="font-editorial text-2xl font-bold text-deep-plum">Analytical Hierarchy Process</h2>
                 <p class="text-sm text-berry-text leading-relaxed">
-                    Menentukan bobot prioritas lima kriteria (C1–C5) melalui perbandingan berpasangan skala Saaty 1–9 dan menguji rasio konsistensi dengan batas <strong>CR ≤ 0,10</strong> (Random Index RI = 1,12 untuk n = 5). Untuk rekomendasi umum, matriks Narasumber 1 dan Narasumber 2 digabung menggunakan <strong>Geometric Mean (AIJ)</strong> sebelum dihitung ulang.
+                    Menentukan bobot prioritas kriteria aktif melalui perbandingan berpasangan skala Saaty 1–9 dan menguji rasio konsistensi dengan batas <strong>CR ≤ 0,10</strong> (Random Index RI = 1,12 untuk n = 5). Untuk rekomendasi umum, matriks Narasumber 1 dan Narasumber 2 digabung menggunakan <strong>Geometric Mean (AIJ)</strong> sebelum dihitung ulang.
                 </p>
             </div>
 
@@ -32,7 +32,7 @@
                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#E3F2FD] text-[#255075] border border-[#BBDDF8]">Tahap 2 • SAW</span>
                 <h2 class="font-editorial text-2xl font-bold text-deep-plum">Simple Additive Weighting</h2>
                 <p class="text-sm text-berry-text leading-relaxed">
-                    Menormalisasi matriks keputusan 30 alternatif produk secara dinamis (kriteria Benefit dibagi nilai maksimum, kriteria Cost membagi nilai minimum dengan nilai alternatif), lalu mengalikan matriks ternormalisasi dengan bobot AHP valid untuk memperoleh skor preferensi relatif.
+                    Menormalisasi matriks keputusan alternatif produk secara dinamis (kriteria Benefit dibagi nilai maksimum, kriteria Cost membagi nilai minimum dengan nilai alternatif), lalu mengalikan matriks ternormalisasi dengan bobot AHP valid untuk memperoleh skor preferensi relatif.
                 </p>
                 <div class="pt-1">
                     <a href="{{ route('saw.calculations') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E3F2FD] text-[#255075] border border-[#BBDDF8] text-xs font-bold hover:bg-signature-pink hover:text-white hover:border-signature-pink transition">

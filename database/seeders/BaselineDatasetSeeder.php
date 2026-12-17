@@ -192,6 +192,11 @@ class BaselineDatasetSeeder extends Seeder
             // 6. Anonymized Respondents (N1 & N2 — zero PII)
             $respondentsByCode = [];
             foreach ($payload['respondents'] as $rData) {
+                if ($rData['code'] === 'N2') {
+                    // A consistent revision is not evidence of a follow-up interview.
+                    $rData['confirmation_status'] = 'pending_reconfirmation';
+                    $rData['notes'] = 'Revisi matematis, menunggu bukti konfirmasi N2.';
+                }
                 $respondent = Respondent::updateOrCreate(
                     ['code' => $rData['code']],
                     [
@@ -224,13 +229,17 @@ class BaselineDatasetSeeder extends Seeder
                 ],
                 'N2_revised' => [
                     'name' => 'AHP Narasumber 2',
-                    'approval_status' => 'approved',
-                    'notes' => 'Matriks perbandingan berpasangan Narasumber 2 yang telah terkonfirmasi dan konsisten.',
+                    'approval_status' => 'draft',
+                    'notes' => 'Matriks perbandingan berpasangan Narasumber 2 untuk simulasi sampai dikonfirmasi.',
                 ],
             ];
 
             foreach ($ahpSeedConfigs as $key => $cfg) {
                 $sData = $payload['ahp_sessions'][$key];
+                if ($key === 'N2_revised') {
+                    $sData['is_simulation'] = true;
+                    $sData['confirmation_status'] = 'pending_reconfirmation';
+                }
                 $respondent = $respondentsByCode[$sData['respondent_code']] ?? null;
 
                 $ahpSession = AhpSession::updateOrCreate(

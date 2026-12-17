@@ -153,7 +153,10 @@ class ConsumerWizardController extends Controller
         $verifiedPricesCount = Product::where('is_active', true)->whereNotNull('price_per_100ml_idr')->count();
         $totalProductsCount = Product::where('is_active', true)->count();
 
+        $questionCount = count($this->buildPairQuestions());
+
         return view('public.wizard.needs', compact(
+            'questionCount',
             'consumerSession',
             'preference',
             'brands',
@@ -175,6 +178,7 @@ class ConsumerWizardController extends Controller
         $consumerSession = $this->resolveOwnedSession($request, $token);
 
         $validated = $request->validate([
+            'filter_by_skin' => ['sometimes', 'boolean'],
             'skin_type' => ['required', Rule::in(['oily', 'combination_oily', 'other', 'unknown'])],
             'budget_max_per_100ml' => ['nullable', Rule::in(['25000', '50000', '75000', '100000', ''])],
             'no_brand_preference' => ['nullable', 'boolean'],
@@ -200,6 +204,7 @@ class ConsumerWizardController extends Controller
             ['consumer_session_id' => $consumerSession->id],
             [
                 'skin_type' => $validated['skin_type'],
+                'filter_by_skin' => $validated['skin_type'] !== 'unknown' && $request->boolean('filter_by_skin'),
                 'budget_max_per_100ml' => $budget,
                 'preferred_brand_ids' => $brandIds,
                 'no_brand_preference' => $noBrandPref,
@@ -215,7 +220,7 @@ class ConsumerWizardController extends Controller
 
             if ($request->boolean('return_to_results')) {
                 return redirect()->route('wizard.results', $token)
-                    ->with('status', 'Filter merek dan rentang harga per 100 ml berhasil diperbarui.');
+                    ->with('status', 'Filter rekomendasi personal berhasil diperbarui.');
             }
         }
 
@@ -414,7 +419,7 @@ class ConsumerWizardController extends Controller
         SawService $sawService,
         RankingService $rankingService
     ): SawSession {
-        $datasetVersion = DatasetVersion::current() ?? $consumerSession->datasetVersion;
+        $datasetVersion = $consumerSession->datasetVersion;
         $pref = $consumerSession->preference;
 
         return $rankingService->executeAndPersist(
@@ -426,6 +431,7 @@ class ConsumerWizardController extends Controller
             'consumer_personal',
             [
                 'consumer_session_id' => $consumerSession->id,
+                'skin_filter' => $pref?->filter_by_skin ? $pref->skin_type : null,
                 'ranking_mode' => $pref?->ranking_mode ?? 'all_products',
                 'preferred_brand_ids' => $pref?->preferred_brand_ids ?? [],
                 'no_brand_preference' => $pref?->no_brand_preference ?? true,
@@ -474,8 +480,8 @@ class ConsumerWizardController extends Controller
         // Load published General Recommendation for side-by-side comparison
         $publishedSawId = AppSetting::getValue('published_general_saw_session_id');
         $isGeneralPublished = (bool) AppSetting::getValue('general_recommendation_published', false);
-        $generalSaw = ($isGeneralPublished && $publishedSawId)
-            ? SawSession::where('id', $publishedSawId)->where('is_published', true)->first()
+        $generalSaw = ($isGeneralPublished && $publishedSawId && \App\Models\Respondent::hasConfirmedRevision())
+            ? SawSession::where('id', $publishedSawId)->where('is_published', true)->where('is_simulation', false)->where('approval_status', 'approved')->first()
             : null;
 
         $generalRankByCode = [];
@@ -525,6 +531,7 @@ class ConsumerWizardController extends Controller
 
         if ($request->boolean('reset_filters')) {
             $preference->update([
+                'filter_by_skin' => false,
                 'budget_max_per_100ml' => null,
                 'preferred_brand_ids' => [],
                 'no_brand_preference' => true,

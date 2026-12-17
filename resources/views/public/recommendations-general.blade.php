@@ -110,7 +110,7 @@
                 </div>
 
                 <div class="lg:col-span-7 cloudie-frame rounded-[26px] p-6 space-y-4">
-                    <h3 class="font-editorial text-xl font-bold text-deep-plum">Bobot Kepentingan Lima Kriteria (AHP)</h3>
+                    <h3 class="font-editorial text-xl font-bold text-deep-plum">Bobot Kepentingan Kriteria (AHP)</h3>
                     <div class="space-y-3">
                         @foreach ($criteria as $c)
                             @php

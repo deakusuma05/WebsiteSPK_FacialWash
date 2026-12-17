@@ -41,8 +41,14 @@ class SawService
             throw new InvalidArgumentException('Definisi kriteria tidak boleh kosong untuk perhitungan SAW.');
         }
 
+        if (array_diff_key($weightsByCode, $criteriaMeta)) {
+            throw new InvalidArgumentException('Bobot untuk kriteria tidak dikenal.');
+        }
         $weightSum = 0.0;
         foreach ($criteriaMeta as $cCode => $meta) {
+            if (! in_array($meta['attribute'] ?? null, ['benefit', 'cost'], true)) {
+                throw new InvalidArgumentException("Atribut kriteria {$cCode} harus benefit atau cost.");
+            }
             if (! array_key_exists($cCode, $weightsByCode) || ! is_numeric($weightsByCode[$cCode])) {
                 throw new InvalidArgumentException("Bobot kriteria {$cCode} tidak ditemukan atau bukan angka.");
             }
@@ -113,6 +119,9 @@ class SawService
                 }
 
                 if ($enforceRubricBounds && isset($meta['scale_min'], $meta['scale_max'])) {
+                    if (floor($xij) !== $xij) {
+                        throw new InvalidArgumentException("Skor {$code} {$cCode} wajib bilangan bulat sesuai rubrik.");
+                    }
                     $minScale = (float) $meta['scale_min'];
                     $maxScale = (float) $meta['scale_max'];
                     if ($xij < $minScale - 1e-9 || $xij > $maxScale + 1e-9) {
@@ -210,18 +219,27 @@ class SawService
     ): array {
         $this->ahpService->assertConsistentForSaw($ahpSession);
 
+        if (! $datasetVersion->exists || ($ahpSession->consumer_session_id !== null
+            && (int) $ahpSession->consumerSession?->dataset_version_id !== (int) $datasetVersion->id)) {
+            throw new InvalidArgumentException('Versi dataset tidak sesuai dengan sesi konsumen.');
+        }
+
         $criteriaModels = Criterion::where('is_active', true)->orderBy('display_order')->get();
         if ($criteriaModels->isEmpty()) {
             throw new InvalidArgumentException('Tidak ada master kriteria aktif di database.');
         }
 
-        $ahpSession->loadMissing('criterionWeights');
+        $ahpSession->load('criterionWeights');
         $weightMapById = $ahpSession->criterionWeights->pluck('weight', 'criterion_id');
 
         $criteriaMeta = [];
         $weightsByCode = [];
         $overrideWeights = $options['override_weights_by_code'] ?? null;
 
+        if ($overrideWeights !== null && (! is_array($overrideWeights)
+            || array_diff(array_keys($overrideWeights), $criteriaModels->pluck('code')->all()))) {
+            throw new InvalidArgumentException('Bobot skenario tidak valid.');
+        }
         foreach ($criteriaModels as $criterion) {
             $criteriaMeta[$criterion->code] = [
                 'id' => $criterion->id,
@@ -233,7 +251,7 @@ class SawService
             ];
 
             if (is_array($overrideWeights) && array_key_exists($criterion->code, $overrideWeights)) {
-                $weightsByCode[$criterion->code] = (float) $overrideWeights[$criterion->code];
+                $weightsByCode[$criterion->code] = $overrideWeights[$criterion->code];
             } else {
                 if (! $weightMapById->has($criterion->id)) {
                     throw new InvalidArgumentException(
@@ -271,6 +289,9 @@ class SawService
             if (isset($evalMap[$ev->product_id][$cCode])) {
                 throw new InvalidArgumentException("Duplikasi nilai evaluasi untuk produk ID {$ev->product_id} kriteria {$cCode}.");
             }
+            if (! is_numeric($ev->score) || ! is_finite((float) $ev->score)) {
+                throw new InvalidArgumentException("Skor kosong atau tidak sah untuk {$cCode}.");
+            }
             $evalMap[$ev->product_id][$cCode] = (float) $ev->score;
         }
 
@@ -296,6 +317,14 @@ class SawService
             default => null,
         };
 
+        $skinFilter = $options['skin_filter'] ?? null;
+        $claims = match ($skinFilter) {
+            'oily' => ['khusus kulit berminyak', 'kulit kombinasi dan berminyak', 'semua jenis kulit'],
+            'combination_oily' => ['kulit kombinasi dan berminyak', 'semua jenis kulit'],
+            'other' => ['semua jenis kulit'],
+            default => [],
+        };
+
         $passesFilterMap = [];
         foreach ($allActiveProducts as $product) {
             $passesBrand = $noBrandPreference || empty($preferredBrandIds) || in_array((int) $product->brand_id, $preferredBrandIds, true);
@@ -307,7 +336,8 @@ class SawService
                     $passesBudget = ((int) round((float) $evalMap[$product->id]['C2'])) <= $maxC2RubricScore;
                 }
             }
-            $passesFilterMap[$product->code] = ($passesBrand && $passesBudget);
+            $passesSkin = ! $claims || in_array(strtolower(trim((string) $product->skin_type_claim)), $claims, true);
+            $passesFilterMap[$product->code] = $passesBrand && $passesBudget && $passesSkin;
         }
 
         $scopedProducts = $rankingMode === 'filtered_only'
@@ -351,12 +381,13 @@ class SawService
         return [
             'ranking_mode' => $rankingMode,
             'active_filters' => [
+                'skin_filter' => $skinFilter,
                 'preferred_brand_ids' => $noBrandPreference ? [] : $preferredBrandIds,
                 'no_brand_preference' => $noBrandPreference,
                 'budget_max_per_100ml' => $budgetMax,
                 'max_c2_rubric_score' => $maxC2RubricScore,
                 'price_filter_applied' => ($budgetMax !== null),
-                'price_filter_notice' => null,
+                'price_filter_notice' => $budgetMax === null ? null : 'Jika harga aktual per 100 ml belum tersedia, filter menggunakan perkiraan kategori C2, bukan harga aktual.',
             ],
             'criteria' => $criteriaMeta,
             'weights' => $weightsByCode,

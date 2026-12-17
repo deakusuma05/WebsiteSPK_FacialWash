@@ -162,12 +162,11 @@
 
 @push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    if (!window.Chart) return;
+document.addEventListener('charts-ready', function ({ detail: Chart }) {
 
     const wCtx = document.getElementById('ahpWeightsChart');
     if (wCtx) {
-        new window.Chart(wCtx, {
+        new Chart(wCtx, {
             type: 'bar',
             data: {
                 labels: @json($weightChart['labels']),
@@ -187,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const sCtx = document.getElementById('sawTopChart');
     if (sCtx) {
-        new window.Chart(sCtx, {
+        new Chart(sCtx, {
             type: 'bar',
             data: {
                 labels: @json($topChart['labels']),

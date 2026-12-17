@@ -104,6 +104,33 @@ class AdminDashboardAndManagementTest extends TestCase
         $this->assertEqualsWithDelta(0.25414199, (float) $officialC2Weight, 1e-6);
     }
 
+    public function test_uploaded_product_uses_image_content_instead_of_client_extension(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $admin = $this->adminUser();
+        $image = \Illuminate\Http\UploadedFile::fake()->createWithContent(
+            'photo.jpg', file_get_contents(public_path('images/products/A2.png'))
+        );
+        $original = public_path();
+        $temp = storage_path('framework/testing/images-'.bin2hex(random_bytes(8)));
+        $this->app->usePublicPath($temp);
+        try {
+            $this->actingAs($admin)->post('/admin/products', [
+                'code' => 'A31',
+                'brand_id' => Brand::firstOrFail()->id,
+                'name' => 'Test upload',
+                'verification_status' => 'verified',
+                'image_file' => $image,
+                'scores' => ['C1' => 4, 'C2' => 2, 'C3' => 4, 'C4' => 3, 'C5' => 4],
+            ])->assertSessionHasNoErrors();
+            $this->assertDatabaseHas('products', ['code' => 'A31', 'image_url' => 'images/products/A31.png']);
+            $this->assertFileExists(public_path('images/products/A31.png'));
+        } finally {
+            $this->app->usePublicPath($original);
+            \Illuminate\Support\Facades\File::deleteDirectory($temp);
+        }
+    }
+
     public function test_admin_crud_for_brands_products_criteria_sources_and_matrix_versioning_persists_to_mysql(): void
     {
         $this->seed(DatabaseSeeder::class);

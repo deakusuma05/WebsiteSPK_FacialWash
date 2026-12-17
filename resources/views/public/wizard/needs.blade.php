@@ -33,7 +33,7 @@
                 </div>
                 <div class="p-3 rounded-2xl bg-white/70 border border-[#DCE8F5] flex items-center gap-2.5 text-berry-text">
                     <span class="w-6 h-6 rounded-full bg-[#E3F2FD] text-[#255075] font-bold flex items-center justify-center shrink-0">2</span>
-                    <span class="font-medium">10 Perbandingan AHP</span>
+                    <span class="font-medium">{{ $questionCount }} Perbandingan AHP</span>
                 </div>
                 <div class="p-3 rounded-2xl bg-white/70 border border-[#DCE8F5] flex items-center gap-2.5 text-berry-text">
                     <span class="w-6 h-6 rounded-full bg-pink-mist text-berry-text font-bold flex items-center justify-center shrink-0">3</span>
@@ -109,6 +109,15 @@
                         </label>
                     @endforeach
                 </div>
+
+                <label x-show="skinType !== 'unknown'" class="flex gap-3 items-start rounded-2xl bg-sky-50 p-4 text-sm cursor-pointer">
+                    <input type="checkbox" name="filter_by_skin" value="1" :disabled="skinType === 'unknown'"
+                           @checked(old('filter_by_skin', $preference?->filter_by_skin)) class="mt-1 accent-[#a33168]">
+                    <span><strong>Hanya tampilkan produk dengan klaim jenis kulit yang sesuai</strong>
+                        <span class="block mt-1 text-xs leading-relaxed" x-text="skinType === 'other' ? 'Hanya klaim semua jenis kulit. Pilihan lainnya tidak membedakan kulit normal dan kering.' : (skinType === 'oily' ? 'Klaim khusus berminyak, kombinasi dan berminyak, atau semua jenis kulit.' : 'Klaim kombinasi dan berminyak, atau semua jenis kulit.')"></span>
+                        <span class="block text-xs mt-1">Filter ini tidak mengubah bobot AHP atau nilai kriteria produk.</span>
+                    </span>
+                </label>
 
                 {{-- Transparent Scope Notice for 'other' or 'unknown' --}}
                 <div x-show="skinType === 'other' || skinType === 'unknown'"
@@ -284,7 +293,7 @@
 
                     <button type="submit"
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-signature-pink hover:bg-[#d9629b] text-white text-sm font-bold shadow-md transition cursor-pointer">
-                        <span>Lanjut ke 10 Pertanyaan Prioritas</span>
+                        <span>Lanjut ke {{ $questionCount }} Pertanyaan Prioritas</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </button>
                 </div>

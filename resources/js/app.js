@@ -1,14 +1,121 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
-import Chart from 'chart.js/auto';
-import { createIcons, icons } from 'lucide';
+import { createIcons,
+    AlertCircle,
+    AlertTriangle,
+    ArrowLeft,
+    ArrowRight,
+    ArrowUpRight,
+    Award,
+    BadgeCheck,
+    BarChart3,
+    Calculator,
+    Check,
+    CheckCircle2,
+    ChevronDown,
+    Clock,
+    CloudSun,
+    Columns3,
+    Compass,
+    Crown,
+    Droplets,
+    ExternalLink,
+    FileCheck2,
+    FileSpreadsheet,
+    FilterX,
+    FlaskConical,
+    GitMerge,
+    Grid3x3,
+    History,
+    Info,
+    LayoutDashboard,
+    ListChecks,
+    Menu,
+    MoveHorizontal,
+    Package,
+    RefreshCw,
+    RotateCcw,
+    Scale,
+    Search,
+    SearchX,
+    ShieldCheck,
+    SlidersHorizontal,
+    SmilePlus,
+    Sparkles,
+    Star,
+    Table2,
+    TriangleAlert,
+    Trophy,
+    Users,
+    Wallet,
+    WandSparkles,
+    Waves,
+    X
+} from 'lucide';
+
+const icons = {
+    AlertCircle,
+    AlertTriangle,
+    ArrowLeft,
+    ArrowRight,
+    ArrowUpRight,
+    Award,
+    BadgeCheck,
+    BarChart3,
+    Calculator,
+    Check,
+    CheckCircle2,
+    ChevronDown,
+    Clock,
+    CloudSun,
+    Columns3,
+    Compass,
+    Crown,
+    Droplets,
+    ExternalLink,
+    FileCheck2,
+    FileSpreadsheet,
+    FilterX,
+    FlaskConical,
+    GitMerge,
+    Grid3x3,
+    History,
+    Info,
+    LayoutDashboard,
+    ListChecks,
+    Menu,
+    MoveHorizontal,
+    Package,
+    RefreshCw,
+    RotateCcw,
+    Scale,
+    Search,
+    SearchX,
+    ShieldCheck,
+    SlidersHorizontal,
+    SmilePlus,
+    Sparkles,
+    Star,
+    Table2,
+    TriangleAlert,
+    Trophy,
+    Users,
+    Wallet,
+    WandSparkles,
+    Waves,
+    X
+};
 
 window.Alpine = Alpine;
-window.Chart = Chart;
 window.renderLucideIcons = () => createIcons({ icons });
 
 Alpine.start();
 
 document.addEventListener('DOMContentLoaded', () => {
-    createIcons({ icons });
+    window.renderLucideIcons();
+    if (document.getElementById('ahpWeightsChart') || document.getElementById('sawTopChart')) {
+        import('chart.js/auto').then(({ default: Chart }) => {
+            document.dispatchEvent(new CustomEvent('charts-ready', { detail: Chart }));
+        });
+    }
 });

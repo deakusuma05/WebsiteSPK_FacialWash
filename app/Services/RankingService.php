@@ -58,7 +58,7 @@ class RankingService
 
         // Sort descending by preference_score; secondary ascending by numeric_order (A1..A30)
         usort($rows, function (array $a, array $b): int {
-            if (abs($a['preference_score'] - $b['preference_score']) <= self::TIE_TOLERANCE) {
+            if ($a['preference_score'] === $b['preference_score']) {
                 if ($a['numeric_order'] !== $b['numeric_order']) {
                     return $a['numeric_order'] <=> $b['numeric_order'];
                 }
@@ -83,6 +83,12 @@ class RankingService
             $rankCounts[$currentRank] = ($rankCounts[$currentRank] ?? 0) + 1;
         }
         unset($row);
+
+        // Approximate equality is not transitive. Group against the best score first,
+        // then order each competition rank deterministically.
+        usort($rows, static fn ($a, $b) => ($a['rank_position'] <=> $b['rank_position'])
+            ?: ($a['numeric_order'] <=> $b['numeric_order'])
+            ?: strcmp($a['code'], $b['code']));
 
         // Mark ties & generate consumer-friendly non-medical explanation
         foreach ($rows as &$row) {
@@ -152,6 +158,9 @@ class RankingService
 
         $approvalStatus = (string) ($options['approval_status'] ?? ($isSimulation ? 'draft' : 'pending_approval'));
         $isPublished = (bool) ($options['is_published'] ?? false);
+        if ($isPublished || ($ahpSession->is_simulation && ! $isSimulation)) {
+            throw new \InvalidArgumentException('Gunakan alur persetujuan publikasi dan pertahankan status simulasi AHP.');
+        }
         if ($isSimulation) {
             $isPublished = false;
         }
@@ -201,6 +210,11 @@ class RankingService
             $approvalStatus,
             $options
         ): SawSession {
+            $previous = SawSession::where('session_code', $sessionCode)->lockForUpdate()->first();
+            if ($previous && ($previous->is_published || $previous->approved_at !== null)) {
+                // Keep the original id, detail rows, ranking and immutable calculation snapshot.
+                $previous->update(['session_code' => 'ARCHIVE-'.$previous->id.'-'.substr($sessionCode, 0, 32)]);
+            }
             $sawSession = SawSession::updateOrCreate(
                 ['session_code' => $sessionCode],
                 [

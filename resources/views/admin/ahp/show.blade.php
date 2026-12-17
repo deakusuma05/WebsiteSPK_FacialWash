@@ -74,7 +74,7 @@
                 @method('PUT')
                 <div class="flex items-center justify-between border-b border-soft-border pb-3">
                     <div>
-                        <h3 class="font-editorial text-xl font-bold text-deep-plum">10 Perbandingan Berpasangan Skala Saaty (1–9)</h3>
+                        <h3 class="font-editorial text-xl font-bold text-deep-plum">Perbandingan Berpasangan Skala Saaty (1–9)</h3>
                         <p class="text-xs text-berry-text">Pilih kriteria yang lebih penting atau Sama Penting (1). Sistem otomatis membentuk nilai resiprokal penuh.</p>
                     </div>
                     <button type="submit" class="px-5 py-2 rounded-full bg-signature-pink text-white text-xs font-bold hover:bg-[#d9629b] transition">

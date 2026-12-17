@@ -92,7 +92,7 @@
                             <div class="p-3 rounded-2xl bg-[#EEF7FE] border border-[#C5E3FA] text-xs text-[#255075] flex items-start gap-2.5">
                                 <i data-lucide="sparkles" class="w-4 h-4 text-signature-pink shrink-0 mt-0.5"></i>
                                 <span>
-                                    Membandingkan <strong>{{ $stats['products_count'] }} produk facial wash</strong> dari {{ $stats['brands_count'] }} brand berdasarkan 5 kriteria penilaian.
+                                    Membandingkan <strong>{{ $stats['products_count'] }} produk facial wash</strong> dari {{ $stats['brands_count'] }} brand berdasarkan {{ count($criteria) }} kriteria penilaian.
                                 </span>
                             </div>
                         </div>
@@ -226,7 +226,7 @@
                                 'icon' => 'scale',
                                 'tone' => 'blue',
                                 'title' => 'Bandingkan Kriteria',
-                                'desc' => 'Jawab 10 pertanyaan perbandingan antar kriteria memakai skala 1–9 sesuai pertimbangan pribadimu.',
+                                'desc' => 'Jawab '.intdiv(count($criteria) * (count($criteria) - 1), 2).' pertanyaan perbandingan antar kriteria memakai skala 1–9 sesuai pertimbangan pribadimu.',
                             ],
                             [
                                 'num' => '03',
@@ -274,7 +274,7 @@
                 Lima Aspek yang Dinilai pada Setiap Produk
             </h2>
             <p class="text-sm text-berry-text mt-2">
-                Seluruh 30 alternatif produk dinilai pada lima kriteria yang sama agar perbandingannya adil.
+                Seluruh {{ $stats['products_count'] }} alternatif produk dinilai pada {{ count($criteria) }} kriteria yang sama agar perbandingannya adil.
             </p>
         </div>
 
@@ -331,7 +331,7 @@
                             Rekomendasi Umum (Gabungan Narasumber N1 &amp; N2)
                         </h2>
                         <p class="text-sm text-berry-text leading-relaxed">
-                            Perangkingan umum dihitung dari rata-rata ukur (<em>Geometric Mean</em>) perbandingan kriteria Narasumber 1 dan Narasumber 2, lalu diolah dengan metode SAW untuk seluruh 30 produk.
+                            Perangkingan umum dihitung dari rata-rata ukur (<em>Geometric Mean</em>) perbandingan kriteria Narasumber 1 dan Narasumber 2, lalu diolah dengan metode SAW untuk seluruh produk dalam perhitungan.
                         </p>
                     </div>
 

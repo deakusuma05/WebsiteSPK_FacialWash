@@ -36,7 +36,7 @@
                     Rincian Matriks AHP &amp; SAW Pribadimu
                 </h1>
                 <p class="text-xs sm:text-sm text-berry-text max-w-3xl">
-                    Seluruh angka di bawah ini dihitung langsung dari 10 perbandingan prioritasmu dan matriks keputusan produk tanpa pembulatan di tengah proses.
+                    Seluruh angka di bawah ini dihitung langsung dari {{ intdiv(count($codes) * (count($codes) - 1), 2) }} perbandingan prioritasmu dan matriks keputusan produk tanpa pembulatan di tengah proses.
                 </p>
             </div>
 

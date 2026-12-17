@@ -16,6 +16,7 @@ use App\Models\Product;
 use App\Models\ProductEvaluation;
 use App\Models\Respondent;
 use App\Models\User;
+use Tests\PublishedScenarioSeeder;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -27,7 +28,7 @@ class DatabaseAndMasterDataTest extends TestCase
 
     public function test_baseline_seeder_imports_exact_30_products_29_brands_5_criteria_and_150_evaluations(): void
     {
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(PublishedScenarioSeeder::class);
 
         $this->assertSame(1, User::where('role', 'admin')->count());
         $this->assertSame(1, DatasetVersion::count());
@@ -75,7 +76,7 @@ class DatabaseAndMasterDataTest extends TestCase
 
     public function test_respondents_are_anonymized_and_n2_raw_vs_revised_sessions_are_separated(): void
     {
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(PublishedScenarioSeeder::class);
 
         $n1 = Respondent::where('code', 'N1')->firstOrFail();
         $n2 = Respondent::where('code', 'N2')->firstOrFail();

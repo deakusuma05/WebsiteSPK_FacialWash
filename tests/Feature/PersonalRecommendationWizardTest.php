@@ -204,6 +204,35 @@ class PersonalRecommendationWizardTest extends TestCase
         $this->get(route('wizard.results', $token))->assertRedirect(route('wizard.ahp', $token));
     }
 
+    public function test_skin_claim_filter_works_in_both_modes_and_can_be_reset(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->post(route('wizard.start'));
+        $session = ConsumerSession::firstOrFail();
+        $token = $session->session_token;
+        $this->post(route('wizard.needs.save', $token), [
+            'skin_type' => 'combination_oily',
+            'filter_by_skin' => '1',
+            'no_brand_preference' => '1',
+            'ranking_mode' => 'all_products',
+        ])->assertSessionHasNoErrors();
+        $this->post(route('wizard.calculate', $token), ['answers' => $this->consistentPersonalAnswers()])
+            ->assertRedirect(route('wizard.results', $token));
+
+        $expected = Product::whereIn('skin_type_claim', ['Kulit kombinasi dan berminyak', 'Semua jenis kulit'])->pluck('code');
+        $all = collect($session->fresh()->sawSession->calculation_snapshot['rankings']);
+        $this->assertCount(30, $all);
+        $this->assertEqualsCanonicalizing($expected->all(), $all->where('passes_display_filter', true)->pluck('code')->all());
+        $this->post(route('wizard.filter-mode', $token), ['ranking_mode' => 'filtered_only']);
+        $filtered = $session->fresh()->sawSession->calculation_snapshot;
+        $this->assertEqualsCanonicalizing($expected->all(), array_column($filtered['rankings'], 'code'));
+        $this->post(route('wizard.filter-mode', $token), ['reset_filters' => 1]);
+        $reset = $session->fresh()->sawSession->calculation_snapshot;
+        $this->assertNull($reset['active_filters']['skin_filter']);
+        $this->assertCount(30, $reset['rankings']);
+        $this->assertSame($filtered['weights'], $reset['weights']);
+    }
+
     public function test_missing_or_out_of_range_ahp_answers_are_rejected_cleanly(): void
     {
         $this->seed(DatabaseSeeder::class);

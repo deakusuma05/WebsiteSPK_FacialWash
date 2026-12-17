@@ -36,6 +36,14 @@ class Respondent extends Model
 
     public function isConfirmed(): bool
     {
-        return $this->confirmation_status === 'confirmed';
+        return $this->confirmation_status === 'confirmed'
+            && ($this->code !== 'N2' || ($this->confirmed_at !== null
+                && filled($this->confirmation_evidence_note)
+                && trim($this->confirmation_evidence_note) !== 'Data wawancara narasumber telah dikonfirmasi oleh tim peneliti Kelompok 9.'));
+    }
+
+    public static function hasConfirmedRevision(): bool
+    {
+        return self::where('code', 'N2')->where('is_active', true)->first()?->isConfirmed() ?? false;
     }
 }

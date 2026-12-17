@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tahap 2: 10 Pertanyaan Prioritas (AHP) — Find My Match | Cloudie Glow')
+@section('title', 'Tahap 2: '.count($questions).' Pertanyaan Prioritas (AHP) — Find My Match | Cloudie Glow')
 
 @section('content')
     @php
@@ -51,7 +51,7 @@
                 </a>
                 <div class="p-3 rounded-2xl bg-white border-2 border-signature-pink shadow-xs flex items-center gap-2.5">
                     <span class="w-6 h-6 rounded-full bg-signature-pink text-white font-bold flex items-center justify-center shrink-0">2</span>
-                    <span class="font-bold text-deep-plum">10 Perbandingan AHP</span>
+                    <span class="font-bold text-deep-plum">{{ count($questions) }} Perbandingan AHP</span>
                 </div>
                 <div class="p-3 rounded-2xl bg-white/70 border border-[#DCE8F5] flex items-center gap-2.5 text-berry-text">
                     <span class="w-6 h-6 rounded-full bg-pink-mist text-berry-text font-bold flex items-center justify-center shrink-0">3</span>
@@ -257,7 +257,7 @@
                             @click="showSummary = !showSummary"
                             class="inline-flex items-center gap-1.5 text-xs font-bold text-[#255075] hover:text-signature-pink transition cursor-pointer">
                         <i data-lucide="list-checks" class="w-4 h-4"></i>
-                        <span x-text="showSummary ? 'Kembali ke Mode Satu-per-Satu' : 'Ringkasan 10 Jawaban'"></span>
+                        <span x-text="showSummary ? 'Kembali ke Mode Satu-per-Satu' : 'Ringkasan {{ count($questions) }} Jawaban'"></span>
                     </button>
                 </div>
 
@@ -414,7 +414,7 @@
                                 x-show="currentIdx === questions.length - 1"
                                 @click="showSummary = true"
                                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#255075] hover:bg-[#1c3f5e] text-white text-xs font-bold transition cursor-pointer">
-                            <span>Tinjau Ringkasan 10 Jawaban →</span>
+                            <span>Tinjau Ringkasan {{ count($questions) }} Jawaban →</span>
                         </button>
                     </div>
                 </div>
@@ -426,7 +426,7 @@
                     <div>
                         <span class="px-3 py-1 rounded-full bg-[#E3F2FD] text-[#255075] text-xs font-bold">Ringkasan Jawaban</span>
                         <h2 class="font-editorial text-2xl font-bold text-deep-plum mt-2">
-                            Periksa Kembali 10 Perbandingan Prioritasmu
+                            Periksa Kembali {{ count($questions) }} Perbandingan Prioritasmu
                         </h2>
                     </div>
                     <button type="button"
@@ -463,7 +463,7 @@
             <div x-show="currentIdx === questions.length - 1 && !showSummary" style="display: none;"
                  class="cloudie-frame rounded-[24px] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
                 <div class="text-xs text-berry-text leading-relaxed">
-                    Pastikan seluruh <strong>10 pasangan kriteria</strong> sudah terisi sebelum menghitung bobot AHP dan skor rekomendasi SAW.
+                    Pastikan seluruh <strong>{{ count($questions) }} pasangan kriteria</strong> sudah terisi sebelum menghitung bobot AHP dan skor rekomendasi SAW.
                 </div>
                 <button type="submit"
                         class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-signature-pink hover:bg-[#d9629b] text-white text-sm font-bold shadow-md transition cursor-pointer shrink-0">

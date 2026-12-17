@@ -146,6 +146,11 @@
 
     {{-- Main Page Content --}}
     <main class="flex-1">
+        @if (request()->is('about', 'products/*', 'recommendations/general', 'saw-calculations') && ! \App\Models\Respondent::hasConfirmedRevision())
+            <aside role="note" class="bg-amber-50 text-amber-900 text-center text-sm px-4 py-3">
+                N2 revisi dan gabungan AIJ adalah simulasi akademik, bukan hasil wawancara terkonfirmasi.
+            </aside>
+        @endif
         @yield('content')
     </main>
 

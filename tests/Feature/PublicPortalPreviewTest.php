@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Product;
+use Tests\PublishedScenarioSeeder;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -13,7 +14,7 @@ class PublicPortalPreviewTest extends TestCase
 
     public function test_homepage_renders_cloudie_glow_theme_published_top_products_and_real_stats(): void
     {
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(PublishedScenarioSeeder::class);
 
         $response = $this->get('/');
 
@@ -30,7 +31,7 @@ class PublicPortalPreviewTest extends TestCase
 
     public function test_all_consumer_pages_discover_brands_detail_general_recommendation_compare_and_faq_work(): void
     {
-        $this->seed(DatabaseSeeder::class);
+        $this->seed(PublishedScenarioSeeder::class);
 
         $this->get('/discover')
             ->assertStatus(200)

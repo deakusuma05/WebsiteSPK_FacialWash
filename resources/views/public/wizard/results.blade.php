@@ -7,7 +7,7 @@
         $personalWeights = $snap['weights'] ?? [];
         $activeFilters = $snap['active_filters'] ?? [];
         $priceNotice = $activeFilters['price_filter_notice'] ?? null;
-        $hasActiveFilter = ! empty($selectedBrands) || ! empty($preference?->budget_max_per_100ml);
+        $hasActiveFilter = ! empty($activeFilters['skin_filter']) || ! empty($selectedBrands) || ! empty($preference?->budget_max_per_100ml);
         $evaluatedCount = (int) ($snap['evaluated_product_count'] ?? count($snap['rankings'] ?? []));
 
         $maxWeight = $personalWeights ? max($personalWeights) : 0;
@@ -121,7 +121,7 @@
                             Menampilkan {{ count($visibleRankings) }} produk (dari {{ $evaluatedCount }} produk yang dihitung SAW)
                         </span>
                         <span class="px-2.5 py-0.5 rounded-full bg-[#E3F2FD] text-[#255075] font-semibold">
-                            Kondisi Kulit: {{ $skinLabel }}
+                            Kondisi Kulit: {{ $skinLabel }} · Filter klaim {{ !empty($activeFilters['skin_filter']) ? 'aktif' : 'nonaktif' }}
                         </span>
                     </div>
 
@@ -195,7 +195,7 @@
         {{-- Empty State if 0 products match active brand/price filter --}}
         @if (empty($visibleRankings))
             @if (!$errors->any() && !session('warning') && !session('error'))
-                <div x-data x-init="$nextTick(() => $dispatch('consultation-warning', 'Belum ada produk yang cocok. Coba ubah merek atau anggaran, atau reset filter tanpa mengulang AHP.'))"></div>
+                <div x-data x-init="$nextTick(() => $dispatch('consultation-warning', 'Belum ada produk yang cocok. Coba ubah filter jenis kulit, merek atau anggaran, atau reset filter tanpa mengulang AHP.'))"></div>
             @endif
             <div class="cloudie-frame-pink rounded-[28px] p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-5">
                 <div class="w-14 h-14 rounded-2xl bg-[#FCE8F2] text-signature-pink flex items-center justify-center mx-auto">
@@ -206,7 +206,7 @@
                         Belum Ada Produk yang Cocok dengan Kombinasi Filtermu
                     </h2>
                     <p class="text-xs sm:text-sm text-berry-text leading-relaxed">
-                        Bobot AHP pribadimu sudah berhasil disimpan dan konsisten, namun batas anggaran atau pilihan merek saat ini menyaring seluruh produk. Kamu bisa mereset filter dalam satu klik untuk melihat peringkat seluruh 30 produk tanpa perlu mengulang kuesioner.
+                        Bobot AHP pribadimu sudah berhasil disimpan dan konsisten, namun kombinasi filter saat ini menyaring seluruh produk. Kamu bisa mereset filter dalam satu klik untuk melihat peringkat seluruh produk aktif tanpa perlu mengulang kuesioner.
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-3">
@@ -323,7 +323,7 @@
                             <div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-[#255075]">Profil Bobot AHP Pribadimu</span>
                                 <h2 class="font-editorial text-xl sm:text-2xl font-bold text-deep-plum mt-0.5">
-                                    Distribusi Prioritas 5 Kriteria
+                                    Distribusi Prioritas {{ count($personalWeights) }} Kriteria
                                 </h2>
                             </div>
                             <span class="px-2.5 py-1 rounded-full bg-[#E3F2FD] text-[#255075] text-[11px] font-mono font-bold">

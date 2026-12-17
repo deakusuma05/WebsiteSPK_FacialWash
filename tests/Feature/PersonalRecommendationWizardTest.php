@@ -188,6 +188,22 @@ class PersonalRecommendationWizardTest extends TestCase
             ->assertSee('Lihat Rekomendasi Umum');
     }
 
+    public function test_equal_weights_and_inconsistent_revision_do_not_misrepresent_results(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->post(route('wizard.start'));
+        $token = ConsumerSession::firstOrFail()->session_token;
+        $equal = array_fill_keys(array_keys($this->consistentPersonalAnswers()), ['selected_side' => 'equal', 'scale' => 1]);
+        $this->post(route('wizard.calculate', $token), ['answers' => $equal])
+            ->assertRedirect(route('wizard.results', $token));
+        $this->get(route('wizard.results', $token))->assertSee('Semua kriteria sama penting')->assertSee('20,00%');
+
+        $this->post(route('wizard.calculate', $token), ['answers' => $this->inconsistentPersonalAnswers()])
+            ->assertSessionHasErrors('inconsistent');
+        $this->get(route('wizard.calculations', $token))->assertRedirect(route('wizard.ahp', $token));
+        $this->get(route('wizard.results', $token))->assertRedirect(route('wizard.ahp', $token));
+    }
+
     public function test_missing_or_out_of_range_ahp_answers_are_rejected_cleanly(): void
     {
         $this->seed(DatabaseSeeder::class);

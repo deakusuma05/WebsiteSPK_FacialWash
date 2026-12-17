@@ -65,7 +65,7 @@
              x-data="{
                  questions: @js($questions),
                  answers: @js($initialAnswers),
-                 currentIdx: 0,
+                 currentIdx: @js($questionIndexByPair[($inconsistencySuggestions[0]['left'] ?? '') . ':' . ($inconsistencySuggestions[0]['right'] ?? '')] ?? 0),
                  showSummary: false,
                  clientError: '',
                  scaleLabels: {
@@ -124,13 +124,29 @@
                      const label = this.scaleLabels[a.scale]?.text ?? ('Skala ' + a.scale);
                      return chosen + ' — ' + label.toLowerCase() + ' (Skala ' + a.scale + ')';
                  },
+                 warn(message) {
+                     this.clientError = message;
+                     this.$dispatch('consultation-warning', message);
+                 },
+                 nextQuestion() {
+                     if (!this.isAnswered(this.currentIdx)) {
+                         this.warn('Pilih salah satu kriteria atau Sama Penting sebelum lanjut ke pertanyaan berikutnya.');
+                         return;
+                     }
+                     this.jumpTo(this.currentIdx + 1);
+                 },
                  validateBeforeSubmit(event) {
+                     if (event.submitter?.formNoValidate) return;
+                     if (this.currentIdx !== this.questions.length - 1 || this.showSummary) {
+                         event.preventDefault();
+                         return;
+                     }
                      const missing = this.questions.find(q => !['left', 'equal', 'right'].includes(this.answers[q.key]?.selected_side));
                      if (missing) {
                          event.preventDefault();
                          this.currentIdx = missing.number - 1;
                          this.showSummary = false;
-                         this.clientError = 'Pertanyaan #' + missing.number + ' (' + missing.left_name + ' vs ' + missing.right_name + ') belum kamu pilih.';
+                         this.warn('Pertanyaan #' + missing.number + ' (' + missing.left_name + ' vs ' + missing.right_name + ') belum kamu pilih.');
                      }
                  }
              }">
@@ -389,7 +405,7 @@
 
                         <button type="button"
                                 x-show="currentIdx < questions.length - 1"
-                                @click="currentIdx++"
+                                @click="nextQuestion()"
                                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-deep-plum hover:bg-berry-text text-white text-xs font-bold transition cursor-pointer">
                             <span>Pertanyaan Berikutnya →</span>
                         </button>
@@ -444,7 +460,8 @@
             </div>
 
             {{-- Final Calculate CTA Bar --}}
-            <div class="cloudie-frame rounded-[24px] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div x-show="currentIdx === questions.length - 1 && !showSummary" style="display: none;"
+                 class="cloudie-frame rounded-[24px] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
                 <div class="text-xs text-berry-text leading-relaxed">
                     Pastikan seluruh <strong>10 pasangan kriteria</strong> sudah terisi sebelum menghitung bobot AHP dan skor rekomendasi SAW.
                 </div>

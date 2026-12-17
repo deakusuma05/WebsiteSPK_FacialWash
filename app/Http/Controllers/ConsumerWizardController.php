@@ -547,7 +547,7 @@ class ConsumerWizardController extends Controller
         $ahpSession = $consumerSession->ahpSession;
         $sawSession = $consumerSession->sawSession;
 
-        if (! $ahpSession || ! $sawSession) {
+        if (! $ahpSession || ! $ahpSession->is_consistent || ! $sawSession) {
             return redirect()->route('wizard.ahp', $token);
         }
 

@@ -10,11 +10,9 @@
         $hasActiveFilter = ! empty($selectedBrands) || ! empty($preference?->budget_max_per_100ml);
         $evaluatedCount = (int) ($snap['evaluated_product_count'] ?? count($snap['rankings'] ?? []));
 
-        // Identify dominant criterion in consumer's personal AHP weights
-        $sortedWeights = $personalWeights;
-        arsort($sortedWeights);
-        $dominantCode = array_key_first($sortedWeights);
-        $dominantCriterion = $criteria->firstWhere('code', $dominantCode);
+        $maxWeight = $personalWeights ? max($personalWeights) : 0;
+        $leaders = array_keys(array_filter($personalWeights, fn ($w) => abs($w - $maxWeight) < 1e-9));
+        $leaderNames = $criteria->whereIn('code', $leaders)->pluck('name')->join(', ', ' dan ');
 
         $top1 = $visibleRankings[0] ?? null;
         $top3 = array_slice($visibleRankings, 0, 3);
@@ -81,8 +79,12 @@
                         Urutan <span class="text-signature-pink italic">Facial Wash</span> Terbaik Sesuai Prioritasmu
                     </h1>
                     <p class="text-sm text-berry-text leading-relaxed max-w-3xl">
-                        Berdasarkan 10 perbandingan yang kamu isi, prioritas terbesarmu jatuh pada
-                        <strong>{{ $dominantCriterion?->name ?? $dominantCode }} ({{ $dominantCode }}: {{ number_format(((float) ($personalWeights[$dominantCode] ?? 0)) * 100, 2, ',', '.') }}%)</strong>.
+                        @if ($leaders && count($leaders) === count($personalWeights))
+                            Semua kriteria sama penting bagimu, masing-masing dengan bobot <strong>{{ number_format($maxWeight * 100, 2, ',', '.') }}%</strong>.
+                        @elseif ($leaders)
+                            Prioritas tertinggimu adalah <strong>{{ $leaderNames }}</strong> dengan bobot
+                            {{ count($leaders) > 1 ? 'masing-masing' : '' }} {{ number_format($maxWeight * 100, 2, ',', '.') }}%.
+                        @endif
                         Berikut adalah hasil pemeringkatan metode SAW untuk profil kebutuhanmu.
                     </p>
                 </div>
@@ -192,6 +194,9 @@
 
         {{-- Empty State if 0 products match active brand/price filter --}}
         @if (empty($visibleRankings))
+            @if (!$errors->any() && !session('warning') && !session('error'))
+                <div x-data x-init="$nextTick(() => $dispatch('consultation-warning', 'Belum ada produk yang cocok. Coba ubah merek atau anggaran, atau reset filter tanpa mengulang AHP.'))"></div>
+            @endif
             <div class="cloudie-frame-pink rounded-[28px] p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-5">
                 <div class="w-14 h-14 rounded-2xl bg-[#FCE8F2] text-signature-pink flex items-center justify-center mx-auto">
                     <i data-lucide="search-x" class="w-7 h-7"></i>

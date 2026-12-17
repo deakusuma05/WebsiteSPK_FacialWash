@@ -18,8 +18,13 @@
                     </h1>
 
                     <p class="text-sm sm:text-base text-berry-text leading-relaxed max-w-2xl">
-                        Setiap orang punya pertimbangan yang berbeda saat memilih sabun cuci muka—ada yang lebih fokus pada kandungan aktif, ada yang mengutamakan harga hemat atau tekstur lembut. Lewat <strong>Find My Match</strong>, kamu bisa menyusun bobot prioritasmu sendiri dan melihat urutan rekomendasi dari <strong>{{ $productsCount }} produk</strong> di katalog kami.
+                        Mana yang lebih penting buatmu, kandungan aktif atau harga? Bandingkan prioritasmu satu per satu, lalu lihat produk yang paling sesuai dari <strong>{{ $productsCount }} produk</strong> di katalog kami.
                     </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#255075]">
+                        <span class="rounded-full bg-white/80 px-3 py-2">{{ $criteria->count() }} kriteria</span>
+                        <span class="rounded-full bg-white/80 px-3 py-2">{{ intdiv($criteria->count() * ($criteria->count() - 1), 2) }} pertanyaan AHP</span>
+                        <span class="rounded-full bg-white/80 px-3 py-2">Bisa disimpan sementara</span>
+                    </div>
 
                     <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                         <form action="{{ route('wizard.start') }}" method="POST" class="w-full sm:w-auto">

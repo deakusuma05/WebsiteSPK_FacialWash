@@ -115,6 +115,38 @@
         0 22px 42px -10px rgba(121, 72, 97, 0.20);
 }
 
+.cloudie-public main :is(.cloudie-frame, .cloudie-frame-pink, .cloudie-card-interactive) {
+    --edge: #c5e3fa;
+    box-shadow: 0 3px 0 var(--edge), 0 14px 38px -18px rgb(56 45 57 / 22%);
+}
+
+.cloudie-public main .cloudie-frame-pink {
+    --edge: #f8c8dc;
+}
+
+.cloudie-public main .cloudie-card-interactive:hover {
+    --edge: #ef9ec7;
+    box-shadow: 0 3px 0 var(--edge), 0 18px 42px -16px rgb(121 72 97 / 28%);
+}
+
+.cloudie-public :is(a, button, input, select, summary):focus-visible {
+    outline: 3px solid #255075;
+    outline-offset: 4px;
+}
+
+.cloudie-public main :is(h1, h2) {
+    text-wrap: balance;
+}
+
+.cloudie-public main :is(a, button).bg-signature-pink {
+    background-image: linear-gradient(115deg, #b33273, #a33168);
+    box-shadow: 0 6px 18px -6px rgb(163 49 104 / 45%);
+}
+
+.cloudie-public main :is(a, button).bg-signature-pink:hover {
+    filter: brightness(.92);
+}
+
 .shadow-cloudie {
     box-shadow:
         5px 6px 0px 0px rgba(197, 227, 250, 0.72),

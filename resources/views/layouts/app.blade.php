@@ -13,7 +13,24 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen flex flex-col text-deep-plum selection:bg-blush-pink selection:text-deep-plum">
+<body class="cloudie-public min-h-screen flex flex-col text-deep-plum selection:bg-blush-pink selection:text-deep-plum">
+    @php
+        $notice = $errors->first() ?: session('warning') ?: session('error');
+    @endphp
+    <dialog aria-labelledby="notice-title" aria-describedby="notice-body"
+            class="m-auto w-[min(92vw,26rem)] rounded-3xl bg-white p-6 text-deep-plum shadow-2xl backdrop:bg-deep-plum/40 backdrop:backdrop-blur-sm"
+            x-data="{ message: @js($notice) }"
+            x-init="if (message) $el.showModal()"
+            @consultation-warning.window="message = $event.detail; $el.showModal()">
+        <div class="mb-4 flex items-center gap-3">
+            <span class="rounded-2xl bg-amber-50 p-3 text-amber-800"><i data-lucide="triangle-alert"></i></span>
+            <h2 id="notice-title" class="font-editorial text-2xl font-bold">Perlu diperiksa</h2>
+        </div>
+        <p id="notice-body" class="text-sm leading-relaxed text-berry-text" x-text="message"></p>
+        <form method="dialog" class="mt-6">
+            <button autofocus class="w-full rounded-full bg-deep-plum py-3 text-sm font-bold text-white cursor-pointer">Mengerti</button>
+        </form>
+    </dialog>
 
     {{-- 1. Blush Pink + Soft Blue Announcement Strip --}}
     <div class="bg-gradient-to-r from-[#F8C8DC] via-[#F2D9F3] to-[#C5E3FA] border-b border-[#DEC8DF] text-deep-plum text-xs sm:text-[13px] py-2.5 px-4">

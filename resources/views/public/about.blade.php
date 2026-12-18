@@ -36,7 +36,7 @@
                 </p>
                 <div class="pt-1">
                     <a href="{{ route('saw.calculations') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E3F2FD] text-[#255075] border border-[#BBDDF8] text-xs font-bold hover:bg-signature-pink hover:text-white hover:border-signature-pink transition">
-                        <span>Buka Tabel Lengkap SAW &amp; 3 Skenario Ranking</span>
+                        <span>Buka Perhitungan SAW &amp; Analisis Sensitivitas</span>
                         <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                 </div>

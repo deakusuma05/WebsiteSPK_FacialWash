@@ -12,6 +12,7 @@ use App\Models\ProductEvaluation;
 use App\Models\Respondent;
 use App\Models\SawSession;
 use App\Services\RankingService;
+use App\Services\SensitivityService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -361,7 +362,7 @@ class PublicPortalController extends Controller
         return view('public.about', compact('criteria', 'datasetVersion', 'ahpSessions', 'activeAhpSession', 'selectedCode'));
     }
 
-    public function sawCalculations(Request $request, RankingService $rankingService): View
+    public function sawCalculations(Request $request, RankingService $rankingService, SensitivityService $sensitivity): View
     {
         $scenarioCodes = ['SAW-AIJ-COMBINED-SIM', 'SAW-N1-BASELINE', 'SAW-N2-BASELINE'];
         $sawSessions = SawSession::with(['ahpSession', 'datasetVersion'])
@@ -374,12 +375,21 @@ class PublicPortalController extends Controller
             $selectedScenario = 'SAW-AIJ-COMBINED-SIM';
         }
         $activeSawSession = $sawSessions->get($selectedScenario) ?? $sawSessions->first();
+        $selectedScenario = $activeSawSession?->session_code;
+        $analysis = $sensitivity->analyze(
+            $activeSawSession?->calculation_snapshot ?? [],
+            (string) $request->query('criterion'),
+            $request->integer('change', 0),
+            $request->query('mode') === 'all',
+            $request->has('weights') ? $request->array('weights') : null
+        );
         $comparison = $rankingService->compareScenarios(['SAW-N1-BASELINE', 'SAW-N2-BASELINE', 'SAW-AIJ-COMBINED-SIM']);
 
         return view('public.saw-calculations', compact(
             'sawSessions',
             'activeSawSession',
             'selectedScenario',
+            'analysis',
             'comparison'
         ));
     }

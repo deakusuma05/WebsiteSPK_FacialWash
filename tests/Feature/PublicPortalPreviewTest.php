@@ -12,6 +12,51 @@ class PublicPortalPreviewTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_saw_simulates_relative_changes_without_overwriting_saw(): void
+    {
+        $this->seed(PublishedScenarioSeeder::class);
+        $session = \App\Models\SawSession::where('session_code', 'SAW-AIJ-COMBINED-SIM')->firstOrFail();
+        $snapshot = $session->calculation_snapshot;
+        $analysis = $this->get('/saw-calculations?criterion=C2&change=10')->assertOk()
+            ->assertSee('Jalankan simulasi')->assertSee('Peringkat Simulasi')
+            ->assertSeeInOrder(['Skor awal', 'Skor baru', 'Perubahan skor'])
+            ->assertSee('&uarr; Naik', false)->assertSee('&darr; Turun', false)
+            ->assertSee('Posisi awal')->assertDontSee('Pengujian otomatis semua kriteria')->viewData('analysis');
+        $next = $analysis['result']['next'];
+        $this->assertEqualsWithDelta(1, array_sum($next), 1e-10);
+        $this->assertEqualsWithDelta($snapshot['weights']['C2'] * 1.1, $next['C2'], 1e-10);
+        $this->assertEqualsWithDelta($next['C1'] / $next['C3'], $snapshot['weights']['C1'] / $snapshot['weights']['C3'], 1e-10);
+        $n1 = $this->get('/saw-calculations?scenario=SAW-N1-BASELINE&criterion=C2&change=-10')
+            ->assertOk()->viewData('analysis');
+        $this->assertEqualsWithDelta($n1['weights']['C2'] * 0.9, $n1['result']['next']['C2'], 1e-10);
+        $this->assertNotEquals($analysis['weights'], $n1['weights']);
+        $reset = $this->get('/saw-calculations?change=0')->assertOk()->assertSee('Peringkat Awal')->assertDontSee('Perubahan skor')->viewData('analysis');
+        $this->assertNull($reset['result']);
+        $this->assertSame($snapshot, $session->fresh()->calculation_snapshot);
+    }
+
+    public function test_all_criteria_requires_exact_total_and_preserves_original_weights(): void
+    {
+        $this->seed(PublishedScenarioSeeder::class);
+        $url = '/saw-calculations?mode=all';
+        $initial = $this->get($url)->assertOk()->assertSee('Total bobot')->viewData('analysis');
+        $this->assertEqualsWithDelta(100, array_sum($initial['percentages']), 1e-9);
+        $this->assertNull($initial['result']);
+        $weights = ['C1' => 0, 'C2' => 30.25, 'C3' => 25, 'C4' => 24.75, 'C5' => 20];
+        $run = fn ($values) => $this->get($url.'&'.http_build_query(['weights' => $values]))->assertOk();
+        $analysis = $run($weights)->assertSee('Peringkat Simulasi')->assertSee('Perubahan skor')->viewData('analysis');
+        foreach ($weights as $code => $percent) {
+            $this->assertEqualsWithDelta($percent / 100, $analysis['result']['next'][$code], 1e-10);
+        }
+        foreach ([19.99, 20.01, 20.001, -1, 101, null] as $invalid) {
+            $weights['C5'] = $invalid;
+            $bad = $run($weights)->assertSee('Simulasi belum dijalankan')->viewData('analysis');
+            $this->assertNull($bad['result']);
+        }
+        $reset = $this->get($url)->assertOk()->assertSee('Peringkat Awal')->viewData('analysis');
+        $this->assertSame($initial['weights'], $reset['weights']);
+    }
+
     public function test_homepage_renders_cloudie_glow_theme_published_top_products_and_real_stats(): void
     {
         $this->seed(PublishedScenarioSeeder::class);
@@ -80,7 +125,8 @@ class PublicPortalPreviewTest extends TestCase
         $this->get('/about')
             ->assertStatus(200)
             ->assertSee('0,03197915')
-            ->assertSee('Bobot Prioritas');
+            ->assertSee('Bobot Prioritas')
+            ->assertDontSee('Jalankan simulasi');
         $this->get('/about?session=AHP-N1-ORIGINAL')
             ->assertStatus(200)
             ->assertSee('0,01525072');

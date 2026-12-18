@@ -33,7 +33,11 @@
                 $decisionMatrix = $snap['decision_matrix'] ?? [];
                 $normalizedMatrix = $snap['normalized_matrix'] ?? [];
                 $contributionMatrix = $snap['contribution_matrix'] ?? [];
-                $rankings = $snap['rankings'] ?? [];
+                $simulation = $analysis['result'] ?? null;
+                $rankings = $simulation['rows'] ?? $snap['rankings'] ?? [];
+                if ($simulation) {
+                    $contributionMatrix = array_column($rankings, 'contributions', 'code');
+                }
 
                 // Ordered A1..A30 for matrix inspection
                 $orderedRankingsByCode = $rankings;
@@ -118,6 +122,8 @@
                 </div>
             </div>
 
+            @include('public.sensitivity')
+
             {{-- Tabbed Matrix Views (Decision Matrix, Normalized Matrix, Contribution Matrix, Ranking) --}}
             <div x-data="{ activeTab: 'ranking' }" class="cloudie-frame rounded-[28px] p-6 sm:p-8 space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-soft-border pb-4">
@@ -125,7 +131,7 @@
                         <button type="button" @click="activeTab = 'ranking'"
                                 :class="activeTab === 'ranking' ? 'bg-signature-pink text-white border-signature-pink' : 'bg-[#F4F9FE] text-[#255075] border-[#C5E3FA]'"
                                 class="px-4 py-2 rounded-full text-xs font-bold border transition">
-                            Nilai Preferensi (V<sub>i</sub>) &amp; Ranking
+                            Nilai Preferensi (V<sub>i</sub>) &amp; {{ $simulation ? 'Peringkat Simulasi' : 'Peringkat Awal' }}
                         </button>
                         <button type="button" @click="activeTab = 'decision'"
                                 :class="activeTab === 'decision' ? 'bg-signature-pink text-white border-signature-pink' : 'bg-[#F4F9FE] text-[#255075] border-[#C5E3FA]'"
@@ -140,12 +146,12 @@
                         <button type="button" @click="activeTab = 'contribution'"
                                 :class="activeTab === 'contribution' ? 'bg-signature-pink text-white border-signature-pink' : 'bg-[#F4F9FE] text-[#255075] border-[#C5E3FA]'"
                                 class="px-4 py-2 rounded-full text-xs font-bold border transition">
-                            Kontribusi Bobot (W<sub>j</sub> × R<sub>ij</sub>)
+                            Kontribusi Bobot {{ $simulation ? 'Simulasi' : '' }} (W<sub>j</sub> × R<sub>ij</sub>)
                         </button>
                         <button type="button" @click="activeTab = 'comparison'"
                                 :class="activeTab === 'comparison' ? 'bg-signature-pink text-white border-signature-pink' : 'bg-[#F4F9FE] text-[#255075] border-[#C5E3FA]'"
                                 class="px-4 py-2 rounded-full text-xs font-bold border transition">
-                            Perbandingan 3 Skenario (N1 vs N2 vs AIJ)
+                            Perbandingan 3 Skenario Awal (N1 vs N2 vs AIJ)
                         </button>
                     </div>
                     <span class="text-xs text-berry-text font-medium">
@@ -158,17 +164,34 @@
                     <table class="min-w-full text-xs sm:text-sm text-left bg-white">
                         <thead class="bg-[#EEF7FE] text-[#255075] font-bold">
                             <tr>
-                                <th class="px-4 py-3">Rank</th>
+                                @if ($simulation)
+                                    <th class="px-4 py-3">Posisi awal</th>
+                                @endif
+                                <th class="px-4 py-3">{{ $simulation ? 'Posisi baru' : 'Rank' }}</th>
                                 <th class="px-4 py-3">Kode</th>
                                 <th class="px-4 py-3">Produk Facial Wash</th>
                                 <th class="px-4 py-3">Brand</th>
-                                <th class="px-4 py-3 text-right">Nilai Preferensi (V<sub>i</sub>)</th>
+                                @if ($simulation)
+                                    <th class="px-4 py-3 text-right">Skor awal</th>
+                                    <th class="px-4 py-3 text-right">Skor baru</th>
+                                    <th class="px-4 py-3">Perubahan skor</th>
+                                @else
+                                    <th class="px-4 py-3 text-right">Nilai Preferensi (V<sub>i</sub>)</th>
+                                @endif
                                 <th class="px-4 py-3">Kriteria Dominan</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-soft-border">
+                            @php $initialRows = array_column($snap['rankings'] ?? [], null, 'code'); @endphp
                             @foreach ($rankings as $row)
                                 <tr class="{{ $row['rank_position'] <= 3 ? 'bg-[#FFF7FB]' : '' }}">
+                                    @if ($simulation)
+                                        @php
+                                            $initial = $initialRows[$row['code']];
+                                            $delta = round($row['preference_score'], 10) - round($initial['preference_score'], 10);
+                                        @endphp
+                                        <td class="px-4 py-2.5">#{{ $initial['rank_position'] }}</td>
+                                    @endif
                                     <td class="px-4 py-2.5 font-bold">
                                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs {{ $row['rank_position'] === 1 ? 'bg-signature-pink text-white' : ($row['rank_position'] <= 3 ? 'bg-[#FCE8F2] text-deep-plum' : 'bg-[#EEF7FE] text-[#255075]') }}">
                                             #{{ $row['rank_position'] }}{{ !empty($row['is_tied']) ? ' (Seri)' : '' }}
@@ -177,9 +200,26 @@
                                     <td class="px-4 py-2.5 font-mono font-bold text-[#255075]">{{ $row['code'] }}</td>
                                     <td class="px-4 py-2.5 font-semibold text-deep-plum">{{ $row['name'] }}</td>
                                     <td class="px-4 py-2.5 text-berry-text">{{ $row['brand_name'] ?? '-' }}</td>
+                                    @if ($simulation)
+                                        <td class="px-4 py-2.5 text-right font-mono">{{ number_format($initial['preference_score'], 10, ',', '.') }}</td>
+                                    @endif
                                     <td class="px-4 py-2.5 text-right font-mono font-bold text-signature-pink">
                                         {{ number_format((float) $row['preference_score'], 10, ',', '.') }}
                                     </td>
+                                    @if ($simulation)
+                                        <td class="px-4 py-2.5 whitespace-nowrap">
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold {{ $delta > 0 ? 'bg-emerald-50 text-emerald-700' : ($delta < 0 ? 'bg-rose-50 text-rose-700' : 'bg-[#EEF7FE] text-[#255075]') }}">
+                                                @if ($delta > 0)
+                                                    &uarr; Naik
+                                                @elseif ($delta < 0)
+                                                    &darr; Turun
+                                                @else
+                                                    Tetap
+                                                @endif
+                                            </span>
+                                            <div class="font-mono text-xs mt-1">{{ $delta > 0 ? '+' : '' }}{{ number_format($delta, 10, ',', '.') }}</div>
+                                        </td>
+                                    @endif
                                     <td class="px-4 py-2.5 text-xs text-berry-text font-semibold">{{ $row['dominant_criterion_code'] ?? '-' }}</td>
                                 </tr>
                             @endforeach

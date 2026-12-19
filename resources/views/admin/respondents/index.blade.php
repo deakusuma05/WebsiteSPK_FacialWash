@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 
 @section('title', 'Data Narasumber AHP — Admin Cloudie Glow')
-@section('heading', '6. Data Narasumber & Status Konfirmasi Wawancara')
+@section('heading', '6. Data Narasumber & Status Konfirmasi Data Akademik')
 
 @section('content')
     <div class="space-y-6">
         <div class="p-4 rounded-2xl bg-[#EEF7FE] border border-[#C5E3FA] text-xs text-[#255075] leading-relaxed">
-            <strong>Catatan Narasumber:</strong> Data pribadi narasumber disamarkan menjadi kode <code>N1</code> dan <code>N2</code> untuk menjaga privasi. Setiap perubahan status konfirmasi perlu disertai catatan singkat dokumentasi wawancara.
+            <strong>Catatan Data:</strong> Data pribadi narasumber disamarkan menjadi kode <code>N1</code> dan <code>N2</code> untuk menjaga privasi. Status ini digunakan untuk mengonfirmasi kesiapan dataset akademik sebelum perhitungan AHP–SAW diterbitkan.
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -34,15 +34,15 @@
                             <input type="text" name="profile_summary" value="{{ $respondent->profile_summary }}" class="w-full px-3.5 py-2 rounded-xl bg-[#FFF7FB] border border-[#DECBE2]">
                         </div>
                         <div>
-                            <label class="block font-bold mb-1">Status Konfirmasi Wawancara *</label>
+                            <label class="block font-bold mb-1">Status Konfirmasi Data Akademik *</label>
                             <select name="confirmation_status" class="w-full px-3.5 py-2 rounded-xl bg-[#FFF7FB] border border-[#DECBE2]">
                                 <option value="pending_reconfirmation" @selected($respondent->confirmation_status === 'pending_reconfirmation')>Perlu Konfirmasi</option>
                                 <option value="confirmed" @selected($respondent->confirmation_status === 'confirmed')>Terkonfirmasi</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block font-bold mb-1">Catatan Bukti Konfirmasi Ulang (Wajib jika Confirmed)</label>
-                            <textarea name="confirmation_evidence_note" rows="2" placeholder="Contoh: Berita acara konfirmasi ulang matriks revisi tanggal..."
+                            <label class="block font-bold mb-1">Catatan Konfirmasi (Opsional)</label>
+                            <textarea name="confirmation_evidence_note" rows="2" placeholder="Contoh: Dataset N2 telah diperiksa untuk kebutuhan simulasi akademik..."
                                       class="w-full px-3.5 py-2 rounded-xl bg-[#FFF7FB] border border-[#DECBE2]">{{ $respondent->confirmation_evidence_note }}</textarea>
                         </div>
                         <div>

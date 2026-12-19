@@ -29,15 +29,9 @@ class RespondentController extends Controller
             'label' => ['required', 'string', 'max:150'],
             'profile_summary' => ['nullable', 'string', 'max:255'],
             'confirmation_status' => ['required', Rule::in(['confirmed', 'pending_reconfirmation'])],
-            'confirmation_evidence_note' => [
-                Rule::requiredIf(fn () => $request->input('confirmation_status') === 'confirmed'),
-                'nullable',
-                'string',
-                'max:1000',
-            ],
+            'confirmation_evidence_note' => ['nullable', 'string', 'max:1000'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ], [
-            'confirmation_evidence_note.required' => 'Catatan bukti konfirmasi ulang wajib diisi sebelum mengesahkan status narasumber menjadi Confirmed.',
         ]);
 
         $isConfirmed = $validated['confirmation_status'] === 'confirmed';
@@ -70,7 +64,7 @@ class RespondentController extends Controller
 
         return back()->with(
             'status',
-            "Status narasumber {$respondent->code} berhasil diperbarui. Silakan jalankan Hitung Ulang untuk menyinkronkan status simulasi/publikasi sesi gabungan AIJ."
+            "Status data akademik {$respondent->code} berhasil diperbarui. Silakan jalankan Hitung Ulang untuk menyinkronkan status sesi gabungan AIJ."
         );
     }
 

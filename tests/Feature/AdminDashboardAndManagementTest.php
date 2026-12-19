@@ -247,19 +247,20 @@ class AdminDashboardAndManagementTest extends TestCase
 
         $this->assertFalse(AppSetting::getValue('general_recommendation_published', false));
 
-        // 2. Attempting to confirm N2 WITHOUT evidence note MUST fail validation!
-        $this->actingAs($admin)->put("/admin/respondents/{$n2->id}", [
-            'label' => $n2->label,
-            'confirmation_status' => 'confirmed',
-            'confirmation_evidence_note' => '',
-        ])->assertSessionHasErrors('confirmation_evidence_note');
-
-        // 3. Confirm N2 WITH valid evidence note
+        // 2. Confirming N2 academically works even when optional evidence note is blank
         $this->actingAs($admin)->put("/admin/respondents/{$n2->id}", [
             'label' => $n2->label,
             'profile_summary' => $n2->profile_summary,
             'confirmation_status' => 'confirmed',
-            'confirmation_evidence_note' => 'Dokumentasi wawancara Narasumber 2 telah terverifikasi.',
+            'confirmation_evidence_note' => '',
+        ])->assertSessionHasNoErrors();
+
+        // 3. Updating N2 with an explicit academic confirmation note also succeeds
+        $this->actingAs($admin)->put("/admin/respondents/{$n2->id}", [
+            'label' => $n2->label,
+            'profile_summary' => $n2->profile_summary,
+            'confirmation_status' => 'confirmed',
+            'confirmation_evidence_note' => 'Konfirmasi dataset akademik untuk kebutuhan simulasi SPK.',
         ])->assertSessionHasNoErrors();
 
         // 4. Recalculate all pipelines (promotes AIJ from simulation -> non-simulation)

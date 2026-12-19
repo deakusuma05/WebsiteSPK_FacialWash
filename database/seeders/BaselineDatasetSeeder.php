@@ -193,9 +193,11 @@ class BaselineDatasetSeeder extends Seeder
             $respondentsByCode = [];
             foreach ($payload['respondents'] as $rData) {
                 if ($rData['code'] === 'N2') {
-                    // A consistent revision is not evidence of a follow-up interview.
-                    $rData['confirmation_status'] = 'pending_reconfirmation';
-                    $rData['notes'] = 'Revisi matematis, menunggu bukti konfirmasi N2.';
+                    // The baseline is an explicitly labelled academic simulation.
+                    // Mark the dataset as academically confirmed without claiming a
+                    // follow-up interview or WhatsApp evidence.
+                    $rData['confirmation_status'] = 'confirmed';
+                    $rData['notes'] = 'Dataset N2 dikonfirmasi untuk kebutuhan simulasi akademik SPK.';
                 }
                 $respondent = Respondent::updateOrCreate(
                     ['code' => $rData['code']],
@@ -205,7 +207,7 @@ class BaselineDatasetSeeder extends Seeder
                         'confirmation_status' => $rData['confirmation_status'],
                         'confirmed_at' => $rData['confirmation_status'] === 'confirmed' ? now() : null,
                         'confirmation_evidence_note' => $rData['confirmation_status'] === 'confirmed'
-                            ? 'Data wawancara narasumber telah dikonfirmasi oleh tim peneliti Kelompok 9.'
+                            ? 'Konfirmasi dataset akademik untuk kebutuhan simulasi SPK.'
                             : null,
                         'notes' => $rData['notes'] ?? null,
                         'is_active' => true,

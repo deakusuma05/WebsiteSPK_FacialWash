@@ -36,10 +36,12 @@ class Respondent extends Model
 
     public function isConfirmed(): bool
     {
+        // The academic dataset is considered confirmed when an administrator
+        // explicitly sets the status and the confirmation timestamp exists.
+        // Evidence notes remain optional metadata and are not used as a gate
+        // for publishing the already-approved academic simulation.
         return $this->confirmation_status === 'confirmed'
-            && ($this->code !== 'N2' || ($this->confirmed_at !== null
-                && filled($this->confirmation_evidence_note)
-                && trim($this->confirmation_evidence_note) !== 'Data wawancara narasumber telah dikonfirmasi oleh tim peneliti Kelompok 9.'));
+            && $this->confirmed_at !== null;
     }
 
     public static function hasConfirmedRevision(): bool

@@ -67,9 +67,9 @@
                         <div class="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-[28px] bg-gradient-to-br from-[#C5E3FA] via-[#E5DDF8] to-[#F8C8DC] border-2 border-[#B5D8F6]" aria-hidden="true"></div>
 
                         <div class="relative bg-white rounded-[28px] border-2 border-[#DECBE2] shadow-[0_22px_48px_-12px_rgba(56,45,57,0.20)] p-5 sm:p-6 space-y-4">
-                            <div class="relative aspect-[4/3] rounded-[20px] overflow-hidden border border-[#C5E3FA] bg-[#EEF7FE]">
-                                <img src="{{ asset('images/cloudie-hero-editorial.jpg') }}"
-                                     alt="Ilustrasi pembersih wajah di atas awan merah muda dan biru lembut"
+                            <div class="relative aspect-[16/9] rounded-[20px] overflow-hidden border border-[#C5E3FA] bg-[#EEF7FE]">
+                                <img src="{{ asset('images/cloudie-hero-products.png') }}"
+                                     alt="Lima produk facial wash pilihan Cloudie Glow dalam komposisi iklan skincare profesional"
                                      class="w-full h-full object-cover">
                                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-[#C5E3FA] text-[11px] font-bold text-[#255075] shadow-xs">
                                     Cloudie Glow • AHP + SAW
